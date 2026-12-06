@@ -56,6 +56,9 @@
       .back-btn { margin-left: -0.25rem; padding: 0.5rem 0.25rem; font-size: 1rem; font-weight: 500; color: var(--accent); min-height: 2.25rem; }
 
       /* Home */
+      .home-logo { text-align: center; padding-top: 0.75rem; }
+      .home-logo svg { display: block; width: 168px; max-width: 60vw; height: auto; margin: 0 auto; }
+      .home-logo .wordmark { margin-top: 0.625rem; }
       .search-input {
         width: 100%; border-radius: var(--radius); border: 1px solid var(--border);
         background: var(--surface); padding: 0.75rem 1rem; font-size: 1rem; color: var(--text);
@@ -3475,7 +3478,6 @@ var DATA = {
   }
  ],
  "voice": {
-  "homeIntro": "I wrote this because the study guides out there cost too much and read like they were written by a fax machine. Chapters are short. Quizzes are honest. The readiness number won't lie to make you feel better. BUT it moves fast when you work.",
   "correct": [
    "Correct. Don't let it go to your head.",
    "Right. See, you know things."
@@ -4105,7 +4107,20 @@ function renderReadinessPanel() {
 
 function renderHome() {
   var root = el("div");
-  root.appendChild(el("p", "body-text", VOICE.homeIntro));
+  var logo = el("div", "home-logo");
+  logo.innerHTML = '<svg viewBox="0 0 220 116" role="img" aria-label="Round eyeglasses logo" xmlns="http://www.w3.org/2000/svg">'
+    + '<g fill="none" stroke="#0d5c4d" stroke-width="7" stroke-linecap="round">'
+    + '<circle cx="58" cy="52" r="30"/>'
+    + '<circle cx="162" cy="52" r="30"/>'
+    + '<path d="M 88 46 Q 110 29 132 46"/>'
+    + '<path d="M 29 47 L 9 33"/>'
+    + '<path d="M 191 47 L 211 33"/>'
+    + '<path d="M 150 64 L 171 45"/>'
+    + '</g>'
+    + '<rect x="85" y="100" width="50" height="6" rx="3" fill="#b4502a"/>'
+    + '</svg>';
+  logo.appendChild(el("p", "h-display wordmark", "Nelson's ABO Exam Prep"));
+  root.appendChild(logo);
   root.style.lineHeight = "1.625";
 
   /* Search */
@@ -4236,10 +4251,11 @@ function renderAbout() {
   credit.style.fontWeight = "500";
   root.appendChild(credit);
   var readWrap = el("div", "mt-4");
-  var rb = makeReadAloudButton("About the guy who built this. Built by Eli Nelson — ABO-certified optician, Minnesota. I made this app because I lived and breathed passing the ABO exam. It consumed most of my day-to-day. I know that doesn't sound healthy, but I figured I'm probably not alone — so why not have a way to take it with you everywhere? I built the thing I sincerely wish I'd had when I was prepping. I hope it helps you. Thank you. Questions, corrections, or a topic you want covered: contact@nelsonsaboexam.com.", false);
+  var rb = makeReadAloudButton("About the guy who built this. Built by Eli Nelson — ABO-certified optician, Minnesota. I made this app because I lived and breathed passing the ABO exam. It consumed most of my day-to-day. I know that doesn't sound healthy, but I figured I'm probably not alone — so why not have a way to take it with you everywhere? I built the thing I sincerely wish I'd had when I was prepping. I hope it helps you. Thank you. I wrote this because the study guides out there cost too much and read like they were written by a fax machine. Chapters are short. Quizzes are honest. The readiness number won't lie to make you feel better. BUT it moves fast when you work. Questions, corrections, or a topic you want covered: contact@nelsonsaboexam.com.", false);
   if (rb) readWrap.appendChild(rb);
   root.appendChild(readWrap);
   root.appendChild(el("p", "mt-4 body-text", "I made this app because I lived and breathed passing the ABO exam. It consumed most of my day-to-day. I know that doesn't sound healthy, but I figured I'm probably not alone — so why not have a way to take it with you everywhere? I built the thing I sincerely wish I'd had when I was prepping. I hope it helps you. Thank you."));
+  root.appendChild(el("p", "mt-4 body-text", "I wrote this because the study guides out there cost too much and read like they were written by a fax machine. Chapters are short. Quizzes are honest. The readiness number won't lie to make you feel better. BUT it moves fast when you work."));
   root.appendChild(el("p", "mt-4 body-text", "One thing this app is not: official. It's an independent study aid made by one optician. It isn't affiliated with or endorsed by the ABO-NCLE or any textbook or course. It'll help you study. It can't pass the test for you."));
   root.appendChild(el("p", "mt-4 body-text", "Trivex and CR-39 are registered trademarks of PPG Industries. Other product and company names mentioned are trademarks of their respective owners."));
   root.appendChild(el("p", "mt-4 body-text", "This app is strictly for opticianry exam preparation. It does not provide medical advice or clinical diagnostic guidance."));
