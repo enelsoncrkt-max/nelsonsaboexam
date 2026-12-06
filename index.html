@@ -1,0 +1,4784 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Nelson's ABO Exam Prep</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --text: #1b1b18;
+        --dim: #6f6a61;
+        --border: #e5e1d8;
+        --accent: #0d5c4d;
+        --accent-ink: #ffffff;
+        --rust: #b4502a;
+        --paper: #faf9f6;
+        --radius: 10px;
+        --serif: Georgia, "Times New Roman", Times, serif;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      button { font: inherit; cursor: pointer; background: none; border: none; color: inherit; padding: 0; }
+      button:disabled { cursor: default; }
+      input { font: inherit; }
+      a { color: var(--accent); }
+      .sr-only {
+        position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+        overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+      }
+      main.wrap { margin: 0 auto; width: 100%; max-width: 42rem; padding: 0.5rem 1rem 2.5rem; min-height: 100vh; }
+
+      .serif { font-family: var(--serif); }
+      .dim { color: var(--dim); }
+      .accent { color: var(--accent); }
+      .rust { color: var(--rust); }
+
+      .kicker { font-size: 0.875rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.025em; color: var(--dim); }
+      .h-display { font-family: var(--serif); font-size: 1.875rem; line-height: 1.25; font-weight: 400; margin: 0; }
+      .h-section { font-family: var(--serif); font-size: 1.5rem; line-height: 1.33; font-weight: 400; margin: 0; }
+      .body-text { font-size: 1rem; line-height: 1.625; }
+
+      .backbar { margin-bottom: 1rem; }
+      .back-btn { margin-left: -0.25rem; padding: 0.5rem 0.25rem; font-size: 1rem; font-weight: 500; color: var(--accent); min-height: 2.25rem; }
+
+      /* Home */
+      .search-input {
+        width: 100%; border-radius: var(--radius); border: 1px solid var(--border);
+        background: var(--surface); padding: 0.75rem 1rem; font-size: 1rem; color: var(--text);
+      }
+      .search-input::placeholder { color: var(--dim); }
+      .hits { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+      .hits li + li { border-top: 1px solid var(--border); }
+      .hit-btn { width: 100%; padding: 0.75rem 0.25rem; text-align: left; display: block; }
+      .hit-kind { font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.025em; color: var(--accent); }
+      .hit-text { display: block; margin-top: 0.125rem; font-size: 1rem; color: var(--text); }
+
+      .readiness-score { display: flex; align-items: flex-end; gap: 1rem; margin-top: 0.5rem; }
+      .readiness-big { font-family: var(--serif); font-size: 3.75rem; line-height: 1; }
+      .readiness-none { font-family: var(--serif); font-size: 1.875rem; line-height: 1.25; margin-top: 0.5rem; }
+      .chapter-bars { margin-top: 1rem; display: flex; flex-direction: column; gap: 0.75rem; }
+      .chapter-bar-btn { display: block; width: 100%; text-align: left; padding: 0.25rem 0; }
+      .bar-row { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; }
+      .bar-label { font-size: 0.875rem; font-weight: 500; }
+      .bar-value { font-size: 0.875rem; color: var(--dim); }
+      .bar-track { display: block; margin-top: 0.25rem; height: 0.5rem; width: 100%; border-radius: 9999px; background: var(--border); overflow: hidden; }
+      .bar-fill { display: block; height: 100%; border-radius: 9999px; background: var(--accent); }
+      .bar-fill.low { background: var(--rust); }
+
+      .trainer-card {
+        margin-top: 2rem; display: block; width: 100%; border-radius: var(--radius);
+        border: 2px solid var(--accent); padding: 1rem; text-align: left; background: var(--surface);
+      }
+      .trainer-card .t-title { font-family: var(--serif); font-size: 1.25rem; }
+      .trainer-card .t-line { display: block; margin-top: 0.25rem; font-size: 1rem; }
+      .trainer-card .t-sub { display: block; margin-top: 0.25rem; font-size: 0.875rem; color: var(--dim); }
+
+      .list-rows { margin-top: 0.75rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+      .list-rows > * + * { border-top: 1px solid var(--border); }
+      .chapter-row { display: flex; width: 100%; align-items: baseline; gap: 0.75rem; padding: 1rem 0.25rem; text-align: left; }
+      .chapter-num { font-family: var(--serif); font-size: 1.5rem; color: var(--accent); }
+      .chapter-main { flex: 1; }
+      .chapter-name { display: block; font-size: 1.125rem; font-weight: 500; }
+      .chapter-meta { display: block; font-size: 0.875rem; color: var(--dim); }
+      .open-label { font-size: 0.875rem; font-weight: 500; color: var(--accent); }
+
+      .ad-strip {
+        display: flex; height: 3.5rem; align-items: center; justify-content: center;
+        border-radius: var(--radius); border: 1px dashed var(--border); background: var(--paper);
+        padding: 0 1rem; text-align: center;
+      }
+      .ad-strip p { font-size: 0.875rem; color: var(--dim); margin: 0; }
+      .money-grid { margin-top: 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+      .btn-outline {
+        border-radius: var(--radius); border: 1px solid var(--border);
+        padding: 0.75rem 1rem; font-size: 1rem; font-weight: 500; color: var(--text); background: var(--surface);
+      }
+      .btn-primary {
+        width: 100%; border-radius: var(--radius); background: var(--accent);
+        padding: 0.75rem 1rem; font-size: 1rem; font-weight: 500; color: var(--accent-ink);
+      }
+      .btn-primary:disabled { opacity: 0.4; }
+
+      /* Chapter / topic lists */
+      .topic-row { display: block; width: 100%; padding: 1rem 0.25rem; text-align: left; }
+      .topic-row-top { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; }
+      .topic-name { font-size: 1.125rem; font-weight: 500; }
+      .topic-score { flex-shrink: 0; font-size: 0.875rem; color: var(--dim); }
+      .topic-meta { display: block; margin-top: 0.25rem; font-size: 0.875rem; color: var(--dim); }
+      .callout {
+        margin-top: 1rem; border-radius: var(--radius); border: 1px solid var(--border);
+        background: var(--paper); padding: 0.75rem 1rem; font-size: 1rem; line-height: 1.625;
+      }
+
+      /* Lesson */
+      .lesson-section { margin-bottom: 1.5rem; }
+      .lesson-section h3 { font-family: var(--serif); font-size: 1.25rem; font-weight: 400; margin: 0; }
+      .lesson-section p { margin: 0.5rem 0 0; font-size: 1rem; line-height: 1.625; }
+      .lesson-section ul { margin: 0.5rem 0 0; padding-left: 1.25rem; }
+      .lesson-section li { font-size: 1rem; margin-top: 0.25rem; }
+      table.data-table { margin-top: 0.75rem; width: 100%; border-collapse: collapse; font-size: 1rem; }
+      table.data-table th {
+        border-bottom: 2px solid var(--border); padding: 0.5rem; text-align: left;
+        font-size: 0.875rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.025em; color: var(--dim);
+      }
+      table.data-table td { border-bottom: 1px solid var(--border); padding: 0.5rem; }
+      table.data-table td:first-child { font-weight: 500; }
+
+      .quiz-entry { border-radius: var(--radius); border: 1px solid var(--border); padding: 1rem; }
+      .quiz-entry + .quiz-entry { margin-top: 0.75rem; }
+      .quiz-entry-top { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; }
+      .quiz-entry h3 { font-size: 1.125rem; font-weight: 500; margin: 0; }
+      .quiz-entry .stats { font-size: 0.875rem; color: var(--dim); text-align: right; }
+      .quiz-entry .blurb { margin-top: 0.25rem; font-size: 0.875rem; color: var(--dim); }
+      .quiz-entry .btn-primary { margin-top: 0.75rem; }
+
+      /* Read aloud */
+      .read-btn {
+        display: inline-flex; align-items: center; gap: 0.5rem; border-radius: var(--radius);
+        border: 1px solid var(--border); padding: 0.625rem 1rem; font-size: 1rem; font-weight: 500; color: var(--accent);
+        background: var(--surface);
+      }
+      .read-btn.compact { border: none; padding: 0.25rem; font-size: 0.875rem; min-height: 2rem; }
+      .read-btn svg { flex-shrink: 0; }
+
+      /* Quiz */
+      .quiz-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; }
+      .quiz-head p { font-size: 0.875rem; color: var(--dim); margin: 0; }
+      .countdown { color: var(--dim); }
+      .countdown.low { font-weight: 600; color: var(--rust); }
+      .progress-track { margin-top: 0.5rem; height: 0.375rem; width: 100%; border-radius: 9999px; background: var(--border); overflow: hidden; }
+      .progress-fill { height: 100%; border-radius: 9999px; background: var(--accent); }
+      .q-prompt { margin-top: 1.25rem; font-family: var(--serif); font-size: 1.5rem; line-height: 1.375; font-weight: 400; }
+      .choices { margin-top: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; }
+      .choice {
+        width: 100%; border-radius: var(--radius); border: 1px solid var(--border);
+        background: var(--surface); padding: 0.75rem 1rem; text-align: left; font-size: 1rem; color: var(--text);
+      }
+      .choice.picked { border-color: var(--accent); background: var(--paper); }
+      .choice.right { border-color: var(--accent); background: var(--paper); font-weight: 500; color: var(--accent); }
+      .choice.wrong { border-color: var(--rust); background: var(--paper); font-weight: 500; color: var(--rust); }
+      .feedback { margin-top: 1.25rem; border-left: 2px solid var(--accent); padding-left: 1rem; }
+      .feedback .verdict { font-size: 1rem; font-weight: 500; }
+      .feedback .why { margin-top: 0.25rem; font-size: 1rem; }
+      .quiz-actions { margin-top: 1.5rem; display: flex; gap: 0.75rem; }
+      .btn-quit { border-radius: var(--radius); border: 1px solid var(--border); padding: 0.75rem 1rem; font-size: 1rem; color: var(--dim); background: var(--surface); }
+      .quiz-actions .btn-primary { flex: 1; width: auto; }
+
+      .review-item { border-top: 1px solid var(--border); padding-top: 1rem; }
+      .review-item .rp { font-size: 1rem; font-weight: 500; margin: 0; }
+      .review-item .ra { margin-top: 0.25rem; font-size: 0.875rem; }
+      .review-item .rwhy { margin-top: 0.25rem; font-size: 0.875rem; color: var(--dim); }
+
+      /* Trainer */
+      .drill-grid { margin-top: 1.25rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+      .drill-tab {
+        border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface);
+        padding: 0.75rem 0.5rem; text-align: center;
+      }
+      .drill-tab.active { border-color: var(--accent); background: var(--paper); }
+      .drill-tab .d-title { display: block; font-size: 0.875rem; font-weight: 500; line-height: 1.25; }
+      .drill-tab .d-stat { display: block; margin-top: 0.25rem; font-size: 0.75rem; color: var(--dim); }
+      .trainer-problem { margin-top: 0.75rem; border-top: 1px solid var(--border); padding-top: 1rem; }
+      .trainer-prompt { font-family: var(--serif); font-size: 1.25rem; line-height: 1.375; margin: 0; }
+      .steps-list { margin: 1rem 0 0; padding: 0 0 0 1rem; list-style: none; border-left: 2px solid var(--accent); display: flex; flex-direction: column; gap: 0.5rem; }
+      .steps-list li { font-size: 1rem; }
+
+      .mt-1 { margin-top: 0.25rem; } .mt-2 { margin-top: 0.5rem; } .mt-3 { margin-top: 0.75rem; }
+      .mt-4 { margin-top: 1rem; } .mt-5 { margin-top: 1.25rem; } .mt-6 { margin-top: 1.5rem; }
+      .mt-8 { margin-top: 2rem; } .mt-10 { margin-top: 2.5rem; }
+      .text-sm { font-size: 0.875rem; } .text-lg { font-size: 1.125rem; }
+      .center { text-align: center; }
+      .footer-note { border-top: 1px solid var(--border); padding-top: 1rem; font-size: 0.875rem; line-height: 1.625; color: var(--dim); }
+      .about-link { margin-top: 1rem; width: 100%; text-align: center; font-size: 1rem; font-weight: 500; color: var(--accent); padding: 0.5rem; }
+    </style>
+  </head>
+  <body>
+    <main class="wrap" id="app"></main>
+    <script>
+/* ================= Study content (verbatim from the original app) ================= */
+var DATA = {
+ "chapters": [
+  {
+   "id": "optics",
+   "number": 1,
+   "title": "Ophthalmic Optics",
+   "weight": 25,
+   "live": true,
+   "blurb": "The biggest chapter on the test, and the one with the math in it. Five topics, each with a short lesson and two quizzes."
+  },
+  {
+   "id": "products",
+   "number": 2,
+   "title": "Ophthalmic Products",
+   "weight": 20,
+   "live": true,
+   "blurb": "What lenses are made of, how they're designed, and what the coatings actually do. Four topics, each with a short lesson and two quizzes."
+  },
+  {
+   "id": "dispensing",
+   "number": 3,
+   "title": "Ophthalmic Dispensing",
+   "weight": 20,
+   "live": true,
+   "blurb": "Measuring frames, fitting them to faces, and verifying the finished pair before it leaves. Four topics, each with a short lesson and two quizzes."
+  },
+  {
+   "id": "instrumentation",
+   "number": 4,
+   "title": "Instrumentation",
+   "weight": 15,
+   "live": true,
+   "blurb": "The instruments of the exam room and the contact lens bench, and what each one actually measures. Three topics, each with a short lesson and two quizzes."
+  },
+  {
+   "id": "anatomy",
+   "number": 5,
+   "title": "Anatomy & Physiology",
+   "weight": 10,
+   "live": true,
+   "blurb": "How the eye is built, where the light lands, and the conditions patients will name at your counter. Three topics, each with a short lesson and two quizzes."
+  },
+  {
+   "id": "laws",
+   "number": 6,
+   "title": "Laws & Regulations",
+   "weight": 10,
+   "live": true,
+   "blurb": "The rules the whole job runs on — prescription release, contact lens sales, standards, and licensing. Three topics, each with a short lesson and two quizzes."
+  }
+ ],
+ "topics": [
+  {
+   "id": "lens-power",
+   "number": "1.1",
+   "title": "Lens Power & the Lensometer",
+   "intro": "How a prescription is written, what plus and minus lenses actually do, and the instrument you will use to verify all of it.",
+   "lesson": [
+    {
+     "heading": "Reading the prescription",
+     "body": [
+      "A spherocylinder prescription is written as three numbers: sphere, cylinder, and axis — for example, −3.00 +1.50 × 180. The sphere is the power that is the same in every meridian of the lens. The cylinder is the additional power that corrects astigmatism, and it applies in one meridian only. The axis, written from 1 to 180, tells you where that cylinder sits.",
+      "The sign matters as much as the number. A prescription can be written in plus-cylinder form or minus-cylinder form and describe the exact same lens — which is why transposition (Topic 1.2) exists."
+     ],
+     "bullets": [
+      "Sphere: power in all meridians",
+      "Cylinder: extra power in one meridian, for astigmatism",
+      "Axis: the meridian where the cylinder has no power, 1–180"
+     ]
+    },
+    {
+     "heading": "Plus lenses and minus lenses",
+     "body": [
+      "A plus lens is convex — thickest in the center, thin at the edges. It converges light and magnifies: objects seen through a plus lens look larger. A minus lens is concave — thinnest in the center, thick at the edges. It diverges light and minifies: objects look smaller.",
+      "That magnification difference is not trivia. It is why a strong plus lens in one eye and a minus lens in the other can give the patient two different image sizes, and why high prescriptions behave differently in contacts than in glasses."
+     ]
+    },
+    {
+     "heading": "The lensometer and back vertex power",
+     "body": [
+      "The lensometer (also called a focimeter or lensmeter) measures back vertex power: the power of the lens measured from its back surface. Back vertex power is the standard for verifying a finished prescription, because it is the power that matters at the eye's position relative to the lens.",
+      "Two points on the lens get confused constantly. The optical center is the point where light passes through with no deviation — no prism. The major reference point (MRP) is the point on the lens where the prescription is meant to be verified and where the patient's line of sight is intended to pass. On a correctly made pair of glasses, the two coincide. When they don't, the patient gets prism nobody ordered — Topic 1.3 covers exactly how much."
+     ]
+    },
+    {
+     "heading": "Abbe value, in plain terms",
+     "body": [
+      "Abbe value describes how much a lens material spreads white light into its colors — chromatic aberration. High Abbe means the material keeps colors together and vision stays clean out to the edges of the lens. Low Abbe means more color fringing, especially in stronger prescriptions and when looking through the edge of the lens.",
+      "CR-39 sits around an Abbe of 58. Polycarbonate is 30 — the lowest of the common materials — which is why a high-power polycarbonate wearer may complain about color fringes that a CR-39 wearer never sees."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "What does a lensometer measure?",
+     "choices": [
+      "Front vertex power",
+      "Back vertex power",
+      "Effective power at the corneal plane",
+      "The refractive index of the material"
+     ],
+     "answer": 1,
+     "why": "It's the standard power used to verify a finished prescription."
+    },
+    {
+     "prompt": "In −3.00 +1.50 × 180, what is the cylinder power?",
+     "choices": [
+      "−3.00 D",
+      "−1.50 D",
+      "+1.50 D",
+      "180 D"
+     ],
+     "answer": 2,
+     "why": "The second number is always the cylinder."
+    },
+    {
+     "prompt": "What is the spherical equivalent of −2.00 +1.00 × 090?",
+     "choices": [
+      "−2.50 D",
+      "−1.00 D",
+      "−3.00 D",
+      "−1.50 D"
+     ],
+     "answer": 3,
+     "why": "Sphere plus half the cylinder: −2.00 + 0.50 = −1.50."
+    },
+    {
+     "prompt": "Compared with a minus lens, a plus lens makes the image appear:",
+     "choices": [
+      "Larger (magnified)",
+      "Smaller (minified)",
+      "The same size",
+      "Upside down"
+     ],
+     "answer": 0,
+     "why": "Plus lenses magnify; minus lenses minify."
+    },
+    {
+     "prompt": "A cylinder lens has its maximum power in the meridian:",
+     "choices": [
+      "Along the axis",
+      "45 degrees from the axis",
+      "90 degrees from the axis",
+      "In all meridians equally"
+     ],
+     "answer": 2,
+     "why": "There is no cylinder power along the axis itself; full power is 90° away."
+    }
+   ],
+   "test": [
+    {
+     "prompt": "Transpose +2.00 −1.00 × 180.",
+     "choices": [
+      "+1.00 −1.00 × 090",
+      "+2.00 +1.00 × 090",
+      "+1.00 +1.00 × 180",
+      "+1.00 +1.00 × 090"
+     ],
+     "answer": 3,
+     "why": "Add the cylinder to the sphere (+2.00 + −1.00 = +1.00), flip the cylinder sign, rotate the axis 90°."
+    },
+    {
+     "prompt": "Which material has the lowest Abbe value (most chromatic aberration)?",
+     "choices": [
+      "CR-39",
+      "Polycarbonate",
+      "Trivex",
+      "High-index 1.67"
+     ],
+     "answer": 1,
+     "why": "Polycarbonate's Abbe is 30, the lowest of common lens materials."
+    },
+    {
+     "prompt": "The refractive index of CR-39 is approximately:",
+     "choices": [
+      "1.42",
+      "1.60",
+      "1.50",
+      "1.74"
+     ],
+     "answer": 2,
+     "why": "CR-39 sits at about 1.50 — the baseline the other materials are compared against."
+    },
+    {
+     "prompt": "A −12.00 spectacle Rx refit into contact lenses will need:",
+     "choices": [
+      "More minus power (about −13.00)",
+      "The same power (−12.00)",
+      "Less minus power (about −9.50)",
+      "Less minus power (about −10.50)"
+     ],
+     "answer": 3,
+     "why": "Vertex formula: −12.00 ÷ (1 + (0.012 × 12)) = −12.00 ÷ 1.144 ≈ −10.49. At the corneal plane a high minus lens gains effective power, so the contact lens needs less minus — about −10.50. The formula here is written with the absolute value of the sphere power; in signed form it is Fs ÷ (1 − d × Fs), and it gives the same result — about −10.50."
+    },
+    {
+     "prompt": "Anisometropia means:",
+     "choices": [
+      "The two eyes have significantly different refractive errors",
+      "Both eyes have exactly the same refractive error",
+      "One eye has no refractive error at all",
+      "The cornea has an irregular curvature"
+     ],
+     "answer": 0,
+     "why": "Different powers in the two eyes — the setup behind most vertical-imbalance problems at near."
+    }
+   ]
+  },
+  {
+   "id": "transposition",
+   "number": "1.2",
+   "title": "Transposition & Spherical Equivalent",
+   "intro": "The prescription on the doctor's pad and the lens the lab surfaces are written two different ways. This is how you get from one to the other.",
+   "lesson": [
+    {
+     "heading": "Why transposition exists",
+     "body": [
+      "Most labs surface lenses in minus-cylinder form. Many doctors write prescriptions in plus-cylinder form. Same lens, two notations — and before a plus-cylinder prescription can be ordered or verified against a minus-cylinder lens, somebody has to convert it. That conversion is transposition, and on the exam (and at the lensometer) it is not optional."
+     ]
+    },
+    {
+     "heading": "The three steps",
+     "body": [
+      "Transposing a spherocylinder prescription is always the same three moves, in this order:"
+     ],
+     "bullets": [
+      "1. Add the cylinder to the sphere. That sum is the new sphere.",
+      "2. Flip the sign of the cylinder. Plus becomes minus, minus becomes plus. The number itself does not change.",
+      "3. Rotate the axis 90°. If the axis is 90 or less, add 90. If it is over 90, subtract 90."
+     ]
+    },
+    {
+     "heading": "Spherical equivalent",
+     "body": [
+      "The spherical equivalent is what you get when you average the two principal meridians of a spherocylinder lens into a single spherical power. The formula is short: spherical equivalent = sphere + (cylinder ÷ 2). Half the cylinder, added to the sphere, sign and all.",
+      "Its most common use is fitting a spherical contact lens on an eye with a small amount of astigmatism: the spherical equivalent puts the circle of least confusion on the retina, which is the best compromise a spherical lens can offer. It also shows up when comparing powers and estimating the effective strength of a prescription at a glance."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "Transpose −2.00 +1.00 × 090.",
+     "choices": [
+      "−1.00 −1.00 × 090",
+      "−2.00 −1.00 × 180",
+      "−1.00 −1.00 × 180",
+      "−1.00 +1.00 × 180"
+     ],
+     "answer": 2,
+     "why": "New sphere: −2.00 + 1.00 = −1.00. Flip the cylinder sign. Axis 090 rotates to 180."
+    },
+    {
+     "prompt": "What is the spherical equivalent of +1.00 −2.00 × 180?",
+     "choices": [
+      "−1.00 D",
+      "Plano (0.00)",
+      "+0.50 D",
+      "−2.00 D"
+     ],
+     "answer": 1,
+     "why": "+1.00 plus half of −2.00 is zero."
+    },
+    {
+     "prompt": "When transposing, the new axis differs from the old axis by:",
+     "choices": [
+      "45 degrees",
+      "180 degrees",
+      "0 degrees — it stays the same",
+      "90 degrees"
+     ],
+     "answer": 3,
+     "why": "Always 90°: add 90 if the axis is 90 or less, subtract 90 if it is over 90."
+    },
+    {
+     "prompt": "The spherical equivalent is most often used to:",
+     "choices": [
+      "Convert a prescription to minus-cylinder form",
+      "Average the two principal meridians, e.g. for a spherical contact lens fit",
+      "Measure the back vertex power of a finished lens",
+      "Locate the optical center of a lens"
+     ],
+     "answer": 1,
+     "why": "It collapses sphere and cylinder into one average power — exactly what a spherical contact lens fit needs."
+    },
+    {
+     "prompt": "Transpose −4.50 +2.25 × 045.",
+     "choices": [
+      "−2.25 −2.25 × 045",
+      "−4.50 −2.25 × 135",
+      "−2.25 +2.25 × 135",
+      "−2.25 −2.25 × 135"
+     ],
+     "answer": 3,
+     "why": "New sphere: −4.50 + 2.25 = −2.25. Flip the cylinder sign. Axis 045 rotates to 135."
+    }
+   ],
+   "test": [
+    {
+     "prompt": "Transpose +3.25 −1.75 × 090.",
+     "choices": [
+      "+1.50 +1.75 × 180",
+      "+1.50 +1.75 × 090",
+      "+3.25 +1.75 × 180",
+      "+1.50 −1.75 × 180"
+     ],
+     "answer": 0,
+     "why": "New sphere: +3.25 + −1.75 = +1.50. Flip the cylinder sign. Axis 090 rotates to 180."
+    },
+    {
+     "prompt": "What is the spherical equivalent of −5.00 +2.50 × 180?",
+     "choices": [
+      "−2.50 D",
+      "−6.25 D",
+      "−3.75 D",
+      "−5.00 D"
+     ],
+     "answer": 2,
+     "why": "Sphere plus half the cylinder: −5.00 + 1.25 = −3.75."
+    },
+    {
+     "prompt": "Most labs surface lenses in:",
+     "choices": [
+      "Plus-cylinder form",
+      "Minus-cylinder form",
+      "Spherical form only",
+      "Whatever form the prescription was written in"
+     ],
+     "answer": 1,
+     "why": "That's why plus-cylinder prescriptions are transposed before ordering."
+    },
+    {
+     "prompt": "What is the spherical equivalent of +2.00 −0.50 × 090?",
+     "choices": [
+      "+2.25 D",
+      "+1.50 D",
+      "+2.00 D",
+      "+1.75 D"
+     ],
+     "answer": 3,
+     "why": "Sphere plus half the cylinder: +2.00 + −0.25 = +1.75."
+    },
+    {
+     "prompt": "An original axis of 085 transposes to:",
+     "choices": [
+      "085",
+      "095",
+      "175",
+      "265"
+     ],
+     "answer": 2,
+     "why": "Add 90 when transposing: 085 + 90 = 175."
+    }
+   ]
+  },
+  {
+   "id": "prentice",
+   "number": "1.3",
+   "title": "Prentice's Rule & Prism",
+   "intro": "Every decentered lens is a prism whether you ordered one or not. Prentice's rule tells you how much — and it is the most-tested math on the exam.",
+   "lesson": [
+    {
+     "heading": "What a prism diopter is",
+     "body": [
+      "Prism bends light without focusing it. Its strength is measured in prism diopters, written Δ. One prism diopter deviates a ray of light 1 centimeter at a distance of 1 meter. That is the whole definition, and the exam expects you to know it cold.",
+      "Prism is prescribed on purpose to help the eyes work together — but it also shows up uninvited, which is the subject of the rest of this topic."
+     ]
+    },
+    {
+     "heading": "Prentice's rule",
+     "body": [
+      "Look through a lens anywhere other than its optical center and you are looking through a prism. Prentice's rule quantifies it: Δ = decentration in centimeters × lens power in diopters.",
+      "The one step everyone fumbles is the units. Decentration is measured in millimeters at the bench, and the formula wants centimeters. Divide the millimeters by 10 first. A +4.00 lens decentered 5 mm gives 0.5 cm × 4.00 = 2Δ. Forget the conversion and you are off by a factor of ten — which is exactly the distractor the exam will offer you."
+     ],
+     "bullets": [
+      "Δ = decentration (cm) × power (D)",
+      "Convert millimeters to centimeters first: mm ÷ 10"
+     ]
+    },
+    {
+     "heading": "Unwanted prism",
+     "body": [
+      "Unwanted prism happens when the optical center of the finished lens misses the patient's pupil. The stronger the lens, the smaller the miss it takes to matter: a 2 mm error in a +10.00 lens induces 2Δ the patient never needed. Small amounts cause eyestrain and headaches; larger amounts can cause double vision. This is why PD measurements and optical center placement are verified, not assumed."
+     ]
+    },
+    {
+     "heading": "Slab-off prism",
+     "body": [
+      "In anisometropia — significantly different powers in the two eyes — the Prentice effect strikes at near even in perfectly made glasses. Looking down through the reading portion, the stronger lens induces more vertical prism than the weaker one, and the two eyes get pulled in different vertical directions.",
+      "Slab-off prism (bicentric grinding) corrects it: base-up prism is ground into the lower portion of the more minus (or less plus) lens, canceling the imbalance at the reading level. It is the standard answer whenever the exam asks about vertical imbalance at near in anisometropia."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "A +4.00 D lens decentered 5 mm induces how much prism?",
+     "choices": [
+      "20Δ",
+      "0.2Δ",
+      "2Δ",
+      "1.25Δ"
+     ],
+     "answer": 2,
+     "why": "Prentice's rule: 0.5 cm × 4.00 D = 2.00Δ."
+    },
+    {
+     "prompt": "Prentice's rule is:",
+     "choices": [
+      "Prism = decentration (mm) × lens power (D)",
+      "Prism = lens power (D) ÷ decentration (cm)",
+      "Prism = decentration (cm) × lens power (D)",
+      "Prism = decentration (cm) + lens power (D)"
+     ],
+     "answer": 2,
+     "why": "That's the formula. The trap is units — decentration has to be in centimeters, not millimeters."
+    },
+    {
+     "prompt": "A −6.00 D lens decentered 3 mm induces:",
+     "choices": [
+      "18Δ",
+      "1.8Δ",
+      "0.18Δ",
+      "2Δ"
+     ],
+     "answer": 1,
+     "why": "0.3 cm × 6.00 = 1.8Δ."
+    },
+    {
+     "prompt": "One prism diopter deviates a ray of light 1 cm at a distance of:",
+     "choices": [
+      "10 centimeters",
+      "1 meter",
+      "100 meters",
+      "1 foot"
+     ],
+     "answer": 1,
+     "why": "1 cm at 1 meter — that is the definition of a prism diopter."
+    },
+    {
+     "prompt": "Unwanted prism in finished glasses most often comes from:",
+     "choices": [
+      "A frame that sits too low on the nose",
+      "Using CR-39 instead of polycarbonate",
+      "Too much face form in the frame front",
+      "The optical center missing the patient's pupil"
+     ],
+     "answer": 3,
+     "why": "If the optical center isn't where the pupil is, Prentice's rule turns the miss into prism."
+    }
+   ],
+   "test": [
+    {
+     "prompt": "A +2.50 D lens decentered 4 mm induces:",
+     "choices": [
+      "10Δ",
+      "0.1Δ",
+      "1.0Δ",
+      "0.625Δ"
+     ],
+     "answer": 2,
+     "why": "0.4 cm × 2.50 D = 1.0Δ."
+    },
+    {
+     "prompt": "How much decentration of a +5.00 D lens induces 2.5Δ?",
+     "choices": [
+      "0.5 mm",
+      "2 mm",
+      "12.5 mm",
+      "5 mm"
+     ],
+     "answer": 3,
+     "why": "2.5 ÷ 5.00 = 0.5 cm = 5 mm."
+    },
+    {
+     "prompt": "Vertical imbalance at the reading level in anisometropia is corrected with:",
+     "choices": [
+      "Slab-off prism",
+      "Prism thinning",
+      "A larger blank size",
+      "Moving both optical centers up"
+     ],
+     "answer": 0,
+     "why": "Slab-off adds base-up prism in the reading portion of one lens to balance the vertical pull between the two eyes."
+    },
+    {
+     "prompt": "Prism in a lens is measured in:",
+     "choices": [
+      "Diopters (D)",
+      "Prism diopters (Δ)",
+      "Millimeters (mm)",
+      "Degrees (°)"
+     ],
+     "answer": 1,
+     "why": "Prism diopters, written Δ — not the same unit as lens power, even though both come from Prentice's rule."
+    },
+    {
+     "prompt": "A +10.00 D lens decentered 2 mm induces:",
+     "choices": [
+      "0.2Δ",
+      "20Δ",
+      "5Δ",
+      "2Δ"
+     ],
+     "answer": 3,
+     "why": "0.2 cm × 10.00 D = 2Δ. High power turns a small miss into real prism."
+    }
+   ]
+  },
+  {
+   "id": "power-cross",
+   "number": "1.4",
+   "title": "The Power Cross & Meridian Powers",
+   "intro": "A spherocylinder lens doesn't have one power — it has a power in every meridian. The power cross is how you keep track of the two that matter most, and how you find any one in between.",
+   "lesson": [
+    {
+     "heading": "Two principal meridians",
+     "body": [
+      "A spherocylinder lens has two principal meridians, always 90° apart. One carries the lens's weakest power, the other its strongest. Every meridian between them carries something in between.",
+      "The power cross is the diagram that shows the power in each principal meridian: two lines at right angles, each labeled with the power acting in that meridian. It is the standard way to lay out a meridian-power problem before you start calculating."
+     ]
+    },
+    {
+     "heading": "Along the axis, and 90° away",
+     "body": [
+      "In the meridian of the cylinder axis, only the sphere power acts — the cylinder contributes nothing along its own axis. Ninety degrees away from the axis, the full cylinder adds to the sphere.",
+      "Take −2.00 +1.00 × 180. In the 180 meridian the power is just the sphere: −2.00. In the 090 meridian the full cylinder is in effect: −2.00 + 1.00 = −1.00. Those are the two arms of the power cross, and every other meridian falls between them."
+     ],
+     "html": "<div class=\"diagram-card\" style=\"background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:16px;margin:16px 0;text-align:center;\">\n  <div style=\"font-weight:700;font-size:14px;color:#0f172a;margin-bottom:8px;\">\n    Power Cross: −2.00 +1.00 × 180\n  </div>\n  <svg viewBox=\"0 0 320 210\" width=\"100%\" style=\"max-width:320px;height:auto;\" role=\"img\" aria-label=\"Power cross diagram for minus 2.00 plus 1.00 axis 180\">\n    <line x1=\"160\" y1=\"30\" x2=\"160\" y2=\"180\" stroke=\"#2563eb\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n    <line x1=\"65\" y1=\"105\" x2=\"255\" y2=\"105\" stroke=\"#0f172a\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n    <circle cx=\"160\" cy=\"105\" r=\"4\" fill=\"#0f172a\"/>\n    <text x=\"160\" y=\"18\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#2563eb\">\n      090° Meridian (90° from axis)\n    </text>\n    <text x=\"160\" y=\"198\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#2563eb\">\n      −1.00 D (Sphere + Cyl)\n    </text>\n    <text x=\"58\" y=\"100\" text-anchor=\"end\" font-family=\"system-ui, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\">\n      180° Axis\n    </text>\n    <text x=\"58\" y=\"116\" text-anchor=\"end\" font-family=\"system-ui, sans-serif\" font-size=\"11\" fill=\"#475569\">\n      (Sphere only)\n    </text>\n    <text x=\"262\" y=\"109\" text-anchor=\"start\" font-family=\"system-ui, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#0f172a\">\n      −2.00 D\n    </text>\n  </svg>\n  <div style=\"font-size:12px;color:#475569;margin-top:6px;\">\n    0% cylinder acts along 180° · 100% cylinder acts along 090°\n  </div>\n</div>",
+     "bullets": [
+      "At the axis: power = sphere",
+      "90° from the axis: power = sphere + cylinder"
+     ]
+    },
+    {
+     "heading": "Meridians in between",
+     "body": [
+      "For any meridian in between, the cylinder contributes only part of itself. The formula is: power = sphere + cylinder × sin²(θ), where θ is the angle between that meridian and the axis.",
+      "Worked example: −2.00 +1.00 × 180, in the meridian 30° from the axis. sin²(30°) = 0.25, so only a quarter of the cylinder acts: −2.00 + (1.00 × 0.25) = −1.75. The values worth memorizing: sin² is 0.25 at 30°, 0.50 at 45°, 0.75 at 60°, and 1.00 at 90°."
+     ],
+     "bullets": [
+      "Power = sphere + cylinder × sin²(θ)",
+      "sin²(30°) = 0.25 · sin²(45°) = 0.50 · sin²(60°) = 0.75 · sin²(90°) = 1.00"
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "In −3.00 +1.50 × 180, the power in the 180 meridian is",
+     "choices": [
+      "−3.00 D",
+      "−1.50 D",
+      "−4.50 D",
+      "+1.50 D"
+     ],
+     "answer": 0,
+     "why": "Along the axis only the sphere acts; the cylinder adds nothing in its own axis meridian."
+    },
+    {
+     "prompt": "In −3.00 +1.50 × 180, the power in the 090 meridian is",
+     "choices": [
+      "−3.00 D",
+      "−4.50 D",
+      "−2.25 D",
+      "−1.50 D"
+     ],
+     "answer": 3,
+     "why": "Ninety degrees from the axis the full cylinder adds: −3.00 + 1.50 = −1.50."
+    },
+    {
+     "prompt": "A power cross shows",
+     "choices": [
+      "The base curves of the front and back surfaces",
+      "The lens power in each of the two principal meridians",
+      "The prism at the optical center",
+      "The cylinder axis only"
+     ],
+     "answer": 1,
+     "why": "It's the standard diagram for working meridian-power problems."
+    },
+    {
+     "prompt": "The two principal meridians of a spherocylinder lens are always",
+     "choices": [
+      "45 degrees apart",
+      "180 degrees apart",
+      "90 degrees apart",
+      "Set by the frame's shape"
+     ],
+     "answer": 2,
+     "why": "The strongest and weakest meridians sit at right angles."
+    },
+    {
+     "prompt": "A plano +1.00 × 180 lens has how much power 45° from its axis?",
+     "choices": [
+      "+1.00 D",
+      "+0.25 D",
+      "+0.50 D",
+      "Plano (0.00)"
+     ],
+     "answer": 2,
+     "why": "sin²(45°) = 0.5, so half the cylinder acts: 1.00 × 0.5 = +0.50."
+    }
+   ],
+   "test": [
+    {
+     "prompt": "In +2.00 −1.00 × 090, the power in the 090 meridian is",
+     "choices": [
+      "+1.00 D",
+      "+3.00 D",
+      "−1.00 D",
+      "+2.00 D"
+     ],
+     "answer": 3,
+     "why": "The axis meridian carries the sphere power alone."
+    },
+    {
+     "prompt": "In +2.00 −1.00 × 090, the power in the 180 meridian is",
+     "choices": [
+      "+1.00 D",
+      "+2.00 D",
+      "+3.00 D",
+      "+1.50 D"
+     ],
+     "answer": 0,
+     "why": "Sphere plus full cylinder: +2.00 + (−1.00) = +1.00."
+    },
+    {
+     "prompt": "The formula for power in an oblique meridian is",
+     "choices": [
+      "Sphere + cylinder × the angle from the axis",
+      "Sphere × sin² of the angle from the axis",
+      "Sphere + cylinder × sin² of the angle from the axis",
+      "Sphere + half the cylinder, at every angle"
+     ],
+     "answer": 2,
+     "why": "The cylinder's contribution grows with the square of the sine of the angle."
+    },
+    {
+     "prompt": "In −4.00 +2.00 × 180, the power in the 090 meridian is",
+     "choices": [
+      "−4.00 D",
+      "−2.00 D",
+      "−6.00 D",
+      "−3.00 D"
+     ],
+     "answer": 1,
+     "why": "−4.00 + 2.00 = −2.00 at 90° from the axis."
+    },
+    {
+     "prompt": "In −2.00 +1.00 × 180, the power in the meridian 30° from the axis is",
+     "choices": [
+      "−2.00 D",
+      "−1.00 D",
+      "−1.50 D",
+      "−1.75 D"
+     ],
+     "answer": 3,
+     "why": "sin²(30°) = 0.25, so −2.00 + (1.00 × 0.25) = −1.75."
+    }
+   ]
+  },
+  {
+   "id": "vertical-imbalance",
+   "number": "1.5",
+   "title": "Vertical Imbalance & Slab-Off",
+   "intro": "Topic 1.3 named slab-off as the fix. This is the math behind it: how much imbalance a pair of lenses actually creates at the reading point, and how much prism it takes to cancel it.",
+   "lesson": [
+    {
+     "heading": "What happens at the reading point",
+     "body": [
+      "When a multifocal wearer drops their eyes to read — roughly 8–10 mm below the distance optical centers — each lens induces vertical prism, by Prentice's rule from Topic 1.3. If the two eyes' powers in the vertical meridian differ, the prism differs too. That difference is vertical imbalance.",
+      "Equal powers produce equal prism, so there is no imbalance — the two eyes get pulled the same amount and fuse without a fight. Around 1.5Δ or more at the reading point, many wearers get symptoms — eye strain, even double vision — and correction is considered."
+     ]
+    },
+    {
+     "heading": "The worked example",
+     "body": [
+      "OD −1.00, OS −3.00, reading 10 mm below the centers. Convert first: 10 mm is 1.0 cm. Right eye: 1.0 × 1.00 = 1Δ. Left eye: 1.0 × 3.00 = 3Δ. Imbalance = 3Δ − 1Δ = 2Δ.",
+      "That is the whole method: Prentice's rule on each eye at the reading depth, then subtract. The difference between the two eyes is the number everything else is built on."
+     ],
+     "bullets": [
+      "Prism per eye = reading depth (cm) × power in the vertical meridian",
+      "Imbalance = the difference between the two eyes"
+     ]
+    },
+    {
+     "heading": "Slab-off and the alternatives",
+     "body": [
+      "Slab-off grinds base-up prism into the lower half of the most minus (least plus) lens, in the amount of the calculated imbalance. It acts only where the eye reads, and it leaves a visible line across the lower half of that lens — the patient will see it, so warn them it's coming and why.",
+      "Slab-off isn't the only answer. Separate single-vision reading glasses are centered for near, so no imbalance is induced in the first place. A contact lens on one eye moves with the eye and sidesteps the problem the same way."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "Vertical imbalance at the reading level is",
+     "choices": [
+      "The difference in vertical prism between the two eyes at the reading point",
+      "The total prism in both eyes added together",
+      "Prism prescribed on purpose for near work",
+      "A difference in seg heights between the two lenses"
+     ],
+     "answer": 0,
+     "why": "Each eye is looking through a different prism amount, so the eyes must fight to fuse."
+    },
+    {
+     "prompt": "OD −2.00 and OS −2.00, reading 10 mm below the centers: the imbalance is",
+     "choices": [
+      "2Δ",
+      "4Δ",
+      "0Δ",
+      "1Δ"
+     ],
+     "answer": 2,
+     "why": "Equal powers induce equal prism — it cancels out."
+    },
+    {
+     "prompt": "OD −1.00 and OS −4.00 spheres, reading 10 mm below the centers: the imbalance is",
+     "choices": [
+      "5Δ",
+      "4Δ",
+      "30Δ",
+      "3Δ"
+     ],
+     "answer": 3,
+     "why": "1.0 cm × (4.00 − 1.00) = 3Δ."
+    },
+    {
+     "prompt": "Slab-off prism is ground on",
+     "choices": [
+      "The most plus lens",
+      "The most minus (least plus) lens",
+      "Both lenses, split equally",
+      "Whichever lens is thicker"
+     ],
+     "answer": 1,
+     "why": "That lens needs the extra base-up prism at near."
+    },
+    {
+     "prompt": "Slab-off prism is",
+     "choices": [
+      "Base-down prism in the lower half of the lens",
+      "Base-up prism through the whole lens",
+      "Base-up prism in the lower half of the lens",
+      "Base-in prism at the reading point"
+     ],
+     "answer": 2,
+     "why": "It acts only where the eye reads, not in the distance portion."
+    }
+   ],
+   "test": [
+    {
+     "prompt": "OD +1.00 and OS +3.00, reading 8 mm below the centers: the imbalance is",
+     "choices": [
+      "16Δ",
+      "1.6Δ",
+      "3.2Δ",
+      "2Δ"
+     ],
+     "answer": 1,
+     "why": "0.8 cm × (3.00 − 1.00) = 1.6Δ."
+    },
+    {
+     "prompt": "Slab-off is generally considered when reading-level imbalance reaches about",
+     "choices": [
+      "0.5Δ or more",
+      "3Δ or more",
+      "1.5Δ or more",
+      "5Δ or more"
+     ],
+     "answer": 2,
+     "why": "Below that, most wearers tolerate the difference."
+    },
+    {
+     "prompt": "The amount of slab-off prescribed equals",
+     "choices": [
+      "Half the calculated imbalance",
+      "The full power of the stronger lens",
+      "A standard 2Δ for every patient",
+      "The calculated vertical imbalance at the reading point"
+     ],
+     "answer": 3,
+     "why": "The ground prism replaces exactly what the eyes were fighting."
+    },
+    {
+     "prompt": "A slab-off lens is recognized by",
+     "choices": [
+      "A visible line across the lower half of one lens",
+      "A line across the top of both lenses",
+      "A tint in the reading portion",
+      "A noticeably thicker center than the other lens"
+     ],
+     "answer": 0,
+     "why": "The prism is ground into the segment area only, leaving a line."
+    },
+    {
+     "prompt": "Besides slab-off, one way to manage vertical imbalance is",
+     "choices": [
+      "A larger frame",
+      "Prism thinning both lenses",
+      "Separate single-vision reading glasses",
+      "Raising both optical centers"
+     ],
+     "answer": 2,
+     "why": "Readers are centered for near, so no imbalance is induced."
+    }
+   ]
+  },
+  {
+   "id": "lens-materials",
+   "number": "2.1",
+   "title": "Lens Materials",
+   "intro": "What the lens is made of decides how thick it is, how safe it is, and how clean the vision through it stays. The exam wants the trade-offs cold.",
+   "lesson": [
+    {
+     "heading": "The everyday materials",
+     "body": [
+      "CR-39 is the standard plastic lens, and it has been the default for decades. Its refractive index is about 1.50 and its Abbe value is about 58 — the highest of the common plastics, which means the cleanest optics and the least color fringing. Nearly everything else is measured against it.",
+      "Polycarbonate trades optical purity for toughness. It is thinner and lighter than CR-39, inherently impact-resistant, and blocks ultraviolet light without any added coating — which is why it is the default choice for children and safety wear. The cost is an Abbe value of 30, the lowest of the common materials, so strong prescriptions can show color fringes at the edges.",
+      "Trivex splits the difference. It is impact-resistant like polycarbonate, but its Abbe value is around 43, so it delivers noticeably better optics while keeping the toughness. When a patient needs impact resistance but complains about polycarbonate's fringing, Trivex is the usual answer."
+     ],
+     "bullets": [
+      "CR-39: index ~1.50, Abbe ~58 — the baseline plastic",
+      "Polycarbonate: impact-resistant, UV-blocking, Abbe 30",
+      "Trivex: impact-resistant with better optics, Abbe ~43"
+     ]
+    },
+    {
+     "heading": "High-index and glass",
+     "body": [
+      "High-index materials — 1.67 and 1.74 are the common steps — bend light more strongly, so a strong prescription needs less material. A −8.00 lens in 1.67 is visibly thinner and lighter than the same power in CR-39. The trade-offs are real: high-index surfaces reflect more (anti-reflective coating is close to mandatory) and the lower Abbe values bring more chromatic aberration.",
+      "Crown glass is the oldest material still on the chart. It has the best scratch resistance and excellent optics — glass is hard, and hard surfaces stay clear. But it is heavy on the face and the least impact-safe material you can dispense, which is why it has nearly disappeared from everyday practice."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "The standard, long-time “plastic” lens material is",
+     "choices": [
+      "Polycarbonate",
+      "CR-39",
+      "Trivex",
+      "High-index 1.67"
+     ],
+     "answer": 1,
+     "why": "It's been the default plastic lens for decades."
+    },
+    {
+     "prompt": "Polycarbonate's biggest advantage is",
+     "choices": [
+      "It has the highest Abbe value",
+      "It is the cheapest material",
+      "It is inherently impact-resistant",
+      "It never scratches"
+     ],
+     "answer": 2,
+     "why": "That's why it's the default for kids and safety wear."
+    },
+    {
+     "prompt": "A Trivex lens is known for",
+     "choices": [
+      "Impact resistance with better optics (higher Abbe) than polycarbonate",
+      "Being the thinnest material available",
+      "The best scratch resistance of any material",
+      "The lowest cost of any material"
+     ],
+     "answer": 0,
+     "why": "Trivex pairs poly-like toughness with an Abbe around 43."
+    },
+    {
+     "prompt": "The main benefit of a 1.67 high-index lens for a −8.00 prescription is",
+     "choices": [
+      "Better impact resistance",
+      "A thinner, lighter lens",
+      "No need for anti-reflective coating",
+      "A higher Abbe value"
+     ],
+     "answer": 1,
+     "why": "Higher index bends light more, so less material is needed."
+    },
+    {
+     "prompt": "Crown glass's best quality is",
+     "choices": [
+      "Its light weight",
+      "Its impact resistance",
+      "Its low cost",
+      "Excellent scratch resistance and optics"
+     ],
+     "answer": 3,
+     "why": "Glass is hard and clear — but heavy and the least impact-safe."
+    }
+   ],
+   "test": [
+    {
+     "prompt": "The safest material choice for a child's glasses is",
+     "choices": [
+      "CR-39",
+      "Crown glass",
+      "Polycarbonate",
+      "High-index 1.74"
+     ],
+     "answer": 2,
+     "why": "Inherent impact resistance. Trivex is also acceptable, poly is the classic answer."
+    },
+    {
+     "prompt": "The Abbe value of a material describes",
+     "choices": [
+      "How much chromatic aberration it produces",
+      "How impact-resistant it is",
+      "Its refractive index",
+      "How much UV it blocks"
+     ],
+     "answer": 0,
+     "why": "Lower Abbe means more color fringing."
+    },
+    {
+     "prompt": "Polycarbonate blocks UV radiation",
+     "choices": [
+      "Only with a UV coating added",
+      "Only when tinted",
+      "Not at all",
+      "Inherently, without an added coating"
+     ],
+     "answer": 3,
+     "why": "UV protection is built into the material."
+    },
+    {
+     "prompt": "Compared with CR-39, a 1.74 lens of the same power will be",
+     "choices": [
+      "Thicker",
+      "Thinner",
+      "Heavier",
+      "Higher in Abbe value"
+     ],
+     "answer": 1,
+     "why": "The higher index needs less thickness to bend the same light."
+    },
+    {
+     "prompt": "Glass lenses are rarely dispensed today mainly because of",
+     "choices": [
+      "Poor optics",
+      "Cost of the material",
+      "Weight and impact safety",
+      "They cannot be tinted"
+     ],
+     "answer": 2,
+     "why": "Heavier on the face, and glass shatters."
+    }
+   ]
+  },
+  {
+   "id": "lens-designs",
+   "number": "2.2",
+   "title": "Lens Designs",
+   "intro": "Bifocals, trifocals, and progressives — how each design splits distance from near, and where each one bites the wearer.",
+   "lesson": [
+    {
+     "heading": "Segments and the add",
+     "body": [
+      "Every multifocal is built around one number: the add. The add is the difference between the distance power and the near power. A +2.00 add means the near portion of the lens is 2.00 diopters stronger than the distance portion — it says nothing by itself about what either power actually is.",
+      "The flat-top, or D-seg, is the most commonly dispensed bifocal in the US: a wide reading area with minimal image jump. The executive, or Franklin, bifocal is the easy one to spot — its segment spans the full width of the lens, line running edge to edge. A trifocal adds a third band between distance and near: the intermediate segment, usually ground at 50% of the add power, for the arm's-length distances neither portion handles well.",
+      "Image jump is the signature bifocal complaint with a physical cause. When the eye crosses the segment line, the prismatic effect changes abruptly, and the image visibly shifts. Designs that keep the segment's optical center near the top of the seg — the flat-top — jump less."
+     ],
+     "bullets": [
+      "Add = near power − distance power",
+      "Flat-top (D-seg): most common bifocal",
+      "Executive (Franklin): segment spans the full lens width",
+      "Trifocal intermediate: usually 50% of the add"
+     ]
+    },
+    {
+     "heading": "Progressives",
+     "body": [
+      "A progressive lens changes power gradually down a corridor instead of in one step, so there is no visible line. The cost of that smooth change is unwanted astigmatism pushed out to the sides of the corridor — peripheral distortion the wearer cannot use for clear vision. It is also what causes the “swim” sensation new wearers report when they turn their head; it is inherent to the design and usually fades as the wearer adapts.",
+      "Fitting a progressive is precise work because the design assumes an exact position: the fitting cross must align with the center of the pupil, which is why progressives are fit with monocular PDs and a pupil-center height. Occupational or “desk” progressives rearrange the same idea for work — they are optimized for intermediate and near distances, the computer-and-desk range, at the expense of distance."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "The “add” power of a multifocal is",
+     "choices": [
+      "The total near power",
+      "The difference between the distance power and the near power",
+      "Half the distance power",
+      "The cylinder power at near"
+     ],
+     "answer": 1,
+     "why": "A +2.00 add means the near portion is 2.00 D stronger than distance."
+    },
+    {
+     "prompt": "The most commonly dispensed bifocal segment in the US is the",
+     "choices": [
+      "Round seg",
+      "Executive (Franklin)",
+      "Flat-top (D-seg)",
+      "Ultex"
+     ],
+     "answer": 2,
+     "why": "It gives a wide reading area with minimal image jump."
+    },
+    {
+     "prompt": "An executive (Franklin) bifocal is identified by",
+     "choices": [
+      "A segment that spans the full width of the lens",
+      "A round segment at the bottom",
+      "No visible line",
+      "A segment at the top of the lens"
+     ],
+     "answer": 0,
+     "why": "The line runs edge to edge."
+    },
+    {
+     "prompt": "A progressive lens has no visible line, but it does have",
+     "choices": [
+      "No near power",
+      "Peripheral distortion beside the corridor",
+      "A segment line at the bottom",
+      "Image jump at the fitting cross"
+     ],
+     "answer": 1,
+     "why": "The power changes gradually, and the unwanted astigmatism sits in the periphery."
+    },
+    {
+     "prompt": "A trifocal's middle segment is usually",
+     "choices": [
+      "The same as the add power",
+      "25% of the add power",
+      "75% of the add power",
+      "50% of the add power"
+     ],
+     "answer": 3,
+     "why": "The intermediate band is typically half the reading add."
+    }
+   ],
+   "test": [
+    {
+     "prompt": "Image jump is felt when",
+     "choices": [
+      "The eye crosses the segment line of a bifocal",
+      "The wearer blinks",
+      "The frame slips down the nose",
+      "Looking through the center of a progressive"
+     ],
+     "answer": 0,
+     "why": "Prism changes abruptly at the line, so the image shifts."
+    },
+    {
+     "prompt": "A progressive's fitting cross must be aligned with",
+     "choices": [
+      "The lower eyelid",
+      "The center of the pupil",
+      "The top of the iris",
+      "The frame's geometric center"
+     ],
+     "answer": 1,
+     "why": "Fitting uses monocular PD and the pupil-center height."
+    },
+    {
+     "prompt": "The “swim” sensation new progressive wearers report comes from",
+     "choices": [
+      "A wrong PD",
+      "The design's peripheral distortion",
+      "Too much pantoscopic tilt",
+      "A loose frame"
+     ],
+     "answer": 1,
+     "why": "It's inherent to progressives and usually fades with adaptation."
+    },
+    {
+     "prompt": "A desk/occupational progressive is optimized for",
+     "choices": [
+      "Distance only",
+      "Sports and outdoor use",
+      "Intermediate and near distances",
+      "Night driving"
+     ],
+     "answer": 2,
+     "why": "It's built for computer-and-desk working distances, not driving."
+    },
+    {
+     "prompt": "Compared with a round segment, a flat-top segment produces",
+     "choices": [
+      "More image jump",
+      "Less image jump",
+      "No near power",
+      "A wider distance area"
+     ],
+     "answer": 1,
+     "why": "The segment's optical center sits near the top of the seg."
+    }
+   ]
+  },
+  {
+   "id": "lens-treatments",
+   "number": "2.3",
+   "title": "Lens Treatments & Options",
+   "intro": "Coatings and tints: what each one actually does — and the exam's favorite traps, photochromics behind a windshield and polarized lenses in front of an LCD screen.",
+   "lesson": [
+    {
+     "heading": "Coatings",
+     "body": [
+      "Anti-reflective coating attacks the reflections that bounce off the front and back surfaces of a lens. It works by thin-film interference: the coating is engineered so its own reflected waves cancel the surface reflections out. The wearer gets less glare and better night driving, and everyone else can see the wearer's eyes instead of two bright reflections.",
+      "Scratch-resistant coating is the quiet workhorse. Plastic scratches far more easily than glass, so a hard coat matters most on plastic lenses like CR-39 — it is the difference between a lens that hazes over in a year and one that stays clear."
+     ]
+    },
+    {
+     "heading": "Tints, photochromics, and polarized",
+     "body": [
+      "Photochromic lenses darken in response to ultraviolet light — UV is the trigger, not brightness alone. That is why they stay lighter behind a car windshield: the glass blocks most of the UV that activates them, so the lens never gets the signal to fully darken.",
+      "Polarized lenses carry a filter with a vertical axis that blocks glare reflected horizontally off flat surfaces — water, roads, hoods of cars. The same physics makes some LCD screens hard to read or go dark at certain angles, because the screen's light is polarized too. A gradient tint is simpler: darkest at the top of the lens, fading lighter toward the bottom, sun protection up high and a clearer view for reading below. A mirror coating is primarily cosmetic — it looks good and cuts some light, but fashion is the point. Blue-light lenses are marketed mainly for use with digital screens and the eye strain that comes with screen-heavy work."
+     ],
+     "bullets": [
+      "AR coating: destructive interference cancels reflections",
+      "Photochromics: triggered by UV — weak behind a windshield",
+      "Polarized: blocks horizontally reflected glare",
+      "Gradient tint: darkest at the top"
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "Anti-reflective coating mainly reduces",
+     "choices": [
+      "UV exposure",
+      "Surface reflections",
+      "Lens thickness",
+      "Chromatic aberration"
+     ],
+     "answer": 1,
+     "why": "Less glare, better night driving, and people can see your eyes."
+    },
+    {
+     "prompt": "Photochromic lenses darken in response to",
+     "choices": [
+      "Heat",
+      "Brightness alone",
+      "Ultraviolet light",
+      "Infrared light"
+     ],
+     "answer": 2,
+     "why": "UV is the trigger, not brightness alone."
+    },
+    {
+     "prompt": "Polarized lenses block glare that is",
+     "choices": [
+      "Reflected horizontally off flat surfaces like water and roads",
+      "Coming from directly overhead",
+      "Scattered inside the lens",
+      "Reflected off the back surface"
+     ],
+     "answer": 0,
+     "why": "The filter axis is vertical, so horizontal glare is cut."
+    },
+    {
+     "prompt": "A gradient tint is darkest",
+     "choices": [
+      "At the bottom of the lens",
+      "In the center",
+      "Evenly throughout",
+      "At the top of the lens"
+     ],
+     "answer": 3,
+     "why": "Dark up high for sun, lighter below for reading."
+    },
+    {
+     "prompt": "Scratch-resistant coating matters most on",
+     "choices": [
+      "Glass lenses",
+      "Plastic lenses like CR-39",
+      "Polycarbonate only",
+      "No lenses — it's cosmetic"
+     ],
+     "answer": 1,
+     "why": "Plastic scratches far more easily than glass."
+    }
+   ],
+   "test": [
+    {
+     "prompt": "Photochromics stay lighter behind a car windshield because",
+     "choices": [
+      "The glass is tinted",
+      "The windshield blocks most of the UV that activates them",
+      "The air conditioning cools them",
+      "They only work outdoors in summer"
+     ],
+     "answer": 1,
+     "why": "No UV, no full darkening."
+    },
+    {
+     "prompt": "Polarized lenses can make some LCD screens",
+     "choices": [
+      "Brighter",
+      "Easier to read",
+      "Hard to read or go dark at certain angles",
+      "Change color permanently"
+     ],
+     "answer": 2,
+     "why": "Both the lens and the screen are polarized."
+    },
+    {
+     "prompt": "AR coating works by",
+     "choices": [
+      "Absorbing reflected light in a dark layer",
+      "Destructive interference that cancels out reflections",
+      "Polarizing the surface",
+      "Making the surface harder"
+     ],
+     "answer": 1,
+     "why": "The coating's reflected waves are engineered to cancel."
+    },
+    {
+     "prompt": "A mirror coating is primarily",
+     "choices": [
+      "Impact protection",
+      "Cosmetic",
+      "Prescription-changing",
+      "Anti-fog"
+     ],
+     "answer": 1,
+     "why": "It looks good and cuts some light, but fashion is the point."
+    },
+    {
+     "prompt": "Blue-light lenses are marketed mainly for",
+     "choices": [
+      "Night driving",
+      "Use with digital screens",
+      "Water sports",
+      "Welding protection"
+     ],
+     "answer": 1,
+     "why": "They're sold for screen-heavy work and eye-strain claims."
+    }
+   ]
+  },
+  {
+   "id": "materials-by-the-numbers",
+   "number": "2.4",
+   "title": "Materials by the Numbers",
+   "intro": "Seven materials, two numbers each. The exam asks for the index and the Abbe value outright, material by material — so this is the one table in the book worth memorizing cold.",
+   "lesson": [
+    {
+     "heading": "The table",
+     "body": [
+      "Everyday lens materials, with the two numbers the exam keeps coming back to. The index of refraction says how strongly the material bends light. The Abbe value says how cleanly it does it — how little it spreads white light into color fringing."
+     ],
+     "table": {
+      "headers": [
+       "Material",
+       "Index",
+       "Abbe"
+      ],
+      "rows": [
+       [
+        "Crown glass",
+        "1.523",
+        "58"
+       ],
+       [
+        "CR-39",
+        "1.498",
+        "58"
+       ],
+       [
+        "Trivex",
+        "1.53",
+        "43"
+       ],
+       [
+        "Polycarbonate",
+        "1.586",
+        "30"
+       ],
+       [
+        "High-index 1.60",
+        "1.60",
+        "37"
+       ],
+       [
+        "High-index 1.67",
+        "1.67",
+        "32"
+       ],
+       [
+        "High-index 1.74",
+        "1.74",
+        "33"
+       ]
+      ]
+     }
+    },
+    {
+     "heading": "The pattern under the table",
+     "body": [
+      "The numbers are not random — there is a trade running down the whole table. As the index climbs, the lens gets thinner, because the material bends light harder and needs less of itself to do the job. But as the index climbs, the Abbe falls, which means more chromatic aberration: color fringing at the edges of the lens, worst in strong prescriptions. Thin and clean pull in opposite directions, and every row of the table is a different compromise between them.",
+      "Crown glass and CR-39 sit at the top for pure optics — both with an Abbe value of 58, the cleanest vision on the chart. Polycarbonate is the outlier to know best: at 1.586 it has the highest index of the everyday plastics, and at 30 it has the lowest Abbe. It wins on thinness and toughness and pays for it in fringing."
+     ],
+     "bullets": [
+      "Index up → thinner lens, Abbe down → more color fringing",
+      "Crown glass and CR-39: the cleanest optics (both Abbe 58)",
+      "Polycarbonate: highest index of the everyday plastics, lowest Abbe (30)"
+     ]
+    },
+    {
+     "heading": "A word on weight",
+     "body": [
+      "Glass feels heavy for a reason beyond thickness. Its specific gravity is about 2.5 — roughly double the plastics, which run about 1.1 to 1.5. Specific gravity is density compared to water, so at the same size, a glass lens weighs about twice what a plastic one does. Higher specific gravity means a heavier lens, full stop — one more reason glass has mostly left the building."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "The index of refraction of CR-39 is",
+     "choices": [
+      "1.523",
+      "1.498",
+      "1.586",
+      "1.67"
+     ],
+     "answer": 1,
+     "why": "The standard plastic's signature number — know it cold."
+    },
+    {
+     "prompt": "The Abbe value of CR-39 is",
+     "choices": [
+      "59",
+      "43",
+      "58",
+      "30"
+     ],
+     "answer": 2,
+     "why": "That high Abbe is why CR-39's optics are so clean."
+    },
+    {
+     "prompt": "The index of refraction of polycarbonate is",
+     "choices": [
+      "1.53",
+      "1.60",
+      "1.498",
+      "1.586"
+     ],
+     "answer": 3,
+     "why": "Often rounded to 1.59 — the highest index of the everyday plastics."
+    },
+    {
+     "prompt": "The index of refraction of crown glass is",
+     "choices": [
+      "1.523",
+      "1.498",
+      "1.53",
+      "1.586"
+     ],
+     "answer": 0,
+     "why": "The original lens material; 1.523 is its signature number."
+    },
+    {
+     "prompt": "Which everyday material has the lowest Abbe value?",
+     "choices": [
+      "Trivex, at 43",
+      "High-index 1.67, at 32",
+      "Polycarbonate, at 30",
+      "CR-39, at 58"
+     ],
+     "answer": 2,
+     "why": "Lowest Abbe means the most color fringing of the common materials."
+    }
+   ],
+   "test": [
+    {
+     "prompt": "The Abbe value of Trivex is",
+     "choices": [
+      "58",
+      "30",
+      "43",
+      "37"
+     ],
+     "answer": 2,
+     "why": "Much cleaner optics than polycarbonate at similar toughness."
+    },
+    {
+     "prompt": "The index of refraction of Trivex is",
+     "choices": [
+      "1.498",
+      "1.53",
+      "1.586",
+      "1.60"
+     ],
+     "answer": 1,
+     "why": "Just above CR-39, with far better impact resistance."
+    },
+    {
+     "prompt": "The Abbe value of 1.60 high-index plastic is",
+     "choices": [
+      "32",
+      "43",
+      "58",
+      "37"
+     ],
+     "answer": 3,
+     "why": "Thinner than CR-39, but the Abbe drops into the thirties."
+    },
+    {
+     "prompt": "The Abbe value of 1.67 high-index plastic is",
+     "choices": [
+      "32",
+      "30",
+      "37",
+      "59"
+     ],
+     "answer": 0,
+     "why": "Nearly as low as polycarbonate — thin has a price."
+    },
+    {
+     "prompt": "As a material's index of refraction goes up, its Abbe value generally",
+     "choices": [
+      "Goes up with it",
+      "Stays exactly the same",
+      "Goes down",
+      "Doubles"
+     ],
+     "answer": 2,
+     "why": "That's the trade — thinner lenses fringe more."
+    }
+   ]
+  },
+  {
+   "id": "frame-measurements",
+   "number": "3.1",
+   "title": "Frame Measurements & the Boxing System",
+   "intro": "A, B, DBL, ED — the numbers stamped on every frame, and the decentration math the lab expects you to do without blinking.",
+   "lesson": [
+    {
+     "heading": "The boxing system",
+     "body": [
+      "The boxing system draws the smallest rectangle that fits around the lens opening and measures that box. A is the horizontal width of the opening — the eye size, measured at the widest horizontal point. B is the vertical depth, measured at the deepest vertical point. DBL, the distance between lenses, is the bridge size: the shortest distance between the two lens openings.",
+      "Two of those numbers combine into the one the lab reaches for first. Frame PD = A + DBL — eye size plus bridge gives the distance between the two lens centers. Frame sizes are stamped on the temple in exactly these terms: 52□18 means a 52 mm eye size and an 18 mm bridge, a frame PD of 70 mm. Temple length is separate — the full length of the temple arm, measured from the hinge to the tip, including the ear bend."
+     ],
+     "bullets": [
+      "A: horizontal lens width (eye size)",
+      "B: vertical lens depth",
+      "DBL: distance between lenses (bridge)",
+      "Frame PD = A + DBL"
+     ]
+    },
+    {
+     "heading": "ED and decentration",
+     "body": [
+      "The effective diameter, ED, is the longest diagonal measurement from the lens's geometric center, and its job is practical: it sets the minimum blank size that can be cut into that frame. Undersize the blank and the lens will not cover the opening.",
+      "Decentration is how far the optical center must move from the frame's geometric center to sit in front of the patient's pupil. The math is one line: decentration per lens = (frame PD − patient PD) ÷ 2. A frame PD of 72 against a patient PD of 64 means each lens decenters 4 mm inward. Get it wrong and Prentice's rule from Chapter 1 turns the error into prism the patient never ordered."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "In the boxing system, the “A” measurement is",
+     "choices": [
+      "The vertical depth of the lens opening",
+      "The horizontal width of the lens opening (eye size)",
+      "The bridge size",
+      "The temple length"
+     ],
+     "answer": 1,
+     "why": "A is eye size, measured at the widest horizontal point."
+    },
+    {
+     "prompt": "DBL stands for",
+     "choices": [
+      "Distance between lenses (the bridge size)",
+      "Double bridge length",
+      "Distance between lens centers",
+      "Diagonal blank length"
+     ],
+     "answer": 0,
+     "why": "It's the shortest distance between the two lens openings."
+    },
+    {
+     "prompt": "Frame PD equals",
+     "choices": [
+      "A + B",
+      "A + DBL",
+      "B + DBL",
+      "A × DBL"
+     ],
+     "answer": 1,
+     "why": "Eye size plus bridge gives the distance between lens centers."
+    },
+    {
+     "prompt": "A frame marked 52□18 has a frame PD of",
+     "choices": [
+      "52 mm",
+      "18 mm",
+      "70 mm",
+      "34 mm"
+     ],
+     "answer": 2,
+     "why": "52 + 18 = 70."
+    },
+    {
+     "prompt": "The “B” measurement is",
+     "choices": [
+      "The horizontal width of the lens opening",
+      "The bridge size",
+      "The vertical depth of the lens opening",
+      "The effective diameter"
+     ],
+     "answer": 2,
+     "why": "B is measured at the deepest vertical point."
+    }
+   ],
+   "test": [
+    {
+     "prompt": "The effective diameter (ED) is used to find",
+     "choices": [
+      "The minimum lens blank size needed",
+      "The patient's PD",
+      "The seg height",
+      "The vertex distance"
+     ],
+     "answer": 0,
+     "why": "ED is the longest diagonal from the geometric center."
+    },
+    {
+     "prompt": "Decentration describes",
+     "choices": [
+      "How far the optical center must move from the frame's geometric center",
+      "The curve of the frame front",
+      "The tilt of the lens",
+      "The distance between the lenses"
+     ],
+     "answer": 0,
+     "why": "It's the shift needed to put the OC in front of the pupil."
+    },
+    {
+     "prompt": "Frame PD 72, patient PD 64 — decentration per lens is",
+     "choices": [
+      "8 mm",
+      "2 mm",
+      "4 mm",
+      "16 mm"
+     ],
+     "answer": 2,
+     "why": "(72 − 64) ÷ 2 = 4 mm inward per lens."
+    },
+    {
+     "prompt": "The numbers stamped inside a temple, 52□18, tell you",
+     "choices": [
+      "Temple length and color",
+      "Eye size 52, bridge 18",
+      "PD 52, seg height 18",
+      "Base curve and index"
+     ],
+     "answer": 1,
+     "why": "That stamp is the frame's boxing measurements."
+    },
+    {
+     "prompt": "Temple length refers to",
+     "choices": [
+      "The width of the frame front",
+      "The full length of the temple arm",
+      "The distance from lens to ear",
+      "The bridge length"
+     ],
+     "answer": 1,
+     "why": "Measured from the hinge to the tip, including the ear bend."
+    }
+   ]
+  },
+  {
+   "id": "fitting-adjustments",
+   "number": "3.2",
+   "title": "Fitting & Adjustments",
+   "intro": "Pads, temples, and tilt — the bench adjustments that decide whether a correct prescription actually works on a face.",
+   "lesson": [
+    {
+     "heading": "Pads and position",
+     "body": [
+      "Nose pads are the frame's height adjustment. Move the pads closer together and the frame rides higher on the nose; spread them apart and the frame settles lower. Most “my glasses sit too low” complaints are a ten-second pad adjustment, not a remake.",
+      "Pads also control how far the lenses sit from the eyes. If the wearer's lashes brush the lenses, the fix is to increase the vertex distance — move the frame slightly forward, usually through the pads. Vertex distance is not just comfort: on strong prescriptions it changes the effective power the eye actually receives."
+     ]
+    },
+    {
+     "heading": "Tilt, form, and alignment",
+     "body": [
+      "Pantoscopic tilt means the bottom of the lens sits closer to the face than the top; on a well-fit frame it runs about 10 degrees, in the 8–12 range. Retroscopic tilt is the opposite — top closer than bottom — and usually shows up as a problem, not a choice. Face form, or wrap, is the frame front curving to follow the curve of the face, keeping the lenses aligned with the eyes.",
+      "A frame that sits crooked, one lens higher than the other, most likely has a temple arm bent out of alignment — temple angle differences tilt the whole front. Glasses digging in behind the ears usually need the opposite of what patients ask for: less bend in the temple tips, since too much ear bend pulls the frame back and pinches. The four-point touch check settles alignment questions at the bench: set the front on a flat surface and confirm all four points touch — that verifies the front sits in one plane, not twisted."
+     ],
+     "bullets": [
+      "Pads closer together: frame rides higher",
+      "Pads apart: frame sits lower",
+      "Pantoscopic tilt: bottom closer, ~10° typical",
+      "Retroscopic tilt: top closer — the opposite"
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "Pantoscopic tilt means",
+     "choices": [
+      "The top of the lens sits closer to the face",
+      "The bottom of the lens sits closer to the face than the top",
+      "The frame wraps around the head",
+      "The lenses are rotated sideways"
+     ],
+     "answer": 1,
+     "why": "The lens tilts forward at the top, back at the bottom."
+    },
+    {
+     "prompt": "To raise a frame that sits too low, move the nose pads",
+     "choices": [
+      "Further apart",
+      "Closer together",
+      "Downward",
+      "Remove them"
+     ],
+     "answer": 1,
+     "why": "Narrower pads lift the frame up the nose."
+    },
+    {
+     "prompt": "A frame sitting crooked, one lens higher, most likely has",
+     "choices": [
+      "The wrong PD",
+      "A temple arm bent out of alignment",
+      "Too much face form",
+      "The wrong base curve"
+     ],
+     "answer": 1,
+     "why": "Temple angle differences tilt the front."
+    },
+    {
+     "prompt": "Face form (wrap) means",
+     "choices": [
+      "The frame front curves to follow the face",
+      "The frame is made of memory metal",
+      "The lenses are tinted",
+      "The temples curve behind the ears"
+     ],
+     "answer": 0,
+     "why": "A slight wrap keeps the lenses aligned with the eyes."
+    },
+    {
+     "prompt": "Retroscopic tilt is",
+     "choices": [
+      "The bottom of the lens closer to the face",
+      "No tilt at all",
+      "The top of the lens closer to the face than the bottom",
+      "A sideways rotation of the front"
+     ],
+     "answer": 2,
+     "why": "It's the opposite of pantoscopic tilt."
+    }
+   ],
+   "test": [
+    {
+     "prompt": "Typical pantoscopic tilt on a well-fit frame is about",
+     "choices": [
+      "0 degrees",
+      "10 degrees",
+      "25 degrees",
+      "45 degrees"
+     ],
+     "answer": 1,
+     "why": "Most fittings land in the 8–12 degree range."
+    },
+    {
+     "prompt": "If the wearer's lashes brush the lenses, you should",
+     "choices": [
+      "Decrease the vertex distance",
+      "Increase the vertex distance",
+      "Add more pantoscopic tilt",
+      "Move the pads closer together"
+     ],
+     "answer": 1,
+     "why": "Move the frame slightly forward, e.g. via the pads."
+    },
+    {
+     "prompt": "Glasses that dig in behind the ears usually need",
+     "choices": [
+      "More bend in the temple tips",
+      "Shorter temples",
+      "Less bend in the temple tips",
+      "Wider pads"
+     ],
+     "answer": 2,
+     "why": "Too much ear bend pulls the frame back and pinches."
+    },
+    {
+     "prompt": "The four-point touch check verifies",
+     "choices": [
+      "That the frame front sits in one plane, not twisted",
+      "The lens power",
+      "The patient's PD",
+      "The seg height"
+     ],
+     "answer": 0,
+     "why": "All four points touching a flat surface means no skew."
+    },
+    {
+     "prompt": "Vertex distance matters most because it changes",
+     "choices": [
+      "The lens color",
+      "The frame fit",
+      "The effective power of strong prescriptions",
+      "The Abbe value"
+     ],
+     "answer": 2,
+     "why": "Moving a strong lens changes the power the eye receives."
+    }
+   ]
+  },
+  {
+   "id": "verification-tolerances",
+   "number": "3.3",
+   "title": "Verification & Tolerances",
+   "intro": "Before a pair leaves the shop it gets verified — against ANSI Z80.1, the FDA drop ball, and the prescription that was actually ordered.",
+   "lesson": [
+    {
+     "heading": "The standards",
+     "body": [
+      "Finished dress eyewear in the US is verified against ANSI Z80.1, the standard for ophthalmic lenses and frames. Safety eyewear lives under a different standard, ANSI Z87.1 — keep the two straight, because the exam will happily swap them. On top of the standards sits a federal rule: every lens sold in the US must be impact-resistant, proven by the FDA drop-ball test, a steel ball dropped 50 inches onto the lens."
+     ]
+    },
+    {
+     "heading": "What gets checked, and where",
+     "body": [
+      "Verification covers power, axis, prism, and fit on the patient — the optics and the fitting both. Prism is verified at the major reference point (MRP), the point where the prescribed prism must be found. Axis is the tolerance that moves: as cylinder power increases, the axis tolerance gets tighter, because a few degrees off matters far more with a strong cylinder. An off-axis cylinder leaves residual astigmatism uncorrected, and the wearer notices it as blurred or distorted vision.",
+      "A polariscope reads mounting stress: a lens edged too tight shows bright stress patterns, a warning the optics can warp. And a lens can verify at the right power on the wrong base curve — the power reads correctly, but fit and feel in the frame suffer, and out of spec is out of spec: it still needs a remake."
+     ],
+     "bullets": [
+      "Dress eyewear: ANSI Z80.1 · Safety: ANSI Z87.1",
+      "FDA drop ball: steel ball, 50 inches, every US lens",
+      "Prism is verified at the MRP",
+      "Axis tolerance tightens as cylinder power rises"
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "Dress eyewear in the US is verified against",
+     "choices": [
+      "ANSI Z87.1",
+      "ANSI Z80.1",
+      "ISO 9001",
+      "OSHA 1910"
+     ],
+     "answer": 1,
+     "why": "Z80.1 is the standard for ophthalmic lenses and frames."
+    },
+    {
+     "prompt": "The FDA drop-ball test drops",
+     "choices": [
+      "A steel ball from 50 inches onto the lens",
+      "A lens from 50 inches onto steel",
+      "A steel ball from 12 inches",
+      "A weighted frame from 6 feet"
+     ],
+     "answer": 0,
+     "why": "Every lens sold in the US must be impact-resistant."
+    },
+    {
+     "prompt": "As cylinder power increases, the axis tolerance",
+     "choices": [
+      "Gets looser",
+      "Stays the same",
+      "Gets tighter",
+      "Disappears"
+     ],
+     "answer": 2,
+     "why": "A few degrees off matters more with a strong cylinder."
+    },
+    {
+     "prompt": "A stress pattern seen in a polariscope usually means",
+     "choices": [
+      "The lens has the wrong tint",
+      "The lens is mounted under stress (too tight)",
+      "The lens is polycarbonate",
+      "The axis is off"
+     ],
+     "answer": 1,
+     "why": "Stress shows as bright patterns and can warp optics."
+    },
+    {
+     "prompt": "Prism in a finished lens is checked at the",
+     "choices": [
+      "Geometric center",
+      "Edge of the lens",
+      "Major reference point (MRP)",
+      "Fitting cross only"
+     ],
+     "answer": 2,
+     "why": "The MRP is where the prescribed prism must be found."
+    }
+   ],
+   "test": [
+    {
+     "prompt": "Safety eyewear is covered by",
+     "choices": [
+      "ANSI Z80.1",
+      "ANSI Z87.1",
+      "The Eyeglasses Rule",
+      "HIPAA"
+     ],
+     "answer": 1,
+     "why": "Z87.1 is the occupational/protective eyewear standard."
+    },
+    {
+     "prompt": "If a cylinder's axis is off beyond tolerance, the wearer notices",
+     "choices": [
+      "Nothing at all",
+      "Blurred or distorted vision",
+      "Color fringing only",
+      "Double vision in one eye only"
+     ],
+     "answer": 1,
+     "why": "An off-axis cylinder leaves residual astigmatism uncorrected."
+    },
+    {
+     "prompt": "“Impact resistant” for dress lenses is a requirement of",
+     "choices": [
+      "ANSI",
+      "The FTC",
+      "The FDA",
+      "State licensing boards"
+     ],
+     "answer": 2,
+     "why": "Federal regulation, tested by the drop ball."
+    },
+    {
+     "prompt": "Before dispensing, a finished pair should be checked for",
+     "choices": [
+      "Power, axis, prism, and fit on the patient",
+      "Power only",
+      "Cosmetics only",
+      "Whatever the lab already checked"
+     ],
+     "answer": 0,
+     "why": "Verification covers the optics and the fitting."
+    },
+    {
+     "prompt": "A lens that verifies at the wrong base curve will most likely",
+     "choices": [
+      "Read the wrong power",
+      "Still read the right power but fit and feel wrong in the frame",
+      "Fail the drop-ball test",
+      "Change the axis"
+     ],
+     "answer": 1,
+     "why": "Power can be right while cosmetics and fit suffer — it still needs a remake if it's out of spec."
+    }
+   ]
+  },
+  {
+   "id": "minimum-blank-size",
+   "number": "3.4",
+   "title": "Minimum Blank Size",
+   "intro": "Topic 3.1 gave you ED and decentration as separate ideas. This is where they combine into the number the lab actually orders by — the smallest blank that will still cut out.",
+   "lesson": [
+    {
+     "heading": "What the blank has to survive",
+     "body": [
+      "The minimum blank size is the smallest round uncut lens blank that will still cut out for a given frame once the optical center is decentered to the patient's PD. Decentering moves the optical center off the middle of the frame shape, and the blank has to reach the far edge from that shifted position — not from the center.",
+      "The formula is one line: MBS = (frame PD − patient PD) + ED + 2. The difference between frame PD and patient PD is the total decentration, and every millimeter of it adds a millimeter to the blank you need. The final + 2 is a 2 mm allowance for cutting and edging, so the blank still covers once the edger takes its bite.",
+      "One assumption is baked into that formula: it works off total decentration, which treats both eyes as decentering by the same amount. When a patient's monocular PDs are asymmetric and one eye decenters more than the other, use twice the larger monocular decentration in place of the total, so the more-decentered side still cuts out."
+     ],
+     "bullets": [
+      "MBS = (frame PD − patient PD) + ED + 2",
+      "The + 2 mm is a cutting and edging allowance",
+      "Frame PD − patient PD = total decentration"
+     ]
+    },
+    {
+     "heading": "The worked example",
+     "body": [
+      "Frame 54□20, so the frame PD is 54 + 20 = 74. Patient PD 64, ED 58. MBS = (74 − 64) + 58 + 2 = 70 mm. Order anything under a 70 mm blank for that job and the lens will not cover the frame shape after decentration — it shows up as an unusable lens at the edger.",
+      "If the patient's PD equals the frame PD there is no decentration at all, and the minimum blank size is the ED plus the 2 mm allowance. Decentration is the only thing that pushes the blank bigger beyond that — every millimeter of it adds a millimeter."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "Minimum blank size is",
+     "choices": [
+      "The diameter of the finished lens",
+      "The smallest lens blank that will cut out for a given frame and patient PD",
+      "The smallest frame a blank can be ordered for",
+      "The ED of the frame"
+     ],
+     "answer": 1,
+     "why": "Any smaller and the decentered lens won't cover the shape."
+    },
+    {
+     "prompt": "The minimum blank size formula is",
+     "choices": [
+      "(Frame PD − patient PD) + A",
+      "Frame PD + patient PD + ED",
+      "(Frame PD ÷ 2) + ED",
+      "(Frame PD − patient PD) + ED + 2"
+     ],
+     "answer": 3,
+     "why": "Total decentration plus the effective diameter, plus the 2 mm cutting allowance."
+    },
+    {
+     "prompt": "Frame PD 74, patient PD 64, ED 58: the minimum blank size is",
+     "choices": [
+      "58 mm",
+      "70 mm",
+      "78 mm",
+      "64 mm"
+     ],
+     "answer": 1,
+     "why": "(74 − 64) + 58 + 2 = 70."
+    },
+    {
+     "prompt": "If the patient PD equals the frame PD, the minimum blank size equals",
+     "choices": [
+      "Zero",
+      "The frame PD",
+      "The ED plus 2 mm",
+      "Twice the ED"
+     ],
+     "answer": 2,
+     "why": "No decentration — just the ED plus the 2 mm cutting allowance."
+    },
+    {
+     "prompt": "More decentration does what to the required blank size?",
+     "choices": [
+      "Decreases it",
+      "Increases it",
+      "Has no effect on it",
+      "Matters only for plus lenses"
+     ],
+     "answer": 1,
+     "why": "The center moves farther from the middle of the shape, so the blank must reach farther."
+    }
+   ],
+   "test": [
+    {
+     "prompt": "Frame 52□18 (frame PD 70), patient PD 62, ED 55: minimum blank size is",
+     "choices": [
+      "55 mm",
+      "70 mm",
+      "65 mm",
+      "60 mm"
+     ],
+     "answer": 2,
+     "why": "(70 − 62) + 55 + 2 = 65."
+    },
+    {
+     "prompt": "The effective diameter is twice the distance from the geometric center to",
+     "choices": [
+      "The patient's pupil",
+      "The bridge",
+      "The nearest edge of the lens opening",
+      "The farthest edge of the lens opening"
+     ],
+     "answer": 3,
+     "why": "ED is the diameter of the smallest circle, centered on the GC, that covers the shape."
+    },
+    {
+     "prompt": "The minimum blank size matters when ordering uncut lenses because",
+     "choices": [
+      "It sets the lens thickness",
+      "It guarantees the blank is big enough after decentration",
+      "It determines the base curve",
+      "It replaces the PD measurement"
+     ],
+     "answer": 1,
+     "why": "A short blank shows up as an unusable lens at the edger."
+    },
+    {
+     "prompt": "Frame PD 72, patient PD 72, ED 60: minimum blank size is",
+     "choices": [
+      "72 mm",
+      "66 mm",
+      "120 mm",
+      "62 mm"
+     ],
+     "answer": 3,
+     "why": "Zero decentration — MBS is the ED plus the 2 mm allowance: 60 + 2 = 62."
+    },
+    {
+     "prompt": "A small-PD patient in a large frame needs",
+     "choices": [
+      "A smaller blank than the ED",
+      "Exactly the ED, always",
+      "A larger blank than the ED alone suggests",
+      "A blank equal to the frame PD"
+     ],
+     "answer": 2,
+     "why": "The big decentration pushes the optical center far off the shape's center."
+    }
+   ]
+  },
+  {
+   "id": "lensometer-use",
+   "number": "4.1",
+   "title": "The Lensometer",
+   "intro": "Chapter 1 introduced the lensometer as the instrument that reads back vertex power. This is the bench skill: mires, spotting, prism on the reticle, and reading the add.",
+   "lesson": [
+    {
+     "heading": "Reading the mires",
+     "body": [
+      "The lensometer's target lines are called mires, and focusing them is how every reading starts. If both sets of mires clear at the same drum setting, the lens is spherical. A cylinder clears its two meridians at different settings — that split is the cylinder power announcing itself.",
+      "Position matters: the lens sits with its back surface against the lens stop, which is what makes the reading a back vertex power. The rings on the reticle are calibrated in prism diopters — when the mires sit displaced from the reticle center, how far and in which direction they sit gives you the prism power and the base direction. Mires that appear broken or tilted at the set axis are telling you the cylinder axis is not at the drum's setting; rotate the axis drum until they straighten."
+     ],
+     "bullets": [
+      "Mires: the target lines you focus to read power",
+      "Both mire sets clear together = spherical lens",
+      "Back surface against the stop = back vertex power",
+      "Reticle rings read prism in prism diopters"
+     ]
+    },
+    {
+     "heading": "Spotting and the add",
+     "body": [
+      "Once a lens verifies, it gets spotted: ink dots marking the optical center and the MRP line. Those dots are what layout and edging work from, so a sloppy spot becomes a decentered lens downstream.",
+      "The add is read the same way it is defined — as a difference. Read the distance power, read the power through the segment, and subtract: the add is the distance power subtracted from the segment reading. Progressives get one special rule: verify them at the distance reference point marked on the lens, one of the engraved reference points the manufacturer put there for exactly this purpose. And if the name on an older chart says focimeter or vertometer, it is the same instrument — the lensometer has collected names over the years."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "The target lines in a lensometer are called the",
+     "choices": [
+      "Reticle",
+      "Mires",
+      "Crosshairs",
+      "Graticules"
+     ],
+     "answer": 1,
+     "why": "You focus the mires to read power."
+    },
+    {
+     "prompt": "If both sets of mires clear at the same drum setting, the lens is",
+     "choices": [
+      "Cylindrical",
+      "Prismatic",
+      "Spherical",
+      "Progressive"
+     ],
+     "answer": 2,
+     "why": "A cylinder would clear the two meridians at different settings."
+    },
+    {
+     "prompt": "The lens is placed in the lensometer with",
+     "choices": [
+      "Its front surface against the lens stop",
+      "Its back surface against the lens stop",
+      "Its top edge against the stop",
+      "Either surface — it makes no difference"
+     ],
+     "answer": 1,
+     "why": "That position reads back vertex power."
+    },
+    {
+     "prompt": "The add power is found by",
+     "choices": [
+      "Reading the segment only",
+      "Subtracting the distance power from the power read through the segment",
+      "Adding distance and near together",
+      "Halving the near power"
+     ],
+     "answer": 1,
+     "why": "The add is the difference between near and distance."
+    },
+    {
+     "prompt": "The ink dots spotted on a lens mark",
+     "choices": [
+      "The edge thickness",
+      "The optical center and the MRP line",
+      "The base curve",
+      "The fitting height"
+     ],
+     "answer": 1,
+     "why": "Spotting locates the points used for layout and edging."
+    }
+   ],
+   "test": [
+    {
+     "prompt": "The rings on the lensometer reticle are calibrated in",
+     "choices": [
+      "Diopters",
+      "Degrees",
+      "Prism diopters",
+      "Millimeters"
+     ],
+     "answer": 2,
+     "why": "Mire displacement from center reads as prism."
+    },
+    {
+     "prompt": "Mires that appear broken or tilted at the set axis tell you",
+     "choices": [
+      "The lens is scratched",
+      "The cylinder axis is not at the drum's setting",
+      "The lens has prism",
+      "The power is too strong to read"
+     ],
+     "answer": 1,
+     "why": "Rotate the axis drum until the mires straighten."
+    },
+    {
+     "prompt": "A lensometer is also called a",
+     "choices": [
+      "Keratometer",
+      "Focimeter (or vertometer)",
+      "Radiuscope",
+      "Phoropter"
+     ],
+     "answer": 1,
+     "why": "Same instrument, older names."
+    },
+    {
+     "prompt": "To read prism, you note",
+     "choices": [
+      "The color of the mires",
+      "How far and in which direction the mires sit from the reticle center",
+      "The drum setting only",
+      "The lens thickness"
+     ],
+     "answer": 1,
+     "why": "Displacement amount gives prism power; direction gives base direction."
+    },
+    {
+     "prompt": "When verifying a progressive, the lensometer reading is taken at",
+     "choices": [
+      "The fitting cross",
+      "The near zone",
+      "The distance reference point marked on the lens",
+      "The geometric center"
+     ],
+     "answer": 2,
+     "why": "Progressives are verified at their engraved reference points."
+    }
+   ]
+  },
+  {
+   "id": "pd-measurement",
+   "number": "4.2",
+   "title": "PD & Measurement Tools",
+   "intro": "PDs, seg heights, and vertex distance — the measurements that put the optics where the eyes actually are.",
+   "lesson": [
+    {
+     "heading": "Measuring PD",
+     "body": [
+      "A pupilometer measures PD using the corneal light reflexes: the patient looks at a target inside the instrument and the examiner aligns each eye's reflex. Reflex alignment beats estimating pupil centers, which is why the pupilometer exists. The older method, a ruler across the bridge, carries a classic weakness — parallax error: your viewing angle shifts the reading.",
+      "Monocular PDs — one measurement per eye — matter most for progressive and high-power lenses, where each lens's center has to sit exactly in front of its own pupil. The two numbers simply add: monocular PDs of 31 and 33 make a total PD of 64 mm. Near PD is always smaller than distance PD, because the eyes converge when reading and sit closer together at near."
+     ]
+    },
+    {
+     "heading": "Heights and vertex distance",
+     "body": [
+      "Segment heights are measured with the patient wearing the adjusted frame, looking straight ahead — heights only mean something in the frame's final position on the face. Each design has its landmark: a progressive's fitting height is measured to the center of the pupil, because the fitting cross belongs at pupil center. A flat-top bifocal's segment height is set at the lower limbus, the lower eyelid line. A trifocal's segment height sits higher, at the lower edge of the pupil, so the intermediate band lands where it can be used.",
+      "The distometer is the specialist of the group: it measures vertex distance, the space between the cornea and the back of the lens — a number that matters most on strong prescriptions, where millimeters change effective power."
+     ],
+     "bullets": [
+      "Pupilometer: corneal reflexes, accurate monocular PDs",
+      "Near PD < distance PD — the eyes converge",
+      "Progressive height: pupil center · Flat-top: lower limbus · Trifocal: lower pupil edge",
+      "Distometer: vertex distance"
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "A pupilometer measures PD using",
+     "choices": [
+      "The corneal light reflexes",
+      "The edges of the iris",
+      "The patient's estimate",
+      "The frame's boxing size"
+     ],
+     "answer": 0,
+     "why": "Reflex alignment is more accurate than estimating pupil centers."
+    },
+    {
+     "prompt": "Near PD is smaller than distance PD because",
+     "choices": [
+      "The pupils shrink at near",
+      "The eyes converge when reading",
+      "The frame sits lower at near",
+      "It isn't — near PD is larger"
+     ],
+     "answer": 1,
+     "why": "Inward-turning eyes sit closer together at near."
+    },
+    {
+     "prompt": "Monocular PDs matter most for",
+     "choices": [
+      "Sunglasses",
+      "Progressive and high-power lenses",
+      "Reading glasses only",
+      "Safety glasses"
+     ],
+     "answer": 1,
+     "why": "Each lens's center must sit exactly in front of its pupil."
+    },
+    {
+     "prompt": "A progressive's fitting height is measured to",
+     "choices": [
+      "The lower eyelid",
+      "The top of the iris",
+      "The center of the pupil",
+      "The bottom of the frame"
+     ],
+     "answer": 2,
+     "why": "The fitting cross belongs at pupil center."
+    },
+    {
+     "prompt": "A distometer measures",
+     "choices": [
+      "PD",
+      "Vertex distance",
+      "Seg height",
+      "Base curve"
+     ],
+     "answer": 1,
+     "why": "It gauges the space between cornea and lens."
+    }
+   ],
+   "test": [
+    {
+     "prompt": "Monocular PDs of 31 and 33 give a total PD of",
+     "choices": [
+      "62 mm",
+      "64 mm",
+      "66 mm",
+      "32 mm"
+     ],
+     "answer": 1,
+     "why": "31 + 33 = 64."
+    },
+    {
+     "prompt": "A flat-top bifocal's segment height is set at",
+     "choices": [
+      "The center of the pupil",
+      "The lower limbus (lower eyelid)",
+      "The upper eyelid",
+      "The bottom of the iris"
+     ],
+     "answer": 1,
+     "why": "The seg top should sit at the lower lid line."
+    },
+    {
+     "prompt": "A trifocal's segment height is set at",
+     "choices": [
+      "The lower limbus",
+      "The lower edge of the pupil",
+      "The center of the pupil",
+      "The top of the pupil"
+     ],
+     "answer": 1,
+     "why": "Higher than a bifocal's, so the intermediate band is usable."
+    },
+    {
+     "prompt": "The classic weakness of measuring PD with a ruler is",
+     "choices": [
+      "It takes too long",
+      "Parallax error",
+      "It needs batteries",
+      "It only works at distance"
+     ],
+     "answer": 1,
+     "why": "Your viewing angle shifts the reading — why pupilometers exist."
+    },
+    {
+     "prompt": "Segment height is measured with the patient",
+     "choices": [
+      "Looking down at a reading card",
+      "Wearing the adjusted frame, looking straight ahead",
+      "Not wearing the frame",
+      "Eyes closed"
+     ],
+     "answer": 1,
+     "why": "Heights only mean something in the frame's final position."
+    }
+   ]
+  },
+  {
+   "id": "other-instruments",
+   "number": "4.3",
+   "title": "Other Instruments",
+   "intro": "The rest of the exam room and the contact lens bench: keratometer, radiuscope, slit lamp, phoropter, tonometer, retinoscope — what each one is for.",
+   "lesson": [
+    {
+     "heading": "Contact lens instruments",
+     "body": [
+      "The keratometer measures the curvature of the front of the cornea — the central few millimeters only, about 3 mm, assuming the cornea is regular across that zone. Those “K” readings are used mainly for fitting contact lenses: the base curve of the lens is chosen from the corneal curvature.",
+      "Two instruments verify and evaluate the lenses themselves. A radiuscope measures the base curve of a rigid contact lens — it checks the lens's back surface curve against what was ordered. A slit lamp examines the front structures of the eye and checks contact lens fit, using its thin beam and magnification to show the cornea, the lens, and how the two meet. With fluorescein dye under blue light, the slit lamp evaluates the fit of rigid lenses: the dye pattern shows where the lens touches the cornea and where it clears."
+     ]
+    },
+    {
+     "heading": "Exam room instruments",
+     "body": [
+      "The phoropter is the instrument full of lenses the patient looks through during the exam — it is used to refract, to determine the prescription. An autorefractor automates the first pass: it provides an objective starting point for the refraction, which the doctor then refines. A retinoscope gets to a similar place by hand, giving an objective estimate of refractive error from the light reflex, without asking the patient anything at all.",
+      "The tonometer answers a different question entirely: it measures intraocular pressure, the key glaucoma screening number. Keep the group straight — curvature, pressure, refraction, and examination each have their own instrument, and the exam loves to shuffle them."
+     ],
+     "bullets": [
+      "Keratometer: central corneal curvature (~3 mm) for CL fitting",
+      "Radiuscope: rigid lens base curve · Slit lamp: front of the eye, CL fit",
+      "Phoropter: refraction · Tonometer: eye pressure",
+      "Retinoscope: objective refractive error"
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "A keratometer measures",
+     "choices": [
+      "Eye pressure",
+      "The curvature of the front of the cornea",
+      "The length of the eye",
+      "The pupil size"
+     ],
+     "answer": 1,
+     "why": "It reads the central few millimeters — the “K” readings."
+    },
+    {
+     "prompt": "K readings are used mainly for",
+     "choices": [
+      "Fitting contact lenses",
+      "Choosing frame sizes",
+      "Measuring PD",
+      "Testing color vision"
+     ],
+     "answer": 0,
+     "why": "The base curve is chosen from the corneal curvature."
+    },
+    {
+     "prompt": "A radiuscope measures",
+     "choices": [
+      "The diameter of the cornea",
+      "The base curve of a rigid contact lens",
+      "The power of a spectacle lens",
+      "The tear film thickness"
+     ],
+     "answer": 1,
+     "why": "It verifies the lens's back surface curve."
+    },
+    {
+     "prompt": "A slit lamp is used to",
+     "choices": [
+      "Measure eye pressure",
+      "Examine the front structures of the eye and check contact lens fit",
+      "Refract the patient",
+      "Measure the visual field"
+     ],
+     "answer": 1,
+     "why": "Its thin beam and magnification show the cornea, lens, and fit."
+    },
+    {
+     "prompt": "Fluorescein dye under blue light is used to evaluate",
+     "choices": [
+      "The fit of rigid contact lenses",
+      "Color vision",
+      "The retina",
+      "Eye pressure"
+     ],
+     "answer": 0,
+     "why": "The dye pattern shows where the lens touches or clears."
+    }
+   ],
+   "test": [
+    {
+     "prompt": "A phoropter is used to",
+     "choices": [
+      "Measure corneal curvature",
+      "Refract — determine the prescription",
+      "Measure eye pressure",
+      "Examine the retina"
+     ],
+     "answer": 1,
+     "why": "It's the instrument full of lenses the patient looks through."
+    },
+    {
+     "prompt": "A tonometer measures",
+     "choices": [
+      "Intraocular pressure",
+      "Pupil reactions",
+      "Corneal thickness only",
+      "Refractive error"
+     ],
+     "answer": 0,
+     "why": "Eye pressure is a key glaucoma screening number."
+    },
+    {
+     "prompt": "A retinoscope gives",
+     "choices": [
+      "A subjective refraction",
+      "An objective estimate of refractive error",
+      "A map of the cornea",
+      "A pressure reading"
+     ],
+     "answer": 1,
+     "why": "It reads the light reflex without asking the patient anything."
+    },
+    {
+     "prompt": "An autorefractor provides",
+     "choices": [
+      "The final prescription, always",
+      "An objective starting point for the refraction",
+      "A contact lens fit",
+      "A visual field test"
+     ],
+     "answer": 1,
+     "why": "The doctor refines from there."
+    },
+    {
+     "prompt": "A keratometer reads only the",
+     "choices": [
+      "Whole cornea",
+      "Peripheral cornea",
+      "Central cornea, about 3 mm",
+      "Back surface of the cornea"
+     ],
+     "answer": 2,
+     "why": "It assumes the cornea is regular across that zone."
+    }
+   ]
+  },
+  {
+   "id": "eye-structures",
+   "number": "5.1",
+   "title": "Structures of the Eye",
+   "intro": "The parts list: what focuses, what senses, what fills and what drains — and the numbers the exam loves, like the cornea doing two-thirds of the focusing work.",
+   "lesson": [
+    {
+     "heading": "The focusing parts",
+     "body": [
+      "The cornea is the eye's main lens. Of the eye's roughly +60 diopters of total focusing power, the cornea supplies about two-thirds — around +43 D. The crystalline lens behind it contributes the rest, and its job is fine focus: in accommodation, the ciliary muscle lets the lens round up so the eye can shift focus to near. That shape change, not eye movement or pupil size, is accommodation.",
+      "The iris is the eye's aperture. It controls the size of the pupil, adjusting how much light gets in — dilating in the dark, constricting in bright light."
+     ],
+     "bullets": [
+      "Cornea: ~+43 D of the eye's ~+60 D total",
+      "Crystalline lens: fine focus by accommodation",
+      "Iris: controls pupil size"
+     ]
+    },
+    {
+     "heading": "The sensing and support parts",
+     "body": [
+      "The retina lines the back of the eye and converts light into signals. Its photoreceptors split the work: rods handle vision in dim light, plus the periphery; cones handle color and detail. The fovea, at the center of the macula and packed with cones, is responsible for sharp central detail vision. The optic disc, where the optic nerve exits, has no photoreceptors at all — it is the natural blind spot in every healthy eye.",
+      "The fluids keep the shape and the pressure. The vitreous is the gel filling the back cavity of the eye, holding its shape behind the lens. Aqueous humor is produced by the ciliary body and drains through the trabecular meshwork — a production-and-drainage balance that sets eye pressure. On the surface, the tear film's oily layer comes from the meibomian glands in the lids, and the oil slows tear evaporation."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "The cornea provides about how much of the eye's total focusing power?",
+     "choices": [
+      "One-third (about +20 D)",
+      "Two-thirds (about +43 D of +60 D)",
+      "All of it (about +60 D)",
+      "Almost none"
+     ],
+     "answer": 1,
+     "why": "The cornea is the eye's main lens."
+    },
+    {
+     "prompt": "Accommodation is",
+     "choices": [
+      "The pupil getting smaller",
+      "The lens changing shape to focus at near",
+      "The eye moving in its socket",
+      "Tear production increasing"
+     ],
+     "answer": 1,
+     "why": "The ciliary muscle lets the lens round up for close work."
+    },
+    {
+     "prompt": "The iris controls",
+     "choices": [
+      "The size of the pupil",
+      "The shape of the lens",
+      "Eye pressure",
+      "The direction of gaze"
+     ],
+     "answer": 0,
+     "why": "It adjusts how much light gets in."
+    },
+    {
+     "prompt": "The fovea is responsible for",
+     "choices": [
+      "Night vision",
+      "Peripheral vision",
+      "Sharp central detail vision",
+      "Tear production"
+     ],
+     "answer": 2,
+     "why": "It's packed with cones and sits at the center of the macula."
+    },
+    {
+     "prompt": "The gel filling the back cavity of the eye is the",
+     "choices": [
+      "Aqueous",
+      "Vitreous",
+      "Tear film",
+      "Lens cortex"
+     ],
+     "answer": 1,
+     "why": "It holds the eye's shape behind the lens."
+    }
+   ],
+   "test": [
+    {
+     "prompt": "Aqueous humor is produced by the",
+     "choices": [
+      "Iris",
+      "Ciliary body",
+      "Trabecular meshwork",
+      "Cornea"
+     ],
+     "answer": 1,
+     "why": "It drains through the trabecular meshwork — a pressure balance."
+    },
+    {
+     "prompt": "The natural blind spot is caused by",
+     "choices": [
+      "The fovea",
+      "A cataract",
+      "The optic disc, which has no photoreceptors",
+      "The pupil"
+     ],
+     "answer": 2,
+     "why": "That's where the optic nerve exits."
+    },
+    {
+     "prompt": "Rod cells are used mainly for",
+     "choices": [
+      "Color vision",
+      "Vision in dim light",
+      "Sharp central detail",
+      "Focusing at near"
+     ],
+     "answer": 1,
+     "why": "Rods handle night and peripheral vision; cones do color and detail."
+    },
+    {
+     "prompt": "The oily layer of the tear film comes from the",
+     "choices": [
+      "Lacrimal gland",
+      "Meibomian glands",
+      "Conjunctiva",
+      "Cornea"
+     ],
+     "answer": 1,
+     "why": "The oil slows tear evaporation."
+    },
+    {
+     "prompt": "The light-sensitive layer lining the back of the eye is the",
+     "choices": [
+      "Choroid",
+      "Sclera",
+      "Retina",
+      "Iris"
+     ],
+     "answer": 2,
+     "why": "Its photoreceptors turn light into signals."
+    }
+   ]
+  },
+  {
+   "id": "refractive-errors",
+   "number": "5.2",
+   "title": "Refractive Errors & Vision",
+   "intro": "Myopia, hyperopia, astigmatism, presbyopia — where the light lands, and which lens sign fixes it.",
+   "lesson": [
+    {
+     "heading": "Where the light lands",
+     "body": [
+      "Every refractive error is a statement about where light focuses. In myopia, light focuses in front of the retina, and minus lenses move the focal point back onto it. In hyperopia, light focuses behind the retina — the eye is too short or too weak for its length — and plus lenses pull it forward. Emmetropia is the zero case: no refractive error, light landing exactly on the retina with no lens at all.",
+      "Astigmatism is a shape problem instead of a length problem: different curvatures in different meridians of the cornea or lens produce two focal lines instead of one point. In regular astigmatism the two principal meridians sit 90 degrees apart, which is what makes it correctable with a cylinder lens. With-the-rule astigmatism has its steepest meridian vertical, near 90 degrees."
+     ]
+    },
+    {
+     "heading": "The special cases",
+     "body": [
+      "Presbyopia gets confused with hyperopia constantly, and the exam knows it. Presbyopia is the age-related loss of accommodation — the lens stiffens with age until near focus runs out, usually becoming noticeable around age 40 to 45. It is not a change in eye length, and it happens to emmetropes and myopes too.",
+      "Two more definitions worth keeping straight. Amblyopia is reduced vision in an eye that is structurally normal — the brain favored the other eye during development, the classic “lazy eye.” And a myope's far point is a real point at a finite distance in front of the eye: beyond that distance, a myope cannot see clearly without correction."
+     ],
+     "bullets": [
+      "Myopia: focus in front — minus lenses",
+      "Hyperopia: focus behind — plus lenses",
+      "Presbyopia: accommodation loss, noticeable ~40–45",
+      "Emmetropia: no refractive error"
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "Myopia is corrected with",
+     "choices": [
+      "Plus lenses",
+      "Minus lenses",
+      "Cylinder only",
+      "Prism"
+     ],
+     "answer": 1,
+     "why": "They move the focal point back onto the retina."
+    },
+    {
+     "prompt": "In hyperopia, light focuses",
+     "choices": [
+      "In front of the retina",
+      "On the retina",
+      "Behind the retina",
+      "In two places at once"
+     ],
+     "answer": 2,
+     "why": "The eye is too short or too weak for its length."
+    },
+    {
+     "prompt": "Astigmatism is caused by",
+     "choices": [
+      "The lens clouding",
+      "Different curvatures in different meridians of the cornea or lens",
+      "The eye being too long",
+      "Loss of accommodation"
+     ],
+     "answer": 1,
+     "why": "Two focal lines instead of one point."
+    },
+    {
+     "prompt": "Presbyopia is",
+     "choices": [
+      "The eye growing longer with age",
+      "The age-related loss of accommodation",
+      "A clouding of the lens",
+      "An infection of the cornea"
+     ],
+     "answer": 1,
+     "why": "The lens stiffens with age; it is not a change in eye length."
+    },
+    {
+     "prompt": "Emmetropia means",
+     "choices": [
+      "Near-sightedness",
+      "Far-sightedness",
+      "No refractive error",
+      "Astigmatism in both eyes"
+     ],
+     "answer": 2,
+     "why": "Light focuses exactly on the retina with no lens."
+    }
+   ],
+   "test": [
+    {
+     "prompt": "Presbyopia usually becomes noticeable around age",
+     "choices": [
+      "25 to 30",
+      "40 to 45",
+      "55 to 60",
+      "65 to 70"
+     ],
+     "answer": 1,
+     "why": "That's when near focus starts running out."
+    },
+    {
+     "prompt": "In regular astigmatism, the two principal meridians are",
+     "choices": [
+      "45 degrees apart",
+      "Parallel",
+      "90 degrees apart",
+      "In the same meridian"
+     ],
+     "answer": 2,
+     "why": "Regular astigmatism is correctable with a cylinder lens."
+    },
+    {
+     "prompt": "With-the-rule astigmatism has its steepest meridian",
+     "choices": [
+      "Horizontal (near 180 degrees)",
+      "Vertical (near 90 degrees)",
+      "At 45 degrees",
+      "There is no steep meridian"
+     ],
+     "answer": 1,
+     "why": "“With the rule” means the vertical meridian is steepest."
+    },
+    {
+     "prompt": "Amblyopia is",
+     "choices": [
+      "A clouded lens",
+      "Reduced vision in an eye that is structurally normal",
+      "A torn retina",
+      "An eye that turns inward"
+     ],
+     "answer": 1,
+     "why": "The brain favored the other eye during development — the “lazy eye.”"
+    },
+    {
+     "prompt": "A myope's far point is",
+     "choices": [
+      "At infinity",
+      "Behind the eye",
+      "A real point at a finite distance in front of the eye",
+      "At the retina"
+     ],
+     "answer": 2,
+     "why": "Beyond that distance, a myope can't see clearly without correction."
+    }
+   ]
+  },
+  {
+   "id": "common-conditions",
+   "number": "5.3",
+   "title": "Common Conditions",
+   "intro": "The conditions patients will name at your counter — what each one is, and the one presentation that means refer today, not eventually.",
+   "lesson": [
+    {
+     "heading": "The slow ones",
+     "body": [
+      "A cataract is a clouding of the crystalline lens: the lens turns hazy and vision fogs gradually. Glaucoma is a different kind of threat — it damages the optic nerve, often linked to high eye pressure, and takes peripheral vision first, which is why patients notice it late. Age-related macular degeneration works the other end of the visual field: it mainly affects central vision, since the macula handles detail while the periphery survives, and it is the leading cause of vision loss in older adults in the US. Diabetic retinopathy damages the blood vessels of the retina, weakened by years of high blood sugar."
+     ]
+    },
+    {
+     "heading": "The ones to act on",
+     "body": [
+      "Two presentations outrank everything else in this topic. A sudden shower of new floaters with flashes of light can signal a retinal tear or detachment — that combination needs a prompt referral, because it can be sight-threatening. Sudden vision loss is the same-day referral, full stop; gradual changes usually are not emergencies, sudden ones are.",
+      "The everyday conditions round out the list. A stye (hordeolum) is an infection of an eyelid gland — a tender red bump at the lid margin. Conjunctivitis is inflammation of the conjunctiva, the “pink eye” patients self-diagnose weekly. Keratoconus is a thinning cornea that bulges into a cone shape, creating irregular astigmatism that glasses may not fix."
+     ],
+     "bullets": [
+      "Cataract: clouded lens · Glaucoma: optic nerve",
+      "AMD: central vision, leading cause of loss in older adults",
+      "Sudden floaters + flashes: possible retinal tear — refer promptly",
+      "Sudden vision loss: same-day referral"
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "A cataract is",
+     "choices": [
+      "A clouding of the crystalline lens",
+      "Damage to the optic nerve",
+      "A torn retina",
+      "An infected eyelid gland"
+     ],
+     "answer": 0,
+     "why": "The lens turns hazy, so vision fogs gradually."
+    },
+    {
+     "prompt": "Glaucoma damages the",
+     "choices": [
+      "Cornea",
+      "Optic nerve",
+      "Crystalline lens",
+      "Retina's blood vessels only"
+     ],
+     "answer": 1,
+     "why": "Often linked to high eye pressure, it takes peripheral vision first."
+    },
+    {
+     "prompt": "Age-related macular degeneration mainly affects",
+     "choices": [
+      "Peripheral vision",
+      "Central vision",
+      "Night vision only",
+      "Color vision only"
+     ],
+     "answer": 1,
+     "why": "The macula handles detail; the periphery survives."
+    },
+    {
+     "prompt": "Diabetic retinopathy damages",
+     "choices": [
+      "The blood vessels of the retina",
+      "The optic disc only",
+      "The tear glands",
+      "The lens"
+     ],
+     "answer": 0,
+     "why": "High blood sugar weakens the retinal vessels."
+    },
+    {
+     "prompt": "A stye (hordeolum) is",
+     "choices": [
+      "A retinal tear",
+      "An infection of an eyelid gland",
+      "A cone-shaped cornea",
+      "Inflammation of the conjunctiva"
+     ],
+     "answer": 1,
+     "why": "A tender red bump at the lid margin."
+    }
+   ],
+   "test": [
+    {
+     "prompt": "The leading cause of vision loss in older adults in the US is",
+     "choices": [
+      "Glaucoma",
+      "Cataract",
+      "Age-related macular degeneration",
+      "Diabetic retinopathy"
+     ],
+     "answer": 2,
+     "why": "It tops the list for the over-60 crowd."
+    },
+    {
+     "prompt": "A sudden shower of new floaters and flashes of light can signal",
+     "choices": [
+      "A stye",
+      "A retinal tear or detachment",
+      "Presbyopia",
+      "Dry eye"
+     ],
+     "answer": 1,
+     "why": "That combination needs a prompt referral — it can be sight-threatening."
+    },
+    {
+     "prompt": "Conjunctivitis is inflammation of the",
+     "choices": [
+      "Cornea",
+      "Conjunctiva",
+      "Iris",
+      "Retina"
+     ],
+     "answer": 1,
+     "why": "That's “pink eye” — the clear tissue over the white of the eye."
+    },
+    {
+     "prompt": "Keratoconus is",
+     "choices": [
+      "A thinning cornea that bulges into a cone shape",
+      "A clouded lens",
+      "An infected gland",
+      "A detached retina"
+     ],
+     "answer": 0,
+     "why": "It creates irregular astigmatism that glasses may not fix."
+    },
+    {
+     "prompt": "Which patient should be referred the same day?",
+     "choices": [
+      "One with gradually blurry near vision",
+      "One with sudden vision loss",
+      "One with itchy eyes in spring",
+      "One whose glasses feel loose"
+     ],
+     "answer": 1,
+     "why": "Sudden loss is an emergency; gradual changes usually are not."
+    }
+   ]
+  },
+  {
+   "id": "eyeglasses-rule",
+   "number": "6.1",
+   "title": "The Eyeglasses Rule",
+   "intro": "The FTC rule every optician works under: the prescription is the patient's, handed over automatically after the exam — and it has been that way since 1978.",
+   "lesson": [
+    {
+     "heading": "Automatic release",
+     "body": [
+      "The FTC's Eyeglasses Rule, part of the Ophthalmic Practice Rules in effect since 1978, requires the prescriber to hand the patient a copy of their prescription automatically after the exam. “Prescription release” means exactly that: the Rx is handed over as part of the exam, whether the patient asks or not.",
+      "The prohibitions are as specific as the requirement. A prescriber may not require the patient to sign a waiver in order to receive their prescription. A prescriber may not charge an extra fee for releasing the prescription itself — the exam fee covers it. And requiring a patient to buy glasses in-house as a condition of the exam violates the rule outright: the exam and the sale must stay separate, because the patient is free to fill their glasses prescription anywhere they choose. That freedom is the entire point of the rule."
+     ],
+     "bullets": [
+      "Release is automatic — no asking, no waiver, no extra fee",
+      "No requiring an in-house purchase",
+      "The patient may fill the Rx anywhere",
+      "In effect since 1978, enforced by the FTC"
+     ]
+    },
+    {
+     "heading": "The edges of the rule",
+     "body": [
+      "The federal rule does not set expiration dates — the expiration date on a glasses prescription is set by state law, which is why the same prescription can carry different expirations in different states. The prescription belongs to the patient in a practical sense too: if a patient loses their copy, the office should provide another copy on request. Enforcement sits with the Federal Trade Commission, which owns both this rule and the Contact Lens Rule in the next topic."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "Under the FTC Eyeglasses Rule, after an exam the prescriber must",
+     "choices": [
+      "Mail the prescription within 30 days",
+      "Give the patient a copy of their prescription automatically",
+      "Give the prescription only if the patient asks twice",
+      "Keep the prescription on file only"
+     ],
+     "answer": 1,
+     "why": "No asking, no forms — release is automatic."
+    },
+    {
+     "prompt": "A prescriber may NOT require the patient to",
+     "choices": [
+      "Pay for the exam",
+      "Sign a waiver in order to receive their prescription",
+      "Show identification",
+      "Make an appointment"
+     ],
+     "answer": 1,
+     "why": "Conditioning release on a waiver is prohibited."
+    },
+    {
+     "prompt": "A prescriber may not charge an extra fee for",
+     "choices": [
+      "The eye exam",
+      "Releasing the prescription itself",
+      "Fitting glasses",
+      "After-hours appointments"
+     ],
+     "answer": 1,
+     "why": "The exam fee covers it; the Rx can't be held for more money."
+    },
+    {
+     "prompt": "The patient is free to fill their glasses prescription",
+     "choices": [
+      "Only at the prescriber's office",
+      "Only at a licensed chain",
+      "Anywhere they choose",
+      "Only by mail order"
+     ],
+     "answer": 2,
+     "why": "That freedom is the entire point of the rule."
+    },
+    {
+     "prompt": "The Eyeglasses Rule has been in effect since",
+     "choices": [
+      "1968",
+      "1978",
+      "1998",
+      "2010"
+     ],
+     "answer": 1,
+     "why": "The FTC's Ophthalmic Practice Rules date to 1978."
+    }
+   ],
+   "test": [
+    {
+     "prompt": "“Prescription release” means",
+     "choices": [
+      "Handing the patient their Rx as part of the exam, whether they ask or not",
+      "Mailing the Rx to another office",
+      "Releasing records to an insurer",
+      "Posting the Rx online"
+     ],
+     "answer": 0,
+     "why": "It's automatic, not on request."
+    },
+    {
+     "prompt": "Requiring a patient to buy glasses in-house as a condition of the exam violates",
+     "choices": [
+      "ANSI Z80.1",
+      "The Eyeglasses Rule",
+      "HIPAA",
+      "State sales tax law"
+     ],
+     "answer": 1,
+     "why": "The exam and the sale must stay separate."
+    },
+    {
+     "prompt": "The expiration date on a glasses prescription is set by",
+     "choices": [
+      "Federal law",
+      "The FTC",
+      "State law",
+      "The prescriber's office policy only"
+     ],
+     "answer": 2,
+     "why": "The federal rule doesn't set expirations; states do."
+    },
+    {
+     "prompt": "If a patient loses their copy of the prescription, the office should",
+     "choices": [
+      "Charge for a new exam",
+      "Provide another copy on request",
+      "Refuse — one copy only",
+      "Mail it to their insurer"
+     ],
+     "answer": 1,
+     "why": "The prescription belongs to the patient."
+    },
+    {
+     "prompt": "The Eyeglasses Rule is enforced by the",
+     "choices": [
+      "FDA",
+      "Federal Trade Commission (FTC)",
+      "ANSI",
+      "State boards only"
+     ],
+     "answer": 1,
+     "why": "Both the Eyeglasses Rule and Contact Lens Rule are FTC rules."
+    }
+   ]
+  },
+  {
+   "id": "contact-lens-rule",
+   "number": "6.2",
+   "title": "The Contact Lens Rule",
+   "intro": "A contact lens is a specific product, not just powers: brand, base curve, diameter — plus passive verification and the one-year floor on expirations.",
+   "lesson": [
+    {
+     "heading": "Release and contents",
+     "body": [
+      "The Contact Lens Rule mirrors the Eyeglasses Rule with one timing difference: the contact lens prescription is released after the fitting is complete, because the Rx isn't final until the fit is proven on the eye. Release is then automatic — the prescriber must give the patient a copy after the fitting, whether they ask or not — and patients may buy their contact lenses from any seller they choose, with a valid prescription.",
+      "The document itself carries more than a glasses Rx. Beyond the powers, a contact lens Rx includes brand (or material), base curve, and diameter, because a lens is a specific product, not just numbers. That is also why a glasses prescription cannot be used to order contact lenses: contacts need additional specifications and a fitting. The brand is part of the prescription and can't be swapped by the seller — with one exception: the identical lens from the same manufacturer sold under a different, private label."
+     ],
+     "bullets": [
+      "Released after the fitting is complete, automatically",
+      "Adds brand/material, base curve, and diameter",
+      "Brand is part of the Rx — private-label identical lens is the one exception"
+     ]
+    },
+    {
+     "heading": "Verification and expiration",
+     "body": [
+      "Sellers verify prescriptions with the prescriber before shipping. The rule's famous mechanism is passive verification: if the prescriber doesn't respond within 8 business hours, the prescription is considered verified and the sale may proceed. Silence inside the window counts as a yes.",
+      "Expiration has a federal floor. A contact lens prescription lasts at least one year by federal rule; a prescriber may set a shorter expiration only with a documented medical reason, recorded in the patient's file."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "The contact lens prescription is released",
+     "choices": [
+      "Before the exam",
+      "After the fitting is complete",
+      "Only when lenses are purchased in-house",
+      "After one year of wear"
+     ],
+     "answer": 1,
+     "why": "The Rx isn't final until the fit is proven on the eye."
+    },
+    {
+     "prompt": "A contact lens Rx includes, beyond a glasses Rx",
+     "choices": [
+      "Brand, base curve, and diameter",
+      "Frame size and PD",
+      "Insurance codes",
+      "The patient's occupation"
+     ],
+     "answer": 0,
+     "why": "A lens is a specific product, not just powers."
+    },
+    {
+     "prompt": "The brand on a contact lens prescription",
+     "choices": [
+      "Is a suggestion the seller may swap freely",
+      "Is part of the prescription and can't be swapped by the seller",
+      "Matters only for colored lenses",
+      "Can be changed by the patient at checkout"
+     ],
+     "answer": 1,
+     "why": "Sellers must dispense the prescribed brand (one private-label exception aside)."
+    },
+    {
+     "prompt": "A glasses prescription cannot be used to order contact lenses because",
+     "choices": [
+      "Glasses prescriptions expire sooner",
+      "Contacts need additional specifications and a fitting",
+      "Contact lenses are not regulated",
+      "The powers are always different by exactly 1.00 D"
+     ],
+     "answer": 1,
+     "why": "Powers alone don't define a contact lens."
+    },
+    {
+     "prompt": "Contact lens prescriptions last at least",
+     "choices": [
+      "Six months, by federal rule",
+      "One year, by federal rule",
+      "Two years, by federal rule",
+      "However long the prescriber prefers, no minimum"
+     ],
+     "answer": 1,
+     "why": "Shorter requires a documented medical reason."
+    }
+   ],
+   "test": [
+    {
+     "prompt": "“Passive verification” means",
+     "choices": [
+      "The prescriber verifies by phone within an hour",
+      "The sale may proceed if the prescriber doesn't respond within 8 business hours",
+      "No verification is ever needed",
+      "The patient verifies their own prescription"
+     ],
+     "answer": 1,
+     "why": "Silence within the window counts as verified."
+    },
+    {
+     "prompt": "A seller may dispense a different label than the prescribed brand only when",
+     "choices": [
+      "The patient asks for a cheaper lens",
+      "It is the identical lens from the same manufacturer, sold under another label",
+      "The prescribed brand is out of stock",
+      "The seller is out of state"
+     ],
+     "answer": 1,
+     "why": "Private-label versions of the same lens are the one exception."
+    },
+    {
+     "prompt": "Under the Contact Lens Rule, the prescriber must give the patient a copy of the CL Rx",
+     "choices": [
+      "Only if they ask",
+      "After the fitting, whether they ask or not",
+      "Only by mail",
+      "Only when they buy lenses in-house"
+     ],
+     "answer": 1,
+     "why": "Release is automatic, like glasses."
+    },
+    {
+     "prompt": "A prescriber may set a CL expiration shorter than one year only",
+     "choices": [
+      "For new patients",
+      "With a documented medical reason",
+      "During a sale",
+      "Never — it is always two years"
+     ],
+     "answer": 1,
+     "why": "The reason must be in the patient's record."
+    },
+    {
+     "prompt": "Patients may buy their contact lenses",
+     "choices": [
+      "Only from the prescriber",
+      "Only from the fitting office's website",
+      "From any seller they choose, with a valid prescription",
+      "Only in person"
+     ],
+     "answer": 2,
+     "why": "The Rx is portable, same as glasses."
+    }
+   ]
+  },
+  {
+   "id": "standards-licensing",
+   "number": "6.3",
+   "title": "Standards, Licensing & Scope",
+   "intro": "Who sets the standards, who needs a license, and the rules — HIPAA, FDA device regulation, ABO renewal — that frame the whole job.",
+   "lesson": [
+    {
+     "heading": "Standards and regulators",
+     "body": [
+      "Two ANSI standards divide the eyewear world, and Chapter 3 already put them to work: Z80.1 covers everyday dress eyewear, lenses and frames for regular use; Z87.1 is the standard for workplace safety eyewear. The FDA is the other regulator in the room — it regulates contact lenses as medical devices, which is why they require a prescription at all, and it requires impact-resistant lenses. Selling contact lenses without a valid prescription violates federal law, under the Contact Lens Rule and the FDA rules together."
+     ]
+    },
+    {
+     "heading": "Licensing, certification, and privacy",
+     "body": [
+      "Optician licensing is a state patchwork: about half of US states — roughly 22 to 23 — license opticians. In a licensing state, dispensing without a license is unlawful practice, subject to penalties; the license is a legal requirement, not a suggestion. ABO certification is the national credential on top of that, and it is not one-and-done: it renews every 3 years, and renewing requires continuing education credits — the credential requires staying current.",
+      "Patient information runs on HIPAA, which protects the privacy of patients' health information. A patient's prescription and health records may be shared with another office only with the patient's authorization. Their information, their call."
+     ],
+     "bullets": [
+      "Dress eyewear: ANSI Z80.1 · Safety: ANSI Z87.1",
+      "FDA: contact lenses are medical devices",
+      "About half of states license opticians",
+      "ABO renewal: every 3 years, with continuing education",
+      "HIPAA: records shared only with patient authorization"
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "About how many US states license opticians?",
+     "choices": [
+      "About a quarter",
+      "About half",
+      "Almost all of them",
+      "None — it's federal"
+     ],
+     "answer": 1,
+     "why": "Roughly 22–23 states have optician licensing."
+    },
+    {
+     "prompt": "In a licensing state, dispensing without a license is",
+     "choices": [
+      "Fine if supervised loosely",
+      "Unlawful practice, subject to penalties",
+      "Allowed for the first year",
+      "Only a problem for contact lenses"
+     ],
+     "answer": 1,
+     "why": "The license is a legal requirement, not a suggestion."
+    },
+    {
+     "prompt": "ABO certification is renewed every",
+     "choices": [
+      "Year",
+      "2 years",
+      "3 years",
+      "5 years"
+     ],
+     "answer": 2,
+     "why": "Renewal requires continuing education credits."
+    },
+    {
+     "prompt": "HIPAA protects",
+     "choices": [
+      "The price of prescriptions",
+      "The privacy of patients' health information",
+      "Opticians from lawsuits",
+      "Frame warranties"
+     ],
+     "answer": 1,
+     "why": "Records can't be shared without authorization."
+    },
+    {
+     "prompt": "Contact lenses are regulated as medical devices by the",
+     "choices": [
+      "FTC",
+      "FDA",
+      "ANSI",
+      "State boards"
+     ],
+     "answer": 1,
+     "why": "That's why they require a prescription at all."
+    }
+   ],
+   "test": [
+    {
+     "prompt": "The ANSI standard for everyday dress eyewear is",
+     "choices": [
+      "Z87.1",
+      "Z80.1",
+      "Z80.3",
+      "There is no standard"
+     ],
+     "answer": 1,
+     "why": "Z80.1 covers lenses and frames for regular eyewear."
+    },
+    {
+     "prompt": "The ANSI standard for workplace safety eyewear is",
+     "choices": [
+      "Z80.1",
+      "Z87.1",
+      "Z87.2",
+      "OSHA only, no ANSI standard"
+     ],
+     "answer": 1,
+     "why": "Z87.1-rated eyewear is the job-site standard."
+    },
+    {
+     "prompt": "Selling contact lenses without a valid prescription violates",
+     "choices": [
+      "Only store policy",
+      "Federal law (the Contact Lens Rule and FDA rules)",
+      "Nothing, if the patient signs a waiver",
+      "State tax law"
+     ],
+     "answer": 1,
+     "why": "Lenses without a valid Rx are illegal sales."
+    },
+    {
+     "prompt": "Renewing ABO certification requires",
+     "choices": [
+      "Retaking the full exam every time",
+      "Continuing education credits",
+      "A new application fee only",
+      "An employer's signature"
+     ],
+     "answer": 1,
+     "why": "The credential requires staying current."
+    },
+    {
+     "prompt": "A patient's prescription and health records may be shared with another office",
+     "choices": [
+      "Whenever the offices work together",
+      "Only with the patient's authorization",
+      "If the patient is over 65",
+      "Freely within the same company"
+     ],
+     "answer": 1,
+     "why": "HIPAA — their information, their call."
+    }
+   ]
+  }
+ ],
+ "voice": {
+  "homeIntro": "I wrote this because the study guides out there cost too much and read like they were written by a fax machine. Chapters are short. Quizzes are honest. The readiness number won't lie to make you feel better. BUT it moves fast when you work.",
+  "correct": [
+   "Correct. Don't let it go to your head.",
+   "Right. See, you know things."
+  ],
+  "wrong": [
+   "Nope. Read the why. The why is the whole point.",
+   "Wrong answers are free here. On test day they're $275."
+  ],
+  "noScores": "No scores yet. The scale can't judge you until you give it something. Lucky you.",
+  "trainerLine": "The math is where people fail. So we drill the math."
+ },
+ "drills": [
+  {
+   "id": "prentice",
+   "title": "Prentice's Rule",
+   "blurb": "Induced prism from decentration. Convert mm to cm first. Everyone forgets. Don't."
+  },
+  {
+   "id": "spherical-equivalent",
+   "title": "Spherical Equivalent",
+   "blurb": "Sphere plus half the cylinder. Sign discipline is the whole game."
+  },
+  {
+   "id": "transposition",
+   "title": "Transposition",
+   "blurb": "Three steps, same order, every time: add, flip, rotate 90°."
+  },
+  {
+   "id": "meridian-power",
+   "title": "Meridian Power",
+   "blurb": "Sphere plus the cylinder times sin² of the angle from the axis: 0.25 at 30°, 0.50 at 45°, 0.75 at 60°, all of it at 90°."
+  },
+  {
+   "id": "minimum-blank-size",
+   "title": "Minimum Blank Size",
+   "blurb": "Total decentration plus ED, plus a 2 mm cutting allowance: (frame PD − patient PD) + ED + 2. The blank has to reach from where the center lands."
+  },
+  {
+   "id": "vertical-imbalance",
+   "title": "Vertical Imbalance",
+   "blurb": "Prentice's rule on each eye at the reading point, then subtract. The difference is what slab-off has to cancel."
+  },
+  {
+   "id": "material-numbers",
+   "title": "Material Numbers",
+   "blurb": "Index and Abbe for every everyday material, flashcard-style. The exam asks these outright — no math, just memory."
+  }
+ ]
+};
+
+"use strict";
+/* ================= Progress store (localStorage) =================
+   Replicates the original app's progress contract: an append-only quiz
+   result log per topic and mode (attempts, last score, best score by
+   score/total ratio) plus per-drill trainer attempts/correct counts.
+   Starts empty — no seeded scores. */
+var LS_KEY = "abo-exam-prep.progress.v1";
+var progress = loadProgress();
+
+function loadProgress() {
+  try {
+    var raw = localStorage.getItem(LS_KEY);
+    if (!raw) return { topics: [], trainer: [] };
+    var parsed = JSON.parse(raw);
+    if (!parsed || !Array.isArray(parsed.topics) || !Array.isArray(parsed.trainer)) {
+      return { topics: [], trainer: [] };
+    }
+    return parsed;
+  } catch (e) {
+    return { topics: [], trainer: [] };
+  }
+}
+function saveProgress() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(progress)); } catch (e) { /* storage unavailable */ }
+}
+function saveQuizResult(topicId, mode, score, total) {
+  var key = topicId + ":" + mode;
+  var row = null;
+  for (var i = 0; i < progress.topics.length; i++) {
+    if (progress.topics[i].topicId === topicId && progress.topics[i].mode === mode) { row = progress.topics[i]; break; }
+  }
+  if (!row) {
+    row = { topicId: topicId, mode: mode, attempts: 0, lastScore: 0, lastTotal: 0, bestScore: 0, bestTotal: 0, lastTakenAt: "" };
+    progress.topics.push(row);
+  }
+  row.attempts += 1;
+  row.lastScore = score;
+  row.lastTotal = total;
+  row.lastTakenAt = new Date().toISOString();
+  if (row.attempts === 1 || (total > 0 && score / total > row.bestScore / Math.max(row.bestTotal, 1))) {
+    row.bestScore = score;
+    row.bestTotal = total;
+  }
+  saveProgress();
+}
+function recordTrainerAttempt(drill, correct) {
+  var row = null;
+  for (var i = 0; i < progress.trainer.length; i++) {
+    if (progress.trainer[i].drill === drill) { row = progress.trainer[i]; break; }
+  }
+  if (!row) { row = { drill: drill, attempts: 0, correct: 0 }; progress.trainer.push(row); }
+  row.attempts += 1;
+  if (correct) row.correct += 1;
+  saveProgress();
+}
+
+/* ================= Content helpers ================= */
+var CHAPTERS = DATA.chapters;
+var TOPICS = DATA.topics;
+var VOICE = DATA.voice;
+var DRILLS = DATA.drills;
+
+function chapterById(id) {
+  for (var i = 0; i < CHAPTERS.length; i++) if (CHAPTERS[i].id === id) return CHAPTERS[i];
+  return null;
+}
+function topicById(id) {
+  for (var i = 0; i < TOPICS.length; i++) if (TOPICS[i].id === id) return TOPICS[i];
+  return null;
+}
+function topicsForChapter(chapterId) {
+  var ch = chapterById(chapterId);
+  return TOPICS.filter(function (t) { return Number(t.number.split(".")[0]) === ch.number; });
+}
+function chapterForTopic(topic) {
+  var n = Number(topic.number.split(".")[0]);
+  for (var i = 0; i < CHAPTERS.length; i++) if (CHAPTERS[i].number === n) return CHAPTERS[i];
+  return null;
+}
+function readinessLabel(score) {
+  if (score < 40) return "Not yet. BUT that's fixable.";
+  if (score < 70) return "Getting somewhere.";
+  if (score < 85) return "Close. The exam should be nervous.";
+  return "Ready. Go get the certificate.";
+}
+
+/* ================= Readiness math =================
+   Same rules as the original: topic readiness uses the last result per
+   mode with test mode counting double; a chapter score exists only once
+   every topic in it has a quiz; the exam score exists only once all six
+   chapters are complete, weighted by exam share. */
+function rowFor(topicId, mode) {
+  for (var i = 0; i < progress.topics.length; i++) {
+    if (progress.topics[i].topicId === topicId && progress.topics[i].mode === mode) return progress.topics[i];
+  }
+  return undefined;
+}
+function rowPct(row) { return row.lastTotal > 0 ? (row.lastScore / row.lastTotal) * 100 : 0; }
+
+function topicReadiness(topicId) {
+  var practice = rowFor(topicId, "practice");
+  var test = rowFor(topicId, "test");
+  var weighted = 0, weights = 0;
+  if (practice) { weighted += rowPct(practice) * 1; weights += 1; }
+  if (test) { weighted += rowPct(test) * 2; weights += 2; }
+  if (weights === 0) return null;
+  return Math.round(weighted / weights);
+}
+function chapterReadiness(chapterId) {
+  var topics = topicsForChapter(chapterId);
+  var perTopic = topics.map(function (t) { return { title: t.title, value: topicReadiness(t.id) }; });
+  var missing = perTopic.filter(function (t) { return t.value === null; });
+  var done = perTopic.filter(function (t) { return t.value !== null; });
+  if (done.length === 0) {
+    return { score: null, complete: false, untouched: true, missingTopics: perTopic.map(function (t) { return t.title; }) };
+  }
+  if (missing.length > 0) {
+    return { score: null, complete: false, untouched: false, missingTopics: missing.map(function (t) { return t.title; }) };
+  }
+  var avg = perTopic.reduce(function (sum, t) { return sum + (t.value || 0); }, 0) / perTopic.length;
+  return { score: Math.round(avg), complete: true, untouched: false, missingTopics: [] };
+}
+function examReadiness() {
+  var perChapter = CHAPTERS.map(function (c) { return { chapter: c, readiness: chapterReadiness(c.id) }; });
+  var complete = perChapter.filter(function (p) { return p.readiness.complete; });
+  var untouched = perChapter.every(function (p) { return p.readiness.untouched; });
+  if (complete.length < perChapter.length) {
+    return {
+      score: null, complete: false, untouched: untouched,
+      missingChapters: perChapter.filter(function (p) { return !p.readiness.complete; }).map(function (p) { return p.chapter.title; })
+    };
+  }
+  var weighted = perChapter.reduce(function (sum, p) { return sum + (p.readiness.score || 0) * p.chapter.weight; }, 0);
+  var totalWeight = perChapter.reduce(function (sum, p) { return sum + p.chapter.weight; }, 0);
+  return { score: Math.round(weighted / totalWeight), complete: true, untouched: false, missingChapters: [] };
+}
+function drillStat(drill) {
+  for (var i = 0; i < progress.trainer.length; i++) {
+    if (progress.trainer[i].drill === drill) return { attempts: progress.trainer[i].attempts, correct: progress.trainer[i].correct };
+  }
+  return { attempts: 0, correct: 0 };
+}
+
+/* ================= Search =================
+   Across lesson text and question prompts; active at 2+ characters;
+   results capped at 12; tapping a result opens the topic. */
+function searchAll(query) {
+  var q = query.trim().toLowerCase();
+  if (q.length < 2) return [];
+  var hits = [];
+  for (var ti = 0; ti < TOPICS.length; ti++) {
+    var topic = TOPICS[ti];
+    var parts = [topic.title, topic.intro];
+    topic.lesson.forEach(function (s) {
+      parts.push(s.heading);
+      s.body.forEach(function (b) { parts.push(b); });
+      (s.bullets || []).forEach(function (b) { parts.push(b); });
+      if (s.table) s.table.rows.forEach(function (row) { parts.push(row.join(" ")); });
+    });
+    if (parts.join(" ").toLowerCase().indexOf(q) !== -1) {
+      hits.push({ kind: "Lesson", topic: topic, text: topic.title });
+    }
+    topic.practice.forEach(function (question) {
+      if (question.prompt.toLowerCase().indexOf(q) !== -1) hits.push({ kind: "Practice quiz", topic: topic, text: question.prompt });
+    });
+    topic.test.forEach(function (question) {
+      if (question.prompt.toLowerCase().indexOf(q) !== -1) hits.push({ kind: "Test-mode quiz", topic: topic, text: question.prompt });
+    });
+  }
+  return hits.slice(0, 12);
+}
+
+/* ================= Read-aloud (device text-to-speech) =================
+   One speech at a time: starting a new one cancels whatever is speaking,
+   and navigation stops speech. Used on lessons, practice-quiz questions,
+   and the About page — deliberately NOT in timed test mode. */
+var activeSpeechStop = null;
+function speechSupported() {
+  return typeof window !== "undefined" && "speechSynthesis" in window && typeof window.SpeechSynthesisUtterance === "function";
+}
+function stopAllSpeech() {
+  if (activeSpeechStop) {
+    var stop = activeSpeechStop;
+    activeSpeechStop = null;
+    stop();
+  } else if (speechSupported()) {
+    window.speechSynthesis.cancel();
+  }
+}
+var SPEAKER_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.6 5.4a9 9 0 0 1 0 13.2"/></svg>';
+
+function makeReadAloudButton(text, compact) {
+  if (!speechSupported()) return null;
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "read-btn" + (compact ? " compact" : "");
+  btn.setAttribute("aria-pressed", "false");
+  btn.setAttribute("aria-label", "Read it to me");
+  var speaking = false;
+  var stopThis = null;
+  function renderLabel() {
+    btn.innerHTML = SPEAKER_SVG + "<span></span>";
+    btn.querySelector("span").textContent = speaking ? "Stop" : "Read it to me";
+    btn.setAttribute("aria-pressed", speaking ? "true" : "false");
+    btn.setAttribute("aria-label", speaking ? "Stop reading aloud" : "Read it to me");
+  }
+  renderLabel();
+  btn.addEventListener("click", function () {
+    if (speaking) { if (stopThis) stopThis(); return; }
+    stopAllSpeech();
+    var synth = window.speechSynthesis;
+    var utter = new SpeechSynthesisUtterance(text);
+    utter.rate = 1;
+    var ended = false;
+    var keepAlive = null;
+    function finish() {
+      if (ended) return;
+      ended = true;
+      if (keepAlive) window.clearInterval(keepAlive);
+      if (stopThis && btn._stopRef === stopThis) btn._stopRef = null;
+      if (activeSpeechStop === stopThis) activeSpeechStop = null;
+      speaking = false;
+      renderLabel();
+    }
+    stopThis = function () { synth.cancel(); finish(); };
+    btn._stopRef = stopThis;
+    utter.onend = finish;
+    utter.onerror = finish;
+    activeSpeechStop = stopThis;
+    speaking = true;
+    renderLabel();
+    synth.cancel();
+    synth.speak(utter);
+    keepAlive = window.setInterval(function () {
+      if (ended) { window.clearInterval(keepAlive); return; }
+      if (synth.speaking && !synth.paused) synth.resume();
+    }, 10000);
+  });
+  btn._stopSpeech = function () { if (stopThis) stopThis(); };
+  return btn;
+}
+
+/* ================= Generated-problem math trainer (original formulas) ================= */
+// ../../home/hatch/workspace/ts-spaces/abo-exam-prep/client/src/trainer.ts
+function quarter(min, max) {
+  const steps = Math.round((max - min) / 0.25);
+  return min + Math.floor(Math.random() * (steps + 1)) * 0.25;
+}
+function signedPower(min, max) {
+  let v = 0;
+  while (v === 0) {
+    v = quarter(min, max) * (Math.random() < 0.5 ? -1 : 1);
+  }
+  return v;
+}
+function fmtPower(v) {
+  if (v === 0)
+    return "Plano";
+  const sign = v > 0 ? "+" : "−";
+  return `${sign}${Math.abs(v).toFixed(2)}`;
+}
+function fmtPrism(v) {
+  const rounded = Math.round(v * 100) / 100;
+  return `${Number.isInteger(rounded) ? rounded.toFixed(1) : rounded}Δ`;
+}
+function fmtAxis(axis) {
+  return String(axis).padStart(3, "0");
+}
+function fmtRx(sph, cyl, axis) {
+  return `${fmtPower(sph)} ${fmtPower(cyl)} × ${fmtAxis(axis)}`;
+}
+function buildChoices(correct, distractors) {
+  const all = [correct, ...distractors.filter((d) => d !== correct)];
+  const unique = [...new Set(all)];
+  while (unique.length < 4)
+    unique.push("None of these");
+  const shuffled = unique.map((c) => ({ c, r: Math.random() })).sort((a, b) => a.r - b.r).map((x) => x.c);
+  return { choices: shuffled, answer: shuffled.indexOf(correct) };
+}
+function prenticeProblem() {
+  const power = signedPower(1, 12);
+  const mm = Math.floor(Math.random() * 9) + 1;
+  const cm = mm / 10;
+  const prism = Math.abs(cm * power);
+  const steps = [
+    `Convert the decentration to centimeters: ${mm} mm ÷ 10 = ${cm.toFixed(1)} cm.`,
+    `Prentice's rule: Δ = decentration (cm) × power (D).`,
+    `Δ = ${cm.toFixed(1)} × ${Math.abs(power).toFixed(2)} = ${fmtPrism(prism)}.`,
+    `The sign of the lens doesn't change the amount of prism — direction is a separate question.`
+  ];
+  const { choices, answer } = buildChoices(fmtPrism(prism), [
+    fmtPrism(prism * 10),
+    fmtPrism(Math.abs(power) / mm),
+    fmtPrism(prism / 2)
+  ]);
+  return {
+    prompt: `A ${fmtPower(power)} D lens is decentered ${mm} mm. How much prism is induced?`,
+    choices,
+    answer,
+    steps
+  };
+}
+function sphericalEquivalentProblem() {
+  const sph = quarter(-10, 8);
+  const cyl = signedPower(0.5, 4);
+  const axis = Math.floor(Math.random() * 180) + 1;
+  const se = sph + cyl / 2;
+  const steps = [
+    `Spherical equivalent = sphere + (cylinder ÷ 2).`,
+    `Half the cylinder: ${fmtPower(cyl)} ÷ 2 = ${fmtPower(cyl / 2)}.`,
+    `${fmtPower(sph)} + ${fmtPower(cyl / 2)} = ${fmtPower(se)}.`,
+    `The axis drops out — a spherical equivalent has no cylinder, so it has no axis.`
+  ];
+  const { choices, answer } = buildChoices(fmtPower(se), [
+    fmtPower(sph + cyl),
+    fmtPower(sph - cyl / 2),
+    fmtPower(sph)
+  ]);
+  return {
+    prompt: `What is the spherical equivalent of ${fmtRx(sph, cyl, axis)}?`,
+    choices,
+    answer,
+    steps
+  };
+}
+function transpositionProblem() {
+  const sph = quarter(-8, 6);
+  const cyl = signedPower(0.25, 3.5);
+  const axis = Math.floor(Math.random() * 180) + 1;
+  const newSph = sph + cyl;
+  const newCyl = -cyl;
+  const newAxis = axis <= 90 ? axis + 90 : axis - 90;
+  const steps = [
+    `Step 1 — add the cylinder to the sphere: ${fmtPower(sph)} + (${fmtPower(cyl)}) = ${fmtPower(newSph)}. That's the new sphere.`,
+    `Step 2 — flip the cylinder sign: ${fmtPower(cyl)} becomes ${fmtPower(newCyl)}.`,
+    `Step 3 — rotate the axis 90°: ${fmtAxis(axis)} ${axis <= 90 ? "+" : "−"} 90 = ${fmtAxis(newAxis)}.`,
+    `Transposed: ${fmtRx(newSph, newCyl, newAxis)}. Same lens, written the other way.`
+  ];
+  const { choices, answer } = buildChoices(fmtRx(newSph, newCyl, newAxis), [
+    fmtRx(newSph, cyl, newAxis),
+    fmtRx(newSph, newCyl, axis),
+    fmtRx(sph, newCyl, newAxis)
+  ]);
+  return { prompt: `Transpose ${fmtRx(sph, cyl, axis)}.`, choices, answer, steps };
+}
+function pick(options) {
+  const v = options[Math.floor(Math.random() * options.length)];
+  if (v === undefined)
+    throw new Error("pick: empty options");
+  return v;
+}
+function steppedSigned(min, max, step) {
+  const count = Math.round((max - min) / step);
+  const mag = min + Math.floor(Math.random() * (count + 1)) * step;
+  return mag * (Math.random() < 0.5 ? -1 : 1);
+}
+function fmtMm(v) {
+  const rounded = Math.round(v * 10) / 10;
+  return `${Number.isInteger(rounded) ? rounded : rounded.toFixed(1)} mm`;
+}
+var SIN_SQUARED = {
+  30: 0.25,
+  45: 0.5,
+  60: 0.75,
+  90: 1
+};
+function meridianPowerProblem() {
+  const sph = signedPower(0.5, 6);
+  const angle = pick([30, 45, 60, 90]);
+  const sin2 = SIN_SQUARED[angle] ?? 1;
+  const cyl = angle === 45 ? steppedSigned(0.5, 2.5, 0.5) : angle === 90 ? signedPower(0.5, 2.5) : steppedSigned(1, 2, 1);
+  const axis = (Math.floor(Math.random() * 36) + 1) * 5;
+  let meridian = axis + angle;
+  if (meridian > 180)
+    meridian -= 180;
+  const contribution = cyl * sin2;
+  const power = sph + contribution;
+  const steps = [
+    `The target meridian (${fmtAxis(meridian)}) sits ${angle}° from the axis (${fmtAxis(axis)}).`,
+    `sin²(${angle}°) = ${sin2}, so that share of the cylinder acts in this meridian.`,
+    `Cylinder in effect: ${fmtPower(cyl)} × ${sin2} = ${fmtPower(contribution)}.`,
+    `Power = sphere + cylinder in effect = ${fmtPower(sph)} + (${fmtPower(contribution)}) = ${fmtPower(power)}.`
+  ];
+  const wrongSin2 = pick(Object.values(SIN_SQUARED).filter((v) => v !== sin2));
+  const { choices, answer } = buildChoices(fmtPower(power), [
+    fmtPower(sph + cyl),
+    fmtPower(sph),
+    fmtPower(sph + cyl * wrongSin2)
+  ]);
+  return {
+    prompt: `What is the power in the ${fmtAxis(meridian)} meridian of ${fmtRx(sph, cyl, axis)}?`,
+    choices,
+    answer,
+    steps
+  };
+}
+function minimumBlankSizeProblem() {
+  const framePD = Math.floor(Math.random() * 11) + 66;
+  const decentration = Math.floor(Math.random() * 10) + 1;
+  const patientPD = framePD - decentration;
+  const ed = Math.floor(Math.random() * 13) + 50;
+  const mbs = decentration + ed + 2;
+  const steps = [
+    `Total decentration = frame PD − patient PD = ${framePD} − ${patientPD} = ${decentration} mm.`,
+    `MBS = total decentration + ED + the 2 mm cutting allowance.`,
+    `MBS = ${decentration} + ${ed} + 2 = ${mbs} mm.`,
+    `Every millimeter of that decentration added a millimeter to the blank — with no decentration, the MBS would just be the ED plus 2 mm.`
+  ];
+  const { choices, answer } = buildChoices(fmtMm(mbs), [
+    fmtMm(ed),
+    fmtMm(mbs + decentration),
+    fmtMm(ed + decentration / 2)
+  ]);
+  return {
+    prompt: `Frame PD ${framePD} mm, patient PD ${patientPD} mm, ED ${ed} mm. What is the minimum blank size?`,
+    choices,
+    answer,
+    steps
+  };
+}
+function verticalImbalanceProblem() {
+  const sign = Math.random() < 0.5 ? -1 : 1;
+  let od = 0;
+  let os = 0;
+  while (od === os) {
+    od = sign * quarter(0.5, 6);
+    os = sign * quarter(0.5, 6);
+  }
+  const depthMm = pick([8, 10]);
+  const cm = depthMm / 10;
+  const prismOD = cm * Math.abs(od);
+  const prismOS = cm * Math.abs(os);
+  const imbalance = Math.abs(prismOS - prismOD);
+  const steps = [
+    `Reading depth: ${depthMm} mm below the distance centers = ${cm.toFixed(1)} cm.`,
+    `OD ${fmtPower(od)}: Prentice's rule gives ${cm.toFixed(1)} × ${Math.abs(od).toFixed(2)} = ${fmtPrism(prismOD)} at the reading point.`,
+    `OS ${fmtPower(os)}: ${cm.toFixed(1)} × ${Math.abs(os).toFixed(2)} = ${fmtPrism(prismOS)}.`,
+    `Imbalance = the difference: ${fmtPrism(Math.max(prismOD, prismOS))} − ${fmtPrism(Math.min(prismOD, prismOS))} = ${fmtPrism(imbalance)}. That's the slab-off amount.`
+  ];
+  const { choices, answer } = buildChoices(fmtPrism(imbalance), [
+    fmtPrism(prismOD + prismOS),
+    fmtPrism(imbalance * 10),
+    fmtPrism(Math.max(prismOD, prismOS))
+  ]);
+  return {
+    prompt: `OD ${fmtPower(od)}, OS ${fmtPower(os)} (spheres), reading ${depthMm} mm below the distance centers. What is the vertical imbalance?`,
+    choices,
+    answer,
+    steps
+  };
+}
+var MATERIALS = [
+  { name: "Crown glass", index: "1.523", abbe: "58", identity: "the original lens material" },
+  { name: "CR-39", index: "1.498", abbe: "58", identity: "the standard plastic" },
+  { name: "Trivex", index: "1.53", abbe: "43", identity: "impact-resistant, with cleaner optics than polycarbonate" },
+  { name: "Polycarbonate", index: "1.586", abbe: "30", identity: "the impact-resistant one" },
+  { name: "High-index 1.60", index: "1.60", abbe: "37", identity: "thinner plastic for stronger prescriptions" },
+  { name: "High-index 1.67", index: "1.67", abbe: "32", identity: "thinner still, with an Abbe nearly as low as polycarbonate" },
+  { name: "High-index 1.74", index: "1.74", abbe: "33", identity: "the thinnest common plastic" }
+];
+function materialNumbersProblem() {
+  const material = pick(MATERIALS);
+  const askIndex = Math.random() < 0.5;
+  const correct = askIndex ? material.index : material.abbe;
+  const others = MATERIALS.filter((m) => m !== material).map((m) => askIndex ? m.index : m.abbe).filter((v) => v !== correct);
+  const shuffledOthers = others.map((v) => ({ v, r: Math.random() })).sort((a, b) => a.r - b.r).map((x) => x.v);
+  const { choices, answer } = buildChoices(correct, shuffledOthers.slice(0, 3));
+  return {
+    prompt: askIndex ? `What is the index of refraction of ${material.name}?` : `What is the Abbe value of ${material.name}?`,
+    choices,
+    answer,
+    steps: [
+      `${material.name}: index ${material.index}, Abbe ${material.abbe} — ${material.identity}.`
+    ]
+  };
+}
+function generateProblem(drill) {
+  if (drill === "prentice")
+    return prenticeProblem();
+  if (drill === "spherical-equivalent")
+    return sphericalEquivalentProblem();
+  if (drill === "meridian-power")
+    return meridianPowerProblem();
+  if (drill === "minimum-blank-size")
+    return minimumBlankSizeProblem();
+  if (drill === "vertical-imbalance")
+    return verticalImbalanceProblem();
+  if (drill === "material-numbers")
+    return materialNumbersProblem();
+  return transpositionProblem();
+}
+
+// entry.ts
+window.generateProblem = generateProblem;
+
+/* ================= Tiny DOM helpers ================= */
+function el(tag, cls, text) {
+  var n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined && text !== null) n.textContent = text;
+  return n;
+}
+function clearNode(n) { while (n.firstChild) n.removeChild(n.firstChild); }
+
+var app = document.getElementById("app");
+var view = { name: "home" };
+
+function go(next) {
+  stopAllSpeech();
+  view = next;
+  window.scrollTo(0, 0);
+  render();
+}
+
+function backBar(label, target) {
+  var wrap = el("div", "backbar");
+  var b = el("button", "back-btn", "← " + label);
+  b.type = "button";
+  b.setAttribute("aria-label", label);
+  b.addEventListener("click", function () { go(target); });
+  wrap.appendChild(b);
+  return wrap;
+}
+
+/* ================= Home ================= */
+var homeState = { query: "", moneyNote: null };
+
+function renderReadinessPanel() {
+  var exam = examReadiness();
+  var section = el("section", "mt-6");
+  section.setAttribute("aria-label", "Exam readiness");
+  section.appendChild(el("p", "kicker", "Exam readiness"));
+  if (exam.complete && exam.score !== null) {
+    var row = el("div", "readiness-score");
+    row.appendChild(el("span", "readiness-big", String(exam.score)));
+    var per = el("span", "dim", "/ 100");
+    per.style.paddingBottom = "0.25rem";
+    per.style.fontSize = "1rem";
+    row.appendChild(per);
+    section.appendChild(row);
+  } else {
+    section.appendChild(el("p", "readiness-none", "Not enough data yet"));
+  }
+  var note;
+  if (exam.untouched) note = VOICE.noScores;
+  else if (exam.complete && exam.score !== null) note = readinessLabel(exam.score);
+  else note = "The scale needs at least one quiz in every topic before it gives a number — a chapter scores once all of its topics do, and each chapter counts for its share of the real exam. Chapters still missing a score: " + exam.missingChapters.join(", ") + ".";
+  var noteP = el("p", "mt-2 body-text", note);
+  section.appendChild(noteP);
+
+  var bars = el("div", "chapter-bars");
+  CHAPTERS.forEach(function (chapter) {
+    var value = chapterReadiness(chapter.id);
+    var btn = el("button", "chapter-bar-btn");
+    btn.type = "button";
+    btn.setAttribute("aria-label", "Chapter " + chapter.number + ", " + chapter.title + ": " + (value.score === null ? "no score yet" : "readiness " + value.score + " of 100") + ". Open chapter.");
+    var top = el("span", "bar-row");
+    var lab = el("span", "bar-label");
+    lab.appendChild(document.createTextNode("Ch. " + chapter.number + " " + chapter.title));
+    var w = el("span", "dim", " · " + chapter.weight + "%");
+    lab.appendChild(w);
+    top.appendChild(lab);
+    top.appendChild(el("span", "bar-value", value.score === null ? "No score yet" : value.score + " / 100"));
+    btn.appendChild(top);
+    var track = el("span", "bar-track");
+    var fill = el("span", "bar-fill" + (value.score !== null && value.score < 40 ? " low" : ""));
+    fill.style.width = (value.score || 0) + "%";
+    track.appendChild(fill);
+    btn.appendChild(track);
+    btn.addEventListener("click", function () { go({ name: "chapter", chapterId: chapter.id }); });
+    bars.appendChild(btn);
+  });
+  section.appendChild(bars);
+  section.appendChild(el("p", "mt-3 text-sm dim", "Chapters are weighted like the real exam — optics counts for 25%, laws for 10%. Test mode counts double. Practice is where you learn; test mode is where you prove it."));
+  return section;
+}
+
+function renderHome() {
+  var root = el("div");
+  root.appendChild(el("p", "body-text", VOICE.homeIntro));
+  root.style.lineHeight = "1.625";
+
+  /* Search */
+  var searchWrap = el("div", "mt-5");
+  var label = el("label", "sr-only", "Search for a topic");
+  label.htmlFor = "topic-search";
+  searchWrap.appendChild(label);
+  var input = document.createElement("input");
+  input.id = "topic-search";
+  input.type = "search";
+  input.className = "search-input";
+  input.placeholder = "Search for a topic — try “prism” or “Abbe”";
+  input.value = homeState.query;
+  searchWrap.appendChild(input);
+  var resultsBox = el("div", "mt-2");
+  searchWrap.appendChild(resultsBox);
+  function paintResults() {
+    clearNode(resultsBox);
+    if (homeState.query.trim().length < 2) return;
+    var hits = searchAll(homeState.query);
+    if (hits.length === 0) {
+      resultsBox.appendChild(el("p", "text-sm dim", "Nothing matches that. Try a shorter word — “prism”, “axis”, “vertex”."));
+      resultsBox.firstChild.style.padding = "0.5rem 0";
+      return;
+    }
+    var ul = el("ul", "hits");
+    hits.forEach(function (hit) {
+      var li = el("li");
+      var b = el("button", "hit-btn");
+      b.type = "button";
+      b.appendChild(el("span", "hit-kind", hit.kind + " · " + hit.topic.number));
+      b.appendChild(el("span", "hit-text", hit.text));
+      b.addEventListener("click", function () { go({ name: "topic", topicId: hit.topic.id }); });
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+    resultsBox.appendChild(ul);
+  }
+  input.addEventListener("input", function () {
+    homeState.query = input.value;
+    paintResults();
+  });
+  paintResults();
+  root.appendChild(searchWrap);
+
+  root.appendChild(renderReadinessPanel());
+
+  /* Trainer card */
+  var card = el("button", "trainer-card");
+  card.type = "button";
+  card.appendChild(el("span", "t-title serif", "Optical Math Trainer"));
+  var tl = el("span", "t-line", VOICE.trainerLine);
+  card.appendChild(tl);
+  card.appendChild(el("span", "t-sub", "Prentice's rule · Spherical equivalent · Transposition · Meridian power · Minimum blank size · Vertical imbalance · Material numbers — unlimited fresh problems, worked out step by step."));
+  card.addEventListener("click", function () { go({ name: "trainer" }); });
+  root.appendChild(card);
+
+  /* Chapters */
+  var chSection = el("section", "mt-8");
+  chSection.setAttribute("aria-label", "Chapters");
+  chSection.appendChild(el("h2", "h-section", "Chapters"));
+  var rows = el("div", "list-rows");
+  CHAPTERS.forEach(function (chapter) {
+    var count = topicsForChapter(chapter.id).length;
+    var b = el("button", "chapter-row");
+    b.type = "button";
+    b.appendChild(el("span", "chapter-num", String(chapter.number)));
+    var main = el("span", "chapter-main");
+    main.appendChild(el("span", "chapter-name", chapter.title));
+    main.appendChild(el("span", "chapter-meta", count + " topics · " + (count * 2) + " quizzes · " + chapter.weight + "% of the exam"));
+    b.appendChild(main);
+    b.appendChild(el("span", "open-label", "Open"));
+    b.addEventListener("click", function () { go({ name: "chapter", chapterId: chapter.id }); });
+    rows.appendChild(b);
+  });
+  chSection.appendChild(rows);
+  chSection.appendChild(el("p", "mt-3 text-sm dim", "All six chapters, weighted the way the exam weights them. Optics is a quarter of the test, so it goes first."));
+  root.appendChild(chSection);
+
+  /* Footer: ad placeholder, money buttons, credit */
+  var footer = el("footer", "mt-10");
+  var ad = el("div", "ad-strip");
+  ad.setAttribute("aria-label", "Advertisement placeholder");
+  ad.appendChild(el("p", null, "Ad space — this is what keeps it free"));
+  footer.appendChild(ad);
+  var grid = el("div", "money-grid");
+  var removeBtn = el("button", "btn-outline", "Remove ads");
+  removeBtn.type = "button";
+  var donateBtn = el("button", "btn-outline", "Donate to the cause");
+  donateBtn.type = "button";
+  var noteBox = el("div");
+  function setNote(text) {
+    homeState.moneyNote = text;
+    clearNode(noteBox);
+    if (text) {
+      var p = el("p", "mt-2 center text-sm dim", text);
+      p.setAttribute("role", "status");
+      noteBox.appendChild(p);
+    }
+  }
+  removeBtn.addEventListener("click", function () {
+    setNote("Prototype button. In the real app this is a one-time purchase and the ads go away for good.");
+  });
+  donateBtn.addEventListener("click", function () {
+    setNote("Prototype button. In the real app this lets people chip in a few bucks toward keeping the lights on.");
+  });
+  grid.appendChild(removeBtn);
+  grid.appendChild(donateBtn);
+  footer.appendChild(grid);
+  footer.appendChild(el("p", "mt-2 center text-sm dim", "The cause is keeping this free."));
+  if (homeState.moneyNote) setNote(homeState.moneyNote);
+  footer.appendChild(noteBox);
+  footer.appendChild(el("p", "footer-note mt-6", "Written by a working optician who passed this exam and remembers what the study guides charged for the privilege. Questions are original, written against the official exam outline — not copied from anybody's test bank."));
+  var aboutBtn = el("button", "about-link", "About the guy who built this");
+  aboutBtn.type = "button";
+  aboutBtn.addEventListener("click", function () { go({ name: "about" }); });
+  footer.appendChild(aboutBtn);
+  footer.appendChild(el("p", "mt-4 center text-sm dim", "© 2026 Eli Nelson. All rights reserved."));
+  root.appendChild(footer);
+  return root;
+}
+
+/* ================= About ================= */
+function renderAbout() {
+  var root = el("div");
+  root.appendChild(el("h2", "h-display", "About the guy who built this"));
+  var credit = el("p", "mt-3 text-lg", "Built by Eli Nelson — ABO-certified optician, Minnesota.");
+  credit.style.fontWeight = "500";
+  root.appendChild(credit);
+  var readWrap = el("div", "mt-4");
+  var rb = makeReadAloudButton("About the guy who built this. Built by Eli Nelson — ABO-certified optician, Minnesota. I made this app because I lived and breathed passing the ABO exam. It consumed most of my day-to-day. I know that doesn't sound healthy, but I figured I'm probably not alone — so why not have a way to take it with you everywhere? I built the thing I sincerely wish I'd had when I was prepping. I hope it helps you. Thank you. Questions, corrections, or a topic you want covered: contact@nelsonsaboexam.com.", false);
+  if (rb) readWrap.appendChild(rb);
+  root.appendChild(readWrap);
+  root.appendChild(el("p", "mt-4 body-text", "I made this app because I lived and breathed passing the ABO exam. It consumed most of my day-to-day. I know that doesn't sound healthy, but I figured I'm probably not alone — so why not have a way to take it with you everywhere? I built the thing I sincerely wish I'd had when I was prepping. I hope it helps you. Thank you."));
+  root.appendChild(el("p", "mt-4 body-text", "One thing this app is not: official. It's an independent study aid made by one optician. It isn't affiliated with or endorsed by the ABO-NCLE or any textbook or course. It'll help you study. It can't pass the test for you."));
+  root.appendChild(el("p", "mt-4 body-text", "Trivex and CR-39 are registered trademarks of PPG Industries. Other product and company names mentioned are trademarks of their respective owners."));
+  root.appendChild(el("p", "mt-4 body-text", "This app is strictly for opticianry exam preparation. It does not provide medical advice or clinical diagnostic guidance."));
+  var contact = el("p", "mt-6 body-text");
+  contact.appendChild(document.createTextNode("Questions, corrections, or a topic you want covered: "));
+  var a = el("a", null, "contact@nelsonsaboexam.com");
+  a.href = "mailto:contact@nelsonsaboexam.com";
+  a.style.fontWeight = "500";
+  a.style.textDecoration = "underline";
+  contact.appendChild(a);
+  root.appendChild(contact);
+  var licenses = el("details", "mt-10");
+  var licensesSummary = el("summary", null, "Open-Source Licenses");
+  licensesSummary.style.fontWeight = "500";
+  licensesSummary.style.cursor = "pointer";
+  licenses.appendChild(licensesSummary);
+  licenses.appendChild(el("p", "mt-2 body-text", "The Android app is built with AndroidX and Kotlin libraries, licensed under the Apache License 2.0."));
+  root.appendChild(licenses);
+  var copy = el("p", "mt-10 footer-note", "© 2026 Eli Nelson. All rights reserved.");
+  copy.style.marginTop = "2.5rem";
+  root.appendChild(copy);
+  return root;
+}
+
+/* ================= Chapter ================= */
+function renderChapter(chapterId) {
+  var chapter = chapterById(chapterId);
+  var topics = topicsForChapter(chapterId);
+  var readiness = chapterReadiness(chapterId);
+  var root = el("div");
+  root.appendChild(el("p", "kicker", "Chapter " + chapter.number + " · " + chapter.weight + "% of the exam"));
+  var h = el("h2", "h-display", chapter.title);
+  h.style.marginTop = "0.25rem";
+  root.appendChild(h);
+  root.appendChild(el("p", "mt-2 body-text", chapter.blurb));
+  root.appendChild(el("p", "mt-2 text-sm dim",
+    readiness.score === null ? "No chapter score yet — it lands once every topic has a quiz in." : "Chapter readiness: " + readiness.score + " / 100"));
+  if (chapter.id === "laws") {
+    root.appendChild(el("p", "callout", "Heads up: this chapter is the one that ages. Laws and standards change. The FTC rules and ANSI standards in here are current as of late 2026, but check your state's current rules before test day and before you dispense. The optics in the other chapters don't change. Paperwork does."));
+  }
+  var rows = el("div", "list-rows mt-5");
+  topics.forEach(function (topic) {
+    var value = topicReadiness(topic.id);
+    var practice = rowFor(topic.id, "practice");
+    var test = rowFor(topic.id, "test");
+    var attempts = (practice ? practice.attempts : 0) + (test ? test.attempts : 0);
+    var b = el("button", "topic-row");
+    b.type = "button";
+    var top = el("span", "topic-row-top");
+    top.appendChild(el("span", "topic-name", topic.number + " " + topic.title));
+    top.appendChild(el("span", "topic-score", value === null ? "No score yet" : value + " / 100"));
+    b.appendChild(top);
+    b.appendChild(el("span", "topic-meta",
+      attempts === 0 ? "Lesson + practice quiz + test-mode quiz"
+        : attempts + " " + (attempts === 1 ? "quiz" : "quizzes") + " taken · readiness " + value + " / 100"));
+    b.addEventListener("click", function () { go({ name: "topic", topicId: topic.id }); });
+    rows.appendChild(b);
+  });
+  root.appendChild(rows);
+  return root;
+}
+
+/* ================= Topic ================= */
+function quizEntry(label, blurb, row, onStart) {
+  var box = el("div", "quiz-entry");
+  var top = el("div", "quiz-entry-top");
+  top.appendChild(el("h3", null, label));
+  if (row) {
+    top.appendChild(el("span", "stats", "Last " + row.lastScore + "/" + row.lastTotal + " · Best " + row.bestScore + "/" + row.bestTotal + " · " + row.attempts + " " + (row.attempts === 1 ? "try" : "tries")));
+  }
+  box.appendChild(top);
+  box.appendChild(el("p", "blurb", blurb));
+  var btn = el("button", "btn-primary", row ? "Take it again" : "Start");
+  btn.type = "button";
+  btn.addEventListener("click", onStart);
+  box.appendChild(btn);
+  return box;
+}
+
+function renderTopic(topic) {
+  var root = el("div");
+  root.appendChild(el("p", "kicker", "Topic " + topic.number));
+  var h = el("h2", "h-display", topic.title);
+  h.style.marginTop = "0.25rem";
+  root.appendChild(h);
+  root.appendChild(el("p", "mt-2 body-text", topic.intro));
+
+  var readWrap = el("div", "mt-4");
+  var speakParts = [topic.title + ".", topic.intro];
+  topic.lesson.forEach(function (section) {
+    speakParts.push(section.heading);
+    section.body.forEach(function (b) { speakParts.push(b); });
+    (section.bullets || []).forEach(function (b) { speakParts.push(b); });
+    if (section.table) section.table.rows.forEach(function (row) { speakParts.push(row.join(", ")); });
+  });
+  var rb = makeReadAloudButton(speakParts.join("\n\n"), false);
+  if (rb) readWrap.appendChild(rb);
+  root.appendChild(readWrap);
+
+  var article = el("article", "mt-6");
+  topic.lesson.forEach(function (section) {
+    var sec = el("section", "lesson-section");
+    sec.appendChild(el("h3", null, section.heading));
+    section.body.forEach(function (para) { sec.appendChild(el("p", null, para)); });
+    if (section.html) {
+      var htmlBox = el("div");
+      htmlBox.innerHTML = section.html;
+      sec.appendChild(htmlBox);
+    }
+    if (section.bullets) {
+      var ul = el("ul");
+      section.bullets.forEach(function (b) { ul.appendChild(el("li", null, b)); });
+      sec.appendChild(ul);
+    }
+    if (section.table) {
+      var table = el("table", "data-table");
+      var thead = el("thead");
+      var tr = el("tr");
+      section.table.headers.forEach(function (hh) {
+        var th = el("th", null, hh);
+        th.scope = "col";
+        tr.appendChild(th);
+      });
+      thead.appendChild(tr);
+      table.appendChild(thead);
+      var tbody = el("tbody");
+      section.table.rows.forEach(function (row) {
+        var trr = el("tr");
+        row.forEach(function (cell) { trr.appendChild(el("td", null, cell)); });
+        tbody.appendChild(trr);
+      });
+      table.appendChild(tbody);
+      sec.appendChild(table);
+    }
+    article.appendChild(sec);
+  });
+  root.appendChild(article);
+
+  var entries = el("div", "mt-8");
+  entries.appendChild(quizEntry("Practice quiz",
+    "Untimed. The explanation shows up right after each answer, because that's when it sticks.",
+    rowFor(topic.id, "practice"),
+    function () { startQuiz(topic, "practice"); }));
+  entries.appendChild(quizEntry("Test mode",
+    "60 seconds a question, no explanations until the end. Counts double on the readiness scale.",
+    rowFor(topic.id, "test"),
+    function () { startQuiz(topic, "test"); }));
+  root.appendChild(entries);
+  return root;
+}
+
+/* ================= Quiz =================
+   Practice: untimed, tapping a choice locks it in and shows the why
+   immediately, with read-aloud on each question.
+   Test mode: 60 seconds per question (auto-advances on expiry),
+   explanations only in the end-of-quiz review. No read-aloud here. */
+var SECONDS_PER_QUESTION = 60;
+var quiz = null;
+
+function startQuiz(topic, mode) {
+  stopAllSpeech();
+  quiz = {
+    topic: topic,
+    mode: mode,
+    questions: mode === "practice" ? topic.practice : topic.test,
+    idx: 0,
+    picked: [],
+    current: null,
+    locked: false,
+    finished: false,
+    saved: false,
+    secondsLeft: SECONDS_PER_QUESTION,
+    timer: null
+  };
+  view = { name: "quiz", topicId: topic.id, mode: mode };
+  window.scrollTo(0, 0);
+  render();
+}
+
+function quizStopTimer() {
+  if (quiz && quiz.timer) { window.clearInterval(quiz.timer); quiz.timer = null; }
+}
+function quizStartTimer() {
+  quizStopTimer();
+  if (!quiz || quiz.mode !== "test" || quiz.finished) return;
+  quiz.secondsLeft = SECONDS_PER_QUESTION;
+  quiz.timer = window.setInterval(function () {
+    quiz.secondsLeft -= 1;
+    var cd = document.getElementById("countdown");
+    if (cd) {
+      cd.textContent = quiz.secondsLeft + "s";
+      cd.className = "countdown" + (quiz.secondsLeft <= 10 ? " low" : "");
+      cd.setAttribute("aria-label", quiz.secondsLeft + " seconds left on this question");
+    }
+    if (quiz.secondsLeft <= 0) {
+      quizStopTimer();
+      quizAdvance(quiz.current);
+    }
+  }, 1000);
+}
+
+function quizFinish(finalPicked) {
+  var score = 0;
+  quiz.questions.forEach(function (q, i) { if (finalPicked[i] === q.answer) score += 1; });
+  quiz.finished = true;
+  quizStopTimer();
+  if (!quiz.saved) {
+    quiz.saved = true;
+    saveQuizResult(quiz.topic.id, quiz.mode, score, quiz.questions.length);
+  }
+  render();
+}
+
+function quizAdvance(value) {
+  stopAllSpeech();
+  quizStopTimer();
+  var next = quiz.picked.concat([value]);
+  quiz.picked = next;
+  quiz.current = null;
+  quiz.locked = false;
+  if (quiz.idx === quiz.questions.length - 1) {
+    quizFinish(next);
+  } else {
+    quiz.idx += 1;
+    render();
+  }
+}
+
+function renderQuiz() {
+  var topic = quiz.topic;
+  var mode = quiz.mode;
+  var questions = quiz.questions;
+  var root = el("div");
+
+  if (quiz.finished) {
+    var score = 0;
+    questions.forEach(function (q, i) { if (quiz.picked[i] === q.answer) score += 1; });
+    root.appendChild(el("p", "text-sm dim", topic.number + " · " + topic.title + " · " + (mode === "practice" ? "Practice quiz" : "Test mode")));
+    var h = el("h2", "h-display", score + " out of " + questions.length);
+    h.style.marginTop = "0.5rem";
+    root.appendChild(h);
+    var verdict = score === questions.length ? VOICE.correct[0]
+      : score >= questions.length * 0.6 ? VOICE.correct[1]
+      : VOICE.wrong[1];
+    var vp = el("p", "mt-1 body-text dim", verdict);
+    root.appendChild(vp);
+    root.appendChild(el("p", "mt-2 text-sm dim", "Saved to your record. The readiness scale has already judged it."));
+    var review = el("div", "mt-6");
+    review.style.display = "flex";
+    review.style.flexDirection = "column";
+    review.style.gap = "1.25rem";
+    questions.forEach(function (q, i) {
+      var mine = quiz.picked[i];
+      var right = mine === q.answer;
+      var item = el("div", "review-item");
+      item.appendChild(el("p", "rp", (i + 1) + ". " + q.prompt));
+      var ra = el("p", "ra");
+      var tag = el("span", null, right ? "Correct" : "Wrong");
+      tag.style.fontWeight = "500";
+      tag.style.color = right ? "var(--accent)" : "var(--rust)";
+      ra.appendChild(tag);
+      var detail = " — answer: " + q.choices[q.answer];
+      if (mine !== null && mine !== undefined && !right) detail += " · you picked: " + q.choices[mine];
+      if (mine === null || mine === undefined) detail += " · no answer (time ran out)";
+      var dspan = el("span", "dim", detail);
+      ra.appendChild(dspan);
+      item.appendChild(ra);
+      item.appendChild(el("p", "rwhy", "Why: " + q.why));
+      review.appendChild(item);
+    });
+    root.appendChild(review);
+    var back = el("button", "btn-primary mt-8", "Back to the topic");
+    back.type = "button";
+    back.addEventListener("click", function () { go({ name: "topic", topicId: topic.id }); });
+    root.appendChild(back);
+    return root;
+  }
+
+  var question = questions[quiz.idx];
+  var isLast = quiz.idx === questions.length - 1;
+
+  var head = el("div", "quiz-head");
+  head.appendChild(el("p", null, (mode === "practice" ? "Practice quiz" : "Test mode") + " · Question " + (quiz.idx + 1) + " of " + questions.length));
+  if (mode === "test") {
+    var cd = el("span", "countdown", quiz.secondsLeft + "s");
+    cd.id = "countdown";
+    cd.setAttribute("aria-label", quiz.secondsLeft + " seconds left on this question");
+    if (quiz.secondsLeft <= 10) cd.className = "countdown low";
+    head.appendChild(cd);
+  }
+  root.appendChild(head);
+
+  var track = el("div", "progress-track");
+  track.setAttribute("role", "progressbar");
+  track.setAttribute("aria-valuenow", String(quiz.idx + 1));
+  track.setAttribute("aria-valuemin", "1");
+  track.setAttribute("aria-valuemax", String(questions.length));
+  track.setAttribute("aria-label", "Question " + (quiz.idx + 1) + " of " + questions.length);
+  var fill = el("div", "progress-fill");
+  fill.style.width = ((quiz.idx + 1) / questions.length) * 100 + "%";
+  track.appendChild(fill);
+  root.appendChild(track);
+
+  root.appendChild(el("h2", "q-prompt", question.prompt));
+
+  if (mode === "practice") {
+    var readWrap = el("div", "mt-2");
+    var speakText = [question.prompt, "Your choices are:"].concat(question.choices.map(function (choice, ci) {
+      return String.fromCharCode(65 + ci) + ". " + choice;
+    })).join("\n");
+    var rb = makeReadAloudButton(speakText, true);
+    if (rb) readWrap.appendChild(rb);
+    root.appendChild(readWrap);
+  }
+
+  var choicesBox = el("div", "choices");
+  question.choices.forEach(function (choice, ci) {
+    var isPicked = quiz.current === ci;
+    var showRight = quiz.locked && ci === question.answer;
+    var showWrong = quiz.locked && isPicked && ci !== question.answer;
+    var cls = "choice";
+    if (showRight) cls += " right";
+    else if (showWrong) cls += " wrong";
+    else if (isPicked) cls += " picked";
+    var b = el("button", cls, choice);
+    b.type = "button";
+    b.setAttribute("aria-pressed", isPicked ? "true" : "false");
+    if (mode === "practice" && quiz.locked) b.disabled = true;
+    b.addEventListener("click", function () {
+      if (mode === "practice") {
+        if (quiz.locked) return;
+        quiz.current = ci;
+        quiz.locked = true;
+        render();
+      } else {
+        quiz.current = ci;
+        renderQuizKeepTimer();
+      }
+    });
+    choicesBox.appendChild(b);
+  });
+  root.appendChild(choicesBox);
+
+  if (mode === "practice" && quiz.locked) {
+    var feedbackCorrect = quiz.current === question.answer;
+    var feedbackLine = feedbackCorrect
+      ? VOICE.correct[quiz.idx % VOICE.correct.length]
+      : VOICE.wrong[quiz.idx % VOICE.wrong.length];
+    var fb = el("div", "feedback");
+    var v = el("p", "verdict", feedbackLine);
+    v.style.color = feedbackCorrect ? "var(--accent)" : "var(--rust)";
+    fb.appendChild(v);
+    fb.appendChild(el("p", "why", "Why: " + question.why));
+    root.appendChild(fb);
+  }
+
+  var actions = el("div", "quiz-actions");
+  var quit = el("button", "btn-quit", "Quit");
+  quit.type = "button";
+  quit.addEventListener("click", function () {
+    quizStopTimer();
+    go({ name: "topic", topicId: topic.id });
+  });
+  actions.appendChild(quit);
+  var next = el("button", "btn-primary", isLast ? (mode === "practice" ? "See results" : "Finish") : "Next question");
+  next.type = "button";
+  if (mode === "practice") next.disabled = !quiz.locked;
+  else next.disabled = quiz.current === null;
+  next.addEventListener("click", function () { quizAdvance(quiz.current); });
+  actions.appendChild(next);
+  root.appendChild(actions);
+
+  if (mode === "test") {
+    root.appendChild(el("p", "mt-3 text-sm dim", "60 seconds a question. No explanations until the end — like the real thing, minus the $275."));
+  }
+  return root;
+}
+
+/* In test mode, picking a choice shouldn't restart the countdown —
+   re-render the choices area only by re-rendering the whole view but
+   preserving secondsLeft (the timer keeps its own count). */
+function renderQuizKeepTimer() {
+  var left = quiz.secondsLeft;
+  var timer = quiz.timer;
+  render();
+  quiz.secondsLeft = left;
+  quiz.timer = timer;
+  var cd = document.getElementById("countdown");
+  if (cd) {
+    cd.textContent = left + "s";
+    cd.className = "countdown" + (left <= 10 ? " low" : "");
+  }
+}
+
+/* ================= Trainer ================= */
+var trainer = null;
+
+function renderTrainer() {
+  if (!trainer) {
+    trainer = { drill: "prentice", problem: generateProblem("prentice"), picked: null, showSteps: false };
+  }
+  var root = el("div");
+  root.appendChild(el("h2", "h-display", "Optical Math Trainer"));
+  root.appendChild(el("p", "mt-2 body-text", VOICE.trainerLine));
+  var totals = DRILLS.map(function (d) {
+    var s = drillStat(d.id);
+    return { id: d.id, title: d.title, blurb: d.blurb, attempts: s.attempts, correct: s.correct };
+  });
+  var totalAttempts = totals.reduce(function (s, t) { return s + t.attempts; }, 0);
+  var totalCorrect = totals.reduce(function (s, t) { return s + t.correct; }, 0);
+  root.appendChild(el("p", "mt-1 text-sm dim",
+    "Fresh numbers every time, worked out step by step. " +
+    (totalAttempts > 0
+      ? "So far: " + totalCorrect + " of " + totalAttempts + " right across all drills."
+      : "No attempts yet. The drills are patient. The exam is less so.")));
+
+  var grid = el("div", "drill-grid");
+  grid.setAttribute("role", "tablist");
+  grid.setAttribute("aria-label", "Choose a drill");
+  totals.forEach(function (d) {
+    var b = el("button", "drill-tab" + (trainer.drill === d.id ? " active" : ""));
+    b.type = "button";
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-selected", trainer.drill === d.id ? "true" : "false");
+    b.appendChild(el("span", "d-title", d.title));
+    b.appendChild(el("span", "d-stat", d.attempts > 0 ? d.correct + "/" + d.attempts + " right" : "Not started"));
+    b.addEventListener("click", function () {
+      trainer.drill = d.id;
+      trainer.problem = generateProblem(d.id);
+      trainer.picked = null;
+      trainer.showSteps = false;
+      render();
+    });
+    grid.appendChild(b);
+  });
+  root.appendChild(grid);
+
+  var current = null;
+  DRILLS.forEach(function (d) { if (d.id === trainer.drill) current = d; });
+  root.appendChild(el("p", "mt-4 text-sm dim", current.blurb));
+
+  var problem = trainer.problem;
+  var answered = trainer.picked !== null;
+  var wasRight = answered && trainer.picked === problem.answer;
+  var box = el("div", "trainer-problem");
+  box.appendChild(el("p", "trainer-prompt", problem.prompt));
+  var choicesBox = el("div", "choices");
+  choicesBox.style.marginTop = "1rem";
+  problem.choices.forEach(function (choice, ci) {
+    var showRight = answered && ci === problem.answer;
+    var showWrong = answered && trainer.picked === ci && ci !== problem.answer;
+    var cls = "choice";
+    if (showRight) cls += " right";
+    else if (showWrong) cls += " wrong";
+    var b = el("button", cls, choice);
+    b.type = "button";
+    b.disabled = answered;
+    b.setAttribute("aria-pressed", trainer.picked === ci ? "true" : "false");
+    b.addEventListener("click", function () {
+      if (trainer.picked !== null) return;
+      trainer.picked = ci;
+      recordTrainerAttempt(trainer.drill, ci === problem.answer);
+      render();
+    });
+    choicesBox.appendChild(b);
+  });
+  box.appendChild(choicesBox);
+
+  if (answered) {
+    var fb = el("p", "mt-4", wasRight
+      ? "Correct. That's one the exam doesn't get from you."
+      : "Not this time. The answer is " + problem.choices[problem.answer] + ".");
+    fb.style.fontSize = "1rem";
+    fb.style.fontWeight = "500";
+    fb.style.color = wasRight ? "var(--accent)" : "var(--rust)";
+    box.appendChild(fb);
+    if (!trainer.showSteps) {
+      var showBtn = el("button", "btn-outline mt-3", "Show the worked solution");
+      showBtn.type = "button";
+      showBtn.style.width = "100%";
+      showBtn.addEventListener("click", function () { trainer.showSteps = true; render(); });
+      box.appendChild(showBtn);
+    } else {
+      var ol = el("ol", "steps-list");
+      problem.steps.forEach(function (step) { ol.appendChild(el("li", null, step)); });
+      box.appendChild(ol);
+    }
+    var nextBtn = el("button", "btn-primary mt-5", "Next problem");
+    nextBtn.type = "button";
+    nextBtn.addEventListener("click", function () {
+      trainer.problem = generateProblem(trainer.drill);
+      trainer.picked = null;
+      trainer.showSteps = false;
+      render();
+    });
+    box.appendChild(nextBtn);
+  }
+  root.appendChild(box);
+  return root;
+}
+
+/* ================= Router ================= */
+function render() {
+  clearNode(app);
+  if (view.name === "home") {
+    app.appendChild(renderHome());
+  } else if (view.name === "chapter") {
+    app.appendChild(backBar("All chapters", { name: "home" }));
+    app.appendChild(renderChapter(view.chapterId));
+  } else if (view.name === "topic") {
+    var topic = topicById(view.topicId);
+    var ch = chapterForTopic(topic);
+    app.appendChild(backBar("Chapter " + ch.number, { name: "chapter", chapterId: ch.id }));
+    app.appendChild(renderTopic(topic));
+  } else if (view.name === "quiz") {
+    app.appendChild(backBar("Back to topic", { name: "topic", topicId: view.topicId }));
+    app.appendChild(renderQuiz());
+    if (quiz && quiz.mode === "test" && !quiz.finished && !quiz.timer) quizStartTimer();
+    if (quiz && quiz.mode === "test" && !quiz.finished && quiz.timer) {
+      /* timer already running (choice re-render path keeps it) */
+    }
+  } else if (view.name === "trainer") {
+    app.appendChild(backBar("Home", { name: "home" }));
+    app.appendChild(renderTrainer());
+  } else if (view.name === "about") {
+    app.appendChild(backBar("Home", { name: "home" }));
+    app.appendChild(renderAbout());
+  }
+}
+
+/* Leaving a quiz by any navigation kills its countdown. */
+var _go = go;
+go = function (next) {
+  if (quiz) quizStopTimer();
+  _go(next);
+};
+
+render();
+
+    </script>
+  </body>
+</html>
