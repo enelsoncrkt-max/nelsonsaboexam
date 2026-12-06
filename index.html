@@ -185,6 +185,29 @@
       .review-item .rp { font-size: 1rem; font-weight: 500; margin: 0; }
       .review-item .ra { margin-top: 0.25rem; font-size: 0.875rem; }
       .review-item .rwhy { margin-top: 0.25rem; font-size: 0.875rem; color: var(--dim); }
+      .progress-toggle {
+        width: 100%; border-radius: var(--radius); border: 1px solid var(--border);
+        background: var(--surface); padding: 0.875rem 1rem; display: flex;
+        align-items: center; justify-content: space-between; gap: 0.75rem;
+        font-size: 1rem; font-weight: 500; color: var(--text); text-align: left;
+      }
+      .progress-toggle .chev { color: var(--accent); font-weight: 600; flex-shrink: 0; }
+      .topic-bottom-nav {
+        margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border);
+        display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+      }
+      .text-link-btn { font-size: 1rem; font-weight: 500; color: var(--accent); padding: 0.5rem 0.25rem; min-height: 2.25rem; }
+      .formula-line { margin-top: 0.5rem; font-size: 0.9375rem; }
+      .trainer-route-btn {
+        margin-top: 0.5rem; border-radius: var(--radius); border: 1px solid var(--accent);
+        padding: 0.625rem 1rem; font-size: 0.9375rem; font-weight: 500; color: var(--accent); background: var(--surface);
+      }
+      .fun-fact-card {
+        margin-top: 1.5rem; border-radius: var(--radius); border: 1px solid var(--border);
+        background: var(--paper); padding: 0.875rem 1rem;
+      }
+      .fun-fact-card .ff-head { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); margin: 0; }
+      .fun-fact-card .ff-body { margin-top: 0.375rem; font-size: 0.9375rem; line-height: 1.6; }
 
       /* Trainer */
       .drill-grid { margin-top: 1.25rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
@@ -206,6 +229,15 @@
       .text-sm { font-size: 0.875rem; } .text-lg { font-size: 1.125rem; }
       .center { text-align: center; }
       .footer-note { border-top: 1px solid var(--border); padding-top: 1rem; font-size: 0.875rem; line-height: 1.625; color: var(--dim); }
+
+      /* Dictionary */
+      .dict-letter { font-family: var(--serif); font-size: 1.375rem; font-weight: 400; margin: 1.5rem 0 0.25rem; color: var(--accent); }
+      .dict-entry { padding: 0.625rem 0.25rem; border-bottom: 1px solid var(--border); font-size: 1rem; line-height: 1.625; border-radius: 4px; }
+      .dict-entry .dict-term { font-weight: 700; }
+      .dict-entry.flash { background: #fdf0d5; outline: 2px solid var(--rust); outline-offset: 2px; }
+      .term-link { display: inline; min-height: 0; padding: 0; color: var(--accent); font: inherit; text-decoration: underline dotted; text-underline-offset: 3px; vertical-align: baseline; }
+      .xref-link { display: inline; min-height: 0; padding: 0; color: var(--accent); font: inherit; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; vertical-align: baseline; }
+      .mat-emph { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
       .about-link { margin-top: 1rem; width: 100%; text-align: center; font-size: 1rem; font-weight: 500; color: var(--accent); padding: 0.5rem; }
     </style>
   </head>
@@ -221,7 +253,7 @@ var DATA = {
    "title": "Ophthalmic Optics",
    "weight": 25,
    "live": true,
-   "blurb": "The biggest chapter on the test, and the one with the math in it. Five topics, each with a short lesson and two quizzes."
+   "blurb": "The biggest chapter on the test, and the one with the math in it. Six topics, each with a short lesson and two quizzes."
   },
   {
    "id": "products",
@@ -266,8 +298,165 @@ var DATA = {
  ],
  "topics": [
   {
-   "id": "lens-power",
+   "id": "history-of-optics",
    "number": "1.1",
+   "title": "History of Optics & Spectacles",
+   "intro": "Where spectacles came from, who moved them forward, and the inventions the exam expects you to know — five centuries of people trying to see better.",
+   "lesson": [
+    {
+     "heading": "Spectacles appear in Italy",
+     "body": [
+      "The first wearable spectacles show up in northern Italy in the late 1280s, around Pisa and Florence. Nobody can name the inventor — the credit was disputed even at the time — but the design is clear: two convex lenses in frames, joined by a rivet, balanced on the nose or held up by hand. They were reading aids: plus lenses for the presbyopia and farsightedness of scholars and craftsmen.",
+      "Minus lenses for nearsightedness came much later — well over a century afterward. For its first hundred-plus years, the spectacle was a tool for older eyes at close range, and a rare and expensive one."
+     ]
+    },
+    {
+     "heading": "Learning to stay on the face",
+     "body": [
+      "Early spectacles had no temples. Wearers balanced them, pinched them, tied them on with cords and ribbons, or sewed lenses into hats. The lorgnette — lenses on a handle — turned the problem into jewelry.",
+      "Rigid temple arms that rest over the ears arrive in the early 1700s, credited to the London optician Edward Scarlett. Only then did glasses become something you wore all day instead of something you held up when you needed them."
+     ]
+    },
+    {
+     "heading": "Franklin splits the lens",
+     "body": [
+      "Around 1784, Benjamin Franklin got tired of carrying two pairs — one for distance, one for reading — and had a lensmaker cut his two lenses in half and mount the halves in a single frame. The split bifocal was born, and split bifocals are still called Franklin segments today.",
+      "Fused and one-piece bifocals replaced the split design across the 1800s and early 1900s, and the trifocal added a middle band for intermediate distance. Every step answered the same complaint: one pair should do more than one job."
+     ]
+    },
+    {
+     "heading": "Refraction becomes a science",
+     "body": [
+      "In 1604, Johannes Kepler worked out that the eye forms an inverted image on the retina — the first correct account of what the eye does with light. Two and a half centuries later, in the 1860s, Franciscus Donders put refraction and accommodation on a systematic, measurable footing, and Hermann von Helmholtz measured the eye's optics directly.",
+      "Herman Snellen published his letter chart in 1862, giving the world a standard way to state visual acuity — the 20/20 line is his. Between Kepler, Donders, and Snellen, fitting lenses stopped being guesswork and became measurement."
+     ]
+    },
+    {
+     "heading": "The modern shelf",
+     "body": [
+      "Contact lenses were imagined early — Leonardo da Vinci sketched the principle in 1508 — but the first wearable ones, blown-glass shells covering the whole front of the eye, didn't arrive until the late 1880s. Plastic corneal lenses followed in the 1940s, and soft hydrogel lenses reached patients in 1971.",
+      "Lens materials modernized alongside: CR-39 plastic came out of 1940s resin research, the first practical progressive — the Varilux — launched in 1959, and polycarbonate moved from aerospace visors into eyeglasses in the 1980s. The bench you work at today is standing on all of it."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "The first spectacles appeared around",
+     "choices": [
+      "Northern Italy in the late 1280s",
+      "China in the 900s",
+      "England in the 1500s",
+      "France in the 1700s"
+     ],
+     "answer": 0,
+     "why": "The Pisa–Florence area, roughly 1286–1300. Nobody knows the inventor's name."
+    },
+    {
+     "prompt": "The earliest spectacles were plus lenses, used mainly for",
+     "choices": [
+      "Nearsightedness",
+      "Reading up close (presbyopia)",
+      "Astigmatism",
+      "Shielding the eyes from the sun"
+     ],
+     "answer": 1,
+     "why": "They were reading aids for older scholars and craftsmen. Minus lenses came much later."
+    },
+    {
+     "prompt": "The bifocal is credited to",
+     "choices": [
+      "Isaac Newton",
+      "Benjamin Franklin",
+      "Johannes Kepler",
+      "Herman Snellen"
+     ],
+     "answer": 1,
+     "why": "Around 1784 — he had his distance and reading lenses cut in half and mounted together."
+    },
+    {
+     "prompt": "Before rigid temples arrived in the early 1700s, wearers kept spectacles in place by",
+     "choices": [
+      "Ear hooks",
+      "Balancing them on the nose, holding them, or tying them with cords",
+      "Spring clips behind the ears",
+      "Magnets in the frame"
+     ],
+     "answer": 1,
+     "why": "Temples over the ears are an 18th-century fix. Before that: balance, hands, and ribbons."
+    },
+    {
+     "prompt": "The Snellen letter chart was published in",
+     "choices": [
+      "1604",
+      "1784",
+      "1862",
+      "1959"
+     ],
+     "answer": 2,
+     "why": "1862 — the same decade Donders put refraction on a scientific footing."
+    }
+   ],
+   "test": [
+    {
+     "prompt": "Minus lenses for nearsightedness appeared",
+     "choices": [
+      "At the same time as the first spectacles",
+      "Well over a century after the first spectacles",
+      "Before plus lenses",
+      "Only in the 1900s"
+     ],
+     "answer": 1,
+     "why": "Spectacles began as plus-powered reading aids; concave lenses for myopia came much later."
+    },
+    {
+     "prompt": "Rigid temple arms that rest over the ears are credited to",
+     "choices": [
+      "Edward Scarlett, in the early 1700s",
+      "Benjamin Franklin, in 1784",
+      "Leonardo da Vinci, in 1508",
+      "Herman Snellen, in 1862"
+     ],
+     "answer": 0,
+     "why": "The London optician Edward Scarlett is credited with rigid temples around 1730."
+    },
+    {
+     "prompt": "The first wearable contact lenses (late 1880s) were",
+     "choices": [
+      "Soft hydrogel lenses",
+      "Blown-glass shells covering the whole front of the eye",
+      "Plastic corneal lenses",
+      "Gas-permeable lenses"
+     ],
+     "answer": 1,
+     "why": "Glass scleral shells — tolerated for a few hours at a time, at best."
+    },
+    {
+     "prompt": "Soft contact lenses first reached patients in",
+     "choices": [
+      "1948",
+      "1959",
+      "1971",
+      "1985"
+     ],
+     "answer": 2,
+     "why": "Hydrogel soft lenses arrived in 1971."
+    },
+    {
+     "prompt": "The first practical progressive lens, the Varilux, launched in",
+     "choices": [
+      "1907",
+      "1959",
+      "1971",
+      "1983"
+     ],
+     "answer": 1,
+     "why": "Bernard Maitenaz's Varilux, 1959. A progressive patent existed from 1907, but practical progressives waited for modern surfacing."
+    }
+   ]
+  },
+  {
+   "id": "lens-power",
+   "number": "1.2",
    "title": "Lens Power & the Lensometer",
    "intro": "How a prescription is written, what plus and minus lenses actually do, and the instrument you will use to verify all of it.",
    "lesson": [
@@ -275,7 +464,7 @@ var DATA = {
      "heading": "Reading the prescription",
      "body": [
       "A spherocylinder prescription is written as three numbers: sphere, cylinder, and axis — for example, −3.00 +1.50 × 180. The sphere is the power that is the same in every meridian of the lens. The cylinder is the additional power that corrects astigmatism, and it applies in one meridian only. The axis, written from 1 to 180, tells you where that cylinder sits.",
-      "The sign matters as much as the number. A prescription can be written in plus-cylinder form or minus-cylinder form and describe the exact same lens — which is why transposition (Topic 1.2) exists."
+      "The sign matters as much as the number. A prescription can be written in plus-cylinder form or minus-cylinder form and describe the exact same lens — which is why transposition (Topic 1.3) exists."
      ],
      "bullets": [
       "Sphere: power in all meridians",
@@ -288,13 +477,14 @@ var DATA = {
      "body": [
       "A plus lens is convex — thickest in the center, thin at the edges. It converges light and magnifies: objects seen through a plus lens look larger. A minus lens is concave — thinnest in the center, thick at the edges. It diverges light and minifies: objects look smaller.",
       "That magnification difference is not trivia. It is why a strong plus lens in one eye and a minus lens in the other can give the patient two different image sizes, and why high prescriptions behave differently in contacts than in glasses."
-     ]
+     ],
+     "html": "<details style=\"margin:10px 0;\"><summary style=\"cursor:pointer;font-weight:600;font-size:15px;color:#0d5c4d;padding:6px 0;\">See an example: light through a plus lens</summary><div class=\"diagram-card\" style=\"background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:16px;margin:16px 0;text-align:center;\"><div style=\"font-weight:700;font-size:14px;color:#0f172a;margin-bottom:8px;\">Plus lens — light converges</div><svg viewBox=\"0 0 360 215\" width=\"100%\" style=\"max-width:340px;height:auto;\" role=\"img\" aria-label=\"Parallel light rays passing through a plus lens and converging to a focal point\"><line x1=\"15\" y1=\"105\" x2=\"345\" y2=\"105\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/><line x1=\"15\" y1=\"65\" x2=\"162\" y2=\"65\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><line x1=\"15\" y1=\"105\" x2=\"158\" y2=\"105\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><line x1=\"15\" y1=\"145\" x2=\"162\" y2=\"145\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><path d=\"M172 28 Q200 105 172 182 Q144 105 172 28 Z\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2\"/><line x1=\"182\" y1=\"65\" x2=\"312\" y2=\"105\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><line x1=\"186\" y1=\"105\" x2=\"312\" y2=\"105\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><line x1=\"182\" y1=\"145\" x2=\"312\" y2=\"105\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><circle cx=\"312\" cy=\"105\" r=\"4.5\" fill=\"#0f172a\"/><text x=\"312\" y=\"88\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#0f172a\">F</text><text x=\"242\" y=\"192\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\" font-size=\"11\" fill=\"#475569\">focal length</text><line x1=\"172\" y1=\"202\" x2=\"312\" y2=\"202\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><line x1=\"172\" y1=\"196\" x2=\"172\" y2=\"208\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><line x1=\"312\" y1=\"196\" x2=\"312\" y2=\"208\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><polygon points=\"172,202 180,198 180,206\" fill=\"#0f172a\"/><polygon points=\"312,202 304,198 304,206\" fill=\"#0f172a\"/></svg><div style=\"font-size:12px;color:#475569;margin-top:6px;\">A plus lens bends parallel light together. The rays meet at the focal point — the distance from lens to point is the focal length.</div></div></details><details style=\"margin:10px 0;\"><summary style=\"cursor:pointer;font-weight:600;font-size:15px;color:#0d5c4d;padding:6px 0;\">See an example: light through a minus lens</summary><div class=\"diagram-card\" style=\"background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:16px;margin:16px 0;text-align:center;\"><div style=\"font-weight:700;font-size:14px;color:#0f172a;margin-bottom:8px;\">Minus lens — light diverges</div><svg viewBox=\"0 0 360 215\" width=\"100%\" style=\"max-width:340px;height:auto;\" role=\"img\" aria-label=\"Parallel light rays passing through a minus lens and diverging, with dashed lines traced back to a virtual focal point\"><line x1=\"15\" y1=\"105\" x2=\"345\" y2=\"105\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/><line x1=\"52\" y1=\"105\" x2=\"176\" y2=\"66\" stroke=\"#ea580c\" stroke-width=\"2\" stroke-dasharray=\"5 4\" opacity=\"0.75\"/><line x1=\"52\" y1=\"105\" x2=\"174\" y2=\"105\" stroke=\"#ea580c\" stroke-width=\"2\" stroke-dasharray=\"5 4\" opacity=\"0.75\"/><line x1=\"52\" y1=\"105\" x2=\"176\" y2=\"144\" stroke=\"#ea580c\" stroke-width=\"2\" stroke-dasharray=\"5 4\" opacity=\"0.75\"/><line x1=\"15\" y1=\"65\" x2=\"172\" y2=\"65\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><line x1=\"15\" y1=\"105\" x2=\"170\" y2=\"105\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><line x1=\"15\" y1=\"145\" x2=\"172\" y2=\"145\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><path d=\"M168 28 C186 66 186 144 168 182 L196 182 C178 144 178 66 196 28 Z\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2\"/><line x1=\"190\" y1=\"66\" x2=\"338\" y2=\"30\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><line x1=\"192\" y1=\"105\" x2=\"338\" y2=\"105\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><line x1=\"190\" y1=\"144\" x2=\"338\" y2=\"180\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><circle cx=\"48\" cy=\"105\" r=\"4.5\" fill=\"#0f172a\"/><text x=\"48\" y=\"86\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\">F (virtual)</text></svg><div style=\"font-size:12px;color:#475569;margin-top:6px;\">A minus lens spreads parallel light apart. The rays never meet on the far side — trace them backward and they appear to come from a virtual focal point on the near side.</div></div></details>"
     },
     {
      "heading": "The lensometer and back vertex power",
      "body": [
       "The lensometer (also called a focimeter or lensmeter) measures back vertex power: the power of the lens measured from its back surface. Back vertex power is the standard for verifying a finished prescription, because it is the power that matters at the eye's position relative to the lens.",
-      "Two points on the lens get confused constantly. The optical center is the point where light passes through with no deviation — no prism. The major reference point (MRP) is the point on the lens where the prescription is meant to be verified and where the patient's line of sight is intended to pass. On a correctly made pair of glasses, the two coincide. When they don't, the patient gets prism nobody ordered — Topic 1.3 covers exactly how much."
+      "Two points on the lens get confused constantly. The optical center is the point where light passes through with no deviation — no prism. The major reference point (MRP) is the point on the lens where the prescription is meant to be verified and where the patient's line of sight is intended to pass. On a correctly made pair of glasses, the two coincide. When they don't, the patient gets prism nobody ordered — Topic 1.4 covers exactly how much."
      ]
     },
     {
@@ -302,6 +492,19 @@ var DATA = {
      "body": [
       "Abbe value describes how much a lens material spreads white light into its colors — chromatic aberration. High Abbe means the material keeps colors together and vision stays clean out to the edges of the lens. Low Abbe means more color fringing, especially in stronger prescriptions and when looking through the edge of the lens.",
       "CR-39 sits around an Abbe of 58. Polycarbonate is 30 — the lowest of the common materials — which is why a high-power polycarbonate wearer may complain about color fringes that a CR-39 wearer never sees."
+     ]
+    },
+    {
+     "heading": "Focal length: the other way to state a power",
+     "body": [
+      "Every lens has a focal length: the distance from the lens to the point where it brings parallel light to a focus. For a plus lens that point is real, on the far side of the lens. For a minus lens it is virtual — the diverging rays only appear to come from a point on the incoming side — but the math treats both the same way, apart from the sign.",
+      "Power and focal length are two statements of one fact, joined by a single formula: F = 1 ÷ f, with f in meters. A +2.00 D lens focuses at 1 ÷ 2 = 0.50 m — 50 cm. A +10.00 D lens focuses at 10 cm. The stronger the lens, the shorter the focal length; a +0.25 D lens doesn't bring light to a focus for 4 full meters.",
+      "The exam works the conversion both ways, and it likes centimeters: f in cm = 100 ÷ F. Do it in meters first, then convert, and let the sign follow the lens — plus power, positive focal length; minus power, negative."
+     ],
+     "bullets": [
+      "F = 1 ÷ f (f in meters)",
+      "+2.00 D → 50 cm · +4.00 D → 25 cm · +10.00 D → 10 cm",
+      "Minus lens: virtual focal point, negative focal length"
      ]
     }
    ],
@@ -337,7 +540,8 @@ var DATA = {
       "−1.50 D"
      ],
      "answer": 3,
-     "why": "Sphere plus half the cylinder: −2.00 + 0.50 = −1.50."
+     "why": "Sphere plus half the cylinder: −2.00 + 0.50 = −1.50.",
+     "drill": "spherical-equivalent"
     },
     {
      "prompt": "Compared with a minus lens, a plus lens makes the image appear:",
@@ -372,7 +576,8 @@ var DATA = {
       "+1.00 +1.00 × 090"
      ],
      "answer": 3,
-     "why": "Add the cylinder to the sphere (+2.00 + −1.00 = +1.00), flip the cylinder sign, rotate the axis 90°."
+     "why": "Add the cylinder to the sphere (+2.00 + −1.00 = +1.00), flip the cylinder sign, rotate the axis 90°.",
+     "drill": "transposition"
     },
     {
      "prompt": "Which material has the lowest Abbe value (most chromatic aberration)?",
@@ -383,7 +588,8 @@ var DATA = {
       "High-index 1.67"
      ],
      "answer": 1,
-     "why": "Polycarbonate's Abbe is 30, the lowest of common lens materials."
+     "why": "Polycarbonate's Abbe is 30, the lowest of common lens materials.",
+     "drill": "material-numbers"
     },
     {
      "prompt": "The refractive index of CR-39 is approximately:",
@@ -394,7 +600,8 @@ var DATA = {
       "1.74"
      ],
      "answer": 2,
-     "why": "CR-39 sits at about 1.50 — the baseline the other materials are compared against."
+     "why": "CR-39 sits at about 1.50 — the baseline the other materials are compared against.",
+     "drill": "material-numbers"
     },
     {
      "prompt": "A −12.00 spectacle Rx refit into contact lenses will need:",
@@ -422,7 +629,7 @@ var DATA = {
   },
   {
    "id": "transposition",
-   "number": "1.2",
+   "number": "1.3",
    "title": "Transposition & Spherical Equivalent",
    "intro": "The prescription on the doctor's pad and the lens the lab surfaces are written two different ways. This is how you get from one to the other.",
    "lesson": [
@@ -461,7 +668,8 @@ var DATA = {
       "−1.00 +1.00 × 180"
      ],
      "answer": 2,
-     "why": "New sphere: −2.00 + 1.00 = −1.00. Flip the cylinder sign. Axis 090 rotates to 180."
+     "why": "New sphere: −2.00 + 1.00 = −1.00. Flip the cylinder sign. Axis 090 rotates to 180.",
+     "drill": "transposition"
     },
     {
      "prompt": "What is the spherical equivalent of +1.00 −2.00 × 180?",
@@ -472,7 +680,8 @@ var DATA = {
       "−2.00 D"
      ],
      "answer": 1,
-     "why": "+1.00 plus half of −2.00 is zero."
+     "why": "+1.00 plus half of −2.00 is zero.",
+     "drill": "spherical-equivalent"
     },
     {
      "prompt": "When transposing, the new axis differs from the old axis by:",
@@ -483,7 +692,8 @@ var DATA = {
       "90 degrees"
      ],
      "answer": 3,
-     "why": "Always 90°: add 90 if the axis is 90 or less, subtract 90 if it is over 90."
+     "why": "Always 90°: add 90 if the axis is 90 or less, subtract 90 if it is over 90.",
+     "drill": "transposition"
     },
     {
      "prompt": "The spherical equivalent is most often used to:",
@@ -494,7 +704,8 @@ var DATA = {
       "Locate the optical center of a lens"
      ],
      "answer": 1,
-     "why": "It collapses sphere and cylinder into one average power — exactly what a spherical contact lens fit needs."
+     "why": "It collapses sphere and cylinder into one average power — exactly what a spherical contact lens fit needs.",
+     "drill": "spherical-equivalent"
     },
     {
      "prompt": "Transpose −4.50 +2.25 × 045.",
@@ -505,7 +716,8 @@ var DATA = {
       "−2.25 −2.25 × 135"
      ],
      "answer": 3,
-     "why": "New sphere: −4.50 + 2.25 = −2.25. Flip the cylinder sign. Axis 045 rotates to 135."
+     "why": "New sphere: −4.50 + 2.25 = −2.25. Flip the cylinder sign. Axis 045 rotates to 135.",
+     "drill": "transposition"
     }
    ],
    "test": [
@@ -518,7 +730,8 @@ var DATA = {
       "+1.50 −1.75 × 180"
      ],
      "answer": 0,
-     "why": "New sphere: +3.25 + −1.75 = +1.50. Flip the cylinder sign. Axis 090 rotates to 180."
+     "why": "New sphere: +3.25 + −1.75 = +1.50. Flip the cylinder sign. Axis 090 rotates to 180.",
+     "drill": "transposition"
     },
     {
      "prompt": "What is the spherical equivalent of −5.00 +2.50 × 180?",
@@ -529,7 +742,8 @@ var DATA = {
       "−5.00 D"
      ],
      "answer": 2,
-     "why": "Sphere plus half the cylinder: −5.00 + 1.25 = −3.75."
+     "why": "Sphere plus half the cylinder: −5.00 + 1.25 = −3.75.",
+     "drill": "spherical-equivalent"
     },
     {
      "prompt": "Most labs surface lenses in:",
@@ -540,7 +754,8 @@ var DATA = {
       "Whatever form the prescription was written in"
      ],
      "answer": 1,
-     "why": "That's why plus-cylinder prescriptions are transposed before ordering."
+     "why": "That's why plus-cylinder prescriptions are transposed before ordering.",
+     "drill": "transposition"
     },
     {
      "prompt": "What is the spherical equivalent of +2.00 −0.50 × 090?",
@@ -551,7 +766,8 @@ var DATA = {
       "+1.75 D"
      ],
      "answer": 3,
-     "why": "Sphere plus half the cylinder: +2.00 + −0.25 = +1.75."
+     "why": "Sphere plus half the cylinder: +2.00 + −0.25 = +1.75.",
+     "drill": "spherical-equivalent"
     },
     {
      "prompt": "An original axis of 085 transposes to:",
@@ -562,13 +778,14 @@ var DATA = {
       "265"
      ],
      "answer": 2,
-     "why": "Add 90 when transposing: 085 + 90 = 175."
+     "why": "Add 90 when transposing: 085 + 90 = 175.",
+     "drill": "transposition"
     }
    ]
   },
   {
    "id": "prentice",
-   "number": "1.3",
+   "number": "1.4",
    "title": "Prentice's Rule & Prism",
    "intro": "Every decentered lens is a prism whether you ordered one or not. Prentice's rule tells you how much — and it is the most-tested math on the exam.",
    "lesson": [
@@ -614,7 +831,8 @@ var DATA = {
       "1.25Δ"
      ],
      "answer": 2,
-     "why": "Prentice's rule: 0.5 cm × 4.00 D = 2.00Δ."
+     "why": "Prentice's rule: 0.5 cm × 4.00 D = 2.00Δ.",
+     "drill": "prentice"
     },
     {
      "prompt": "Prentice's rule is:",
@@ -625,7 +843,8 @@ var DATA = {
       "Prism = decentration (cm) + lens power (D)"
      ],
      "answer": 2,
-     "why": "That's the formula. The trap is units — decentration has to be in centimeters, not millimeters."
+     "why": "That's the formula. The trap is units — decentration has to be in centimeters, not millimeters.",
+     "drill": "prentice"
     },
     {
      "prompt": "A −6.00 D lens decentered 3 mm induces:",
@@ -636,7 +855,8 @@ var DATA = {
       "2Δ"
      ],
      "answer": 1,
-     "why": "0.3 cm × 6.00 = 1.8Δ."
+     "why": "0.3 cm × 6.00 = 1.8Δ.",
+     "drill": "prentice"
     },
     {
      "prompt": "One prism diopter deviates a ray of light 1 cm at a distance of:",
@@ -647,7 +867,8 @@ var DATA = {
       "1 foot"
      ],
      "answer": 1,
-     "why": "1 cm at 1 meter — that is the definition of a prism diopter."
+     "why": "1 cm at 1 meter — that is the definition of a prism diopter.",
+     "drill": "prentice"
     },
     {
      "prompt": "Unwanted prism in finished glasses most often comes from:",
@@ -658,7 +879,8 @@ var DATA = {
       "The optical center missing the patient's pupil"
      ],
      "answer": 3,
-     "why": "If the optical center isn't where the pupil is, Prentice's rule turns the miss into prism."
+     "why": "If the optical center isn't where the pupil is, Prentice's rule turns the miss into prism.",
+     "drill": "prentice"
     }
    ],
    "test": [
@@ -671,7 +893,8 @@ var DATA = {
       "0.625Δ"
      ],
      "answer": 2,
-     "why": "0.4 cm × 2.50 D = 1.0Δ."
+     "why": "0.4 cm × 2.50 D = 1.0Δ.",
+     "drill": "prentice"
     },
     {
      "prompt": "How much decentration of a +5.00 D lens induces 2.5Δ?",
@@ -682,7 +905,8 @@ var DATA = {
       "5 mm"
      ],
      "answer": 3,
-     "why": "2.5 ÷ 5.00 = 0.5 cm = 5 mm."
+     "why": "2.5 ÷ 5.00 = 0.5 cm = 5 mm.",
+     "drill": "prentice"
     },
     {
      "prompt": "Vertical imbalance at the reading level in anisometropia is corrected with:",
@@ -693,7 +917,8 @@ var DATA = {
       "Moving both optical centers up"
      ],
      "answer": 0,
-     "why": "Slab-off adds base-up prism in the reading portion of one lens to balance the vertical pull between the two eyes."
+     "why": "Slab-off adds base-up prism in the reading portion of one lens to balance the vertical pull between the two eyes.",
+     "drill": "prentice"
     },
     {
      "prompt": "Prism in a lens is measured in:",
@@ -704,7 +929,8 @@ var DATA = {
       "Degrees (°)"
      ],
      "answer": 1,
-     "why": "Prism diopters, written Δ — not the same unit as lens power, even though both come from Prentice's rule."
+     "why": "Prism diopters, written Δ — not the same unit as lens power, even though both come from Prentice's rule.",
+     "drill": "prentice"
     },
     {
      "prompt": "A +10.00 D lens decentered 2 mm induces:",
@@ -715,13 +941,14 @@ var DATA = {
       "2Δ"
      ],
      "answer": 3,
-     "why": "0.2 cm × 10.00 D = 2Δ. High power turns a small miss into real prism."
+     "why": "0.2 cm × 10.00 D = 2Δ. High power turns a small miss into real prism.",
+     "drill": "prentice"
     }
    ]
   },
   {
    "id": "power-cross",
-   "number": "1.4",
+   "number": "1.5",
    "title": "The Power Cross & Meridian Powers",
    "intro": "A spherocylinder lens doesn't have one power — it has a power in every meridian. The power cross is how you keep track of the two that matter most, and how you find any one in between.",
    "lesson": [
@@ -766,7 +993,8 @@ var DATA = {
       "+1.50 D"
      ],
      "answer": 0,
-     "why": "Along the axis only the sphere acts; the cylinder adds nothing in its own axis meridian."
+     "why": "Along the axis only the sphere acts; the cylinder adds nothing in its own axis meridian.",
+     "drill": "meridian-power"
     },
     {
      "prompt": "In −3.00 +1.50 × 180, the power in the 090 meridian is",
@@ -777,7 +1005,8 @@ var DATA = {
       "−1.50 D"
      ],
      "answer": 3,
-     "why": "Ninety degrees from the axis the full cylinder adds: −3.00 + 1.50 = −1.50."
+     "why": "Ninety degrees from the axis the full cylinder adds: −3.00 + 1.50 = −1.50.",
+     "drill": "meridian-power"
     },
     {
      "prompt": "A power cross shows",
@@ -788,7 +1017,8 @@ var DATA = {
       "The cylinder axis only"
      ],
      "answer": 1,
-     "why": "It's the standard diagram for working meridian-power problems."
+     "why": "It's the standard diagram for working meridian-power problems.",
+     "drill": "meridian-power"
     },
     {
      "prompt": "The two principal meridians of a spherocylinder lens are always",
@@ -799,7 +1029,8 @@ var DATA = {
       "Set by the frame's shape"
      ],
      "answer": 2,
-     "why": "The strongest and weakest meridians sit at right angles."
+     "why": "The strongest and weakest meridians sit at right angles.",
+     "drill": "meridian-power"
     },
     {
      "prompt": "A plano +1.00 × 180 lens has how much power 45° from its axis?",
@@ -810,7 +1041,8 @@ var DATA = {
       "Plano (0.00)"
      ],
      "answer": 2,
-     "why": "sin²(45°) = 0.5, so half the cylinder acts: 1.00 × 0.5 = +0.50."
+     "why": "sin²(45°) = 0.5, so half the cylinder acts: 1.00 × 0.5 = +0.50.",
+     "drill": "meridian-power"
     }
    ],
    "test": [
@@ -823,7 +1055,8 @@ var DATA = {
       "+2.00 D"
      ],
      "answer": 3,
-     "why": "The axis meridian carries the sphere power alone."
+     "why": "The axis meridian carries the sphere power alone.",
+     "drill": "meridian-power"
     },
     {
      "prompt": "In +2.00 −1.00 × 090, the power in the 180 meridian is",
@@ -834,7 +1067,8 @@ var DATA = {
       "+1.50 D"
      ],
      "answer": 0,
-     "why": "Sphere plus full cylinder: +2.00 + (−1.00) = +1.00."
+     "why": "Sphere plus full cylinder: +2.00 + (−1.00) = +1.00.",
+     "drill": "meridian-power"
     },
     {
      "prompt": "The formula for power in an oblique meridian is",
@@ -845,7 +1079,8 @@ var DATA = {
       "Sphere + half the cylinder, at every angle"
      ],
      "answer": 2,
-     "why": "The cylinder's contribution grows with the square of the sine of the angle."
+     "why": "The cylinder's contribution grows with the square of the sine of the angle.",
+     "drill": "meridian-power"
     },
     {
      "prompt": "In −4.00 +2.00 × 180, the power in the 090 meridian is",
@@ -856,7 +1091,8 @@ var DATA = {
       "−3.00 D"
      ],
      "answer": 1,
-     "why": "−4.00 + 2.00 = −2.00 at 90° from the axis."
+     "why": "−4.00 + 2.00 = −2.00 at 90° from the axis.",
+     "drill": "meridian-power"
     },
     {
      "prompt": "In −2.00 +1.00 × 180, the power in the meridian 30° from the axis is",
@@ -867,20 +1103,21 @@ var DATA = {
       "−1.75 D"
      ],
      "answer": 3,
-     "why": "sin²(30°) = 0.25, so −2.00 + (1.00 × 0.25) = −1.75."
+     "why": "sin²(30°) = 0.25, so −2.00 + (1.00 × 0.25) = −1.75.",
+     "drill": "meridian-power"
     }
    ]
   },
   {
    "id": "vertical-imbalance",
-   "number": "1.5",
+   "number": "1.6",
    "title": "Vertical Imbalance & Slab-Off",
-   "intro": "Topic 1.3 named slab-off as the fix. This is the math behind it: how much imbalance a pair of lenses actually creates at the reading point, and how much prism it takes to cancel it.",
+   "intro": "Topic 1.4 named slab-off as the fix. This is the math behind it: how much imbalance a pair of lenses actually creates at the reading point, and how much prism it takes to cancel it.",
    "lesson": [
     {
      "heading": "What happens at the reading point",
      "body": [
-      "When a multifocal wearer drops their eyes to read — roughly 8–10 mm below the distance optical centers — each lens induces vertical prism, by Prentice's rule from Topic 1.3. If the two eyes' powers in the vertical meridian differ, the prism differs too. That difference is vertical imbalance.",
+      "When a multifocal wearer drops their eyes to read — roughly 8–10 mm below the distance optical centers — each lens induces vertical prism, by Prentice's rule from Topic 1.4. If the two eyes' powers in the vertical meridian differ, the prism differs too. That difference is vertical imbalance.",
       "Equal powers produce equal prism, so there is no imbalance — the two eyes get pulled the same amount and fuse without a fight. Around 1.5Δ or more at the reading point, many wearers get symptoms — eye strain, even double vision — and correction is considered."
      ]
     },
@@ -913,7 +1150,8 @@ var DATA = {
       "A difference in seg heights between the two lenses"
      ],
      "answer": 0,
-     "why": "Each eye is looking through a different prism amount, so the eyes must fight to fuse."
+     "why": "Each eye is looking through a different prism amount, so the eyes must fight to fuse.",
+     "drill": "vertical-imbalance"
     },
     {
      "prompt": "OD −2.00 and OS −2.00, reading 10 mm below the centers: the imbalance is",
@@ -924,7 +1162,8 @@ var DATA = {
       "1Δ"
      ],
      "answer": 2,
-     "why": "Equal powers induce equal prism — it cancels out."
+     "why": "Equal powers induce equal prism — it cancels out.",
+     "drill": "vertical-imbalance"
     },
     {
      "prompt": "OD −1.00 and OS −4.00 spheres, reading 10 mm below the centers: the imbalance is",
@@ -935,7 +1174,8 @@ var DATA = {
       "3Δ"
      ],
      "answer": 3,
-     "why": "1.0 cm × (4.00 − 1.00) = 3Δ."
+     "why": "1.0 cm × (4.00 − 1.00) = 3Δ.",
+     "drill": "vertical-imbalance"
     },
     {
      "prompt": "Slab-off prism is ground on",
@@ -946,7 +1186,8 @@ var DATA = {
       "Whichever lens is thicker"
      ],
      "answer": 1,
-     "why": "That lens needs the extra base-up prism at near."
+     "why": "That lens needs the extra base-up prism at near.",
+     "drill": "vertical-imbalance"
     },
     {
      "prompt": "Slab-off prism is",
@@ -957,7 +1198,8 @@ var DATA = {
       "Base-in prism at the reading point"
      ],
      "answer": 2,
-     "why": "It acts only where the eye reads, not in the distance portion."
+     "why": "It acts only where the eye reads, not in the distance portion.",
+     "drill": "vertical-imbalance"
     }
    ],
    "test": [
@@ -970,7 +1212,8 @@ var DATA = {
       "2Δ"
      ],
      "answer": 1,
-     "why": "0.8 cm × (3.00 − 1.00) = 1.6Δ."
+     "why": "0.8 cm × (3.00 − 1.00) = 1.6Δ.",
+     "drill": "vertical-imbalance"
     },
     {
      "prompt": "Slab-off is generally considered when reading-level imbalance reaches about",
@@ -981,7 +1224,8 @@ var DATA = {
       "5Δ or more"
      ],
      "answer": 2,
-     "why": "Below that, most wearers tolerate the difference."
+     "why": "Below that, most wearers tolerate the difference.",
+     "drill": "vertical-imbalance"
     },
     {
      "prompt": "The amount of slab-off prescribed equals",
@@ -992,7 +1236,8 @@ var DATA = {
       "The calculated vertical imbalance at the reading point"
      ],
      "answer": 3,
-     "why": "The ground prism replaces exactly what the eyes were fighting."
+     "why": "The ground prism replaces exactly what the eyes were fighting.",
+     "drill": "vertical-imbalance"
     },
     {
      "prompt": "A slab-off lens is recognized by",
@@ -1003,7 +1248,8 @@ var DATA = {
       "A noticeably thicker center than the other lens"
      ],
      "answer": 0,
-     "why": "The prism is ground into the segment area only, leaving a line."
+     "why": "The prism is ground into the segment area only, leaving a line.",
+     "drill": "vertical-imbalance"
     },
     {
      "prompt": "Besides slab-off, one way to manage vertical imbalance is",
@@ -1014,7 +1260,8 @@ var DATA = {
       "Raising both optical centers"
      ],
      "answer": 2,
-     "why": "Readers are centered for near, so no imbalance is induced."
+     "why": "Readers are centered for near, so no imbalance is induced.",
+     "drill": "vertical-imbalance"
     }
    ]
   },
@@ -1178,13 +1425,28 @@ var DATA = {
       "Flat-top (D-seg): most common bifocal",
       "Executive (Franklin): segment spans the full lens width",
       "Trifocal intermediate: usually 50% of the add"
-     ]
+     ],
+     "html": "<details style=\"margin:10px 0;\"><summary style=\"cursor:pointer;font-weight:600;font-size:15px;color:#0d5c4d;padding:6px 0;\">See an example: segment shapes</summary><div class=\"diagram-card\" style=\"background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:16px;margin:16px 0;text-align:center;\"><div style=\"font-weight:700;font-size:14px;color:#0f172a;margin-bottom:8px;\">Segments, by shape</div><div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px 12px;margin-top:4px;\"><div><div style=\"font-weight:700;font-size:13px;color:#0f172a;margin-bottom:4px;\">FT-28</div><svg viewBox=\"0 0 200 130\" width=\"100%\" style=\"max-width:170px;height:auto;\" role=\"img\" aria-label=\"FT-28 flat-top bifocal segment, 28 millimeters wide\"><defs><clipPath id=\"segClipFt28\"><path d=\"M100 6 C146 6 176 28 176 62 C176 96 144 124 100 124 C56 124 24 96 24 62 C24 28 54 6 100 6 Z\"/></clipPath></defs><g clip-path=\"url(#segClipFt28)\"><path d=\"M65 84 L135 84 L135 130 L65 130 Z\" fill=\"#0d5c4d\" fill-opacity=\"0.32\" stroke=\"#0d5c4d\" stroke-width=\"1.5\"/></g><path d=\"M100 6 C146 6 176 28 176 62 C176 96 144 124 100 124 C56 124 24 96 24 62 C24 28 54 6 100 6 Z\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/></svg><div style=\"font-size:12px;color:#475569;margin-top:4px;line-height:1.45;\">Flat-top, 28 mm wide.</div></div><div><div style=\"font-weight:700;font-size:13px;color:#0f172a;margin-bottom:4px;\">FT-35</div><svg viewBox=\"0 0 200 130\" width=\"100%\" style=\"max-width:170px;height:auto;\" role=\"img\" aria-label=\"FT-35 flat-top bifocal segment, 35 millimeters wide\"><defs><clipPath id=\"segClipFt35\"><path d=\"M100 6 C146 6 176 28 176 62 C176 96 144 124 100 124 C56 124 24 96 24 62 C24 28 54 6 100 6 Z\"/></clipPath></defs><g clip-path=\"url(#segClipFt35)\"><path d=\"M45 84 L155 84 L155 130 L45 130 Z\" fill=\"#0d5c4d\" fill-opacity=\"0.32\" stroke=\"#0d5c4d\" stroke-width=\"1.5\"/></g><path d=\"M100 6 C146 6 176 28 176 62 C176 96 144 124 100 124 C56 124 24 96 24 62 C24 28 54 6 100 6 Z\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/></svg><div style=\"font-size:12px;color:#475569;margin-top:4px;line-height:1.45;\">Flat-top, 35 mm wide — a bigger reading window.</div></div><div><div style=\"font-weight:700;font-size:13px;color:#0f172a;margin-bottom:4px;\">Round 22</div><svg viewBox=\"0 0 200 130\" width=\"100%\" style=\"max-width:170px;height:auto;\" role=\"img\" aria-label=\"Round 22 segment, a circular segment 22 millimeters across\"><defs><clipPath id=\"segClipRound\"><path d=\"M100 6 C146 6 176 28 176 62 C176 96 144 124 100 124 C56 124 24 96 24 62 C24 28 54 6 100 6 Z\"/></clipPath></defs><g clip-path=\"url(#segClipRound)\"><circle cx=\"100\" cy=\"106\" r=\"21\" fill=\"#0d5c4d\" fill-opacity=\"0.32\" stroke=\"#0d5c4d\" stroke-width=\"1.5\"/></g><path d=\"M100 6 C146 6 176 28 176 62 C176 96 144 124 100 124 C56 124 24 96 24 62 C24 28 54 6 100 6 Z\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/></svg><div style=\"font-size:12px;color:#475569;margin-top:4px;line-height:1.45;\">A round segment, 22 mm across.</div></div><div><div style=\"font-weight:700;font-size:13px;color:#0f172a;margin-bottom:4px;\">Trifocal</div><svg viewBox=\"0 0 200 130\" width=\"100%\" style=\"max-width:170px;height:auto;\" role=\"img\" aria-label=\"Trifocal: an intermediate band stacked above the near segment\"><defs><clipPath id=\"segClipTri\"><path d=\"M100 6 C146 6 176 28 176 62 C176 96 144 124 100 124 C56 124 24 96 24 62 C24 28 54 6 100 6 Z\"/></clipPath></defs><g clip-path=\"url(#segClipTri)\"><path d=\"M63 68 L137 68 L137 90 L63 90 Z\" fill=\"#0d5c4d\" fill-opacity=\"0.16\" stroke=\"#0d5c4d\" stroke-width=\"1.5\"/><path d=\"M63 90 L137 90 L137 130 L63 130 Z\" fill=\"#0d5c4d\" fill-opacity=\"0.38\" stroke=\"#0d5c4d\" stroke-width=\"1.5\"/></g><path d=\"M100 6 C146 6 176 28 176 62 C176 96 144 124 100 124 C56 124 24 96 24 62 C24 28 54 6 100 6 Z\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/></svg><div style=\"font-size:12px;color:#475569;margin-top:4px;line-height:1.45;\">An intermediate band sits on top of the near segment.</div></div><div><div style=\"font-weight:700;font-size:13px;color:#0f172a;margin-bottom:4px;\">Double D</div><svg viewBox=\"0 0 200 130\" width=\"100%\" style=\"max-width:170px;height:auto;\" role=\"img\" aria-label=\"Double D: a D segment at the bottom and a second D segment at the top\"><defs><clipPath id=\"segClipDD\"><path d=\"M100 6 C146 6 176 28 176 62 C176 96 144 124 100 124 C56 124 24 96 24 62 C24 28 54 6 100 6 Z\"/></clipPath></defs><g clip-path=\"url(#segClipDD)\"><path d=\"M65 -6 L135 -6 L135 38 L65 38 Z\" fill=\"#0d5c4d\" fill-opacity=\"0.32\" stroke=\"#0d5c4d\" stroke-width=\"1.5\"/><path d=\"M65 84 L135 84 L135 130 L65 130 Z\" fill=\"#0d5c4d\" fill-opacity=\"0.32\" stroke=\"#0d5c4d\" stroke-width=\"1.5\"/></g><path d=\"M100 6 C146 6 176 28 176 62 C176 96 144 124 100 124 C56 124 24 96 24 62 C24 28 54 6 100 6 Z\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/></svg><div style=\"font-size:12px;color:#475569;margin-top:4px;line-height:1.45;\">A second segment up top, for work overhead.</div></div><div><div style=\"font-weight:700;font-size:13px;color:#0f172a;margin-bottom:4px;\">Desk / workplace</div><svg viewBox=\"0 0 200 130\" width=\"100%\" style=\"max-width:170px;height:auto;\" role=\"img\" aria-label=\"Desk or workplace lens: a wide intermediate zone fills most of the lens, with a small distance zone at the very top\"><defs><clipPath id=\"segClipDesk\"><path d=\"M100 6 C146 6 176 28 176 62 C176 96 144 124 100 124 C56 124 24 96 24 62 C24 28 54 6 100 6 Z\"/></clipPath><linearGradient id=\"deskGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2563eb\" stop-opacity=\"0.28\"/><stop offset=\"0.2\" stop-color=\"#2563eb\" stop-opacity=\"0.10\"/><stop offset=\"0.22\" stop-color=\"#0d5c4d\" stop-opacity=\"0.16\"/><stop offset=\"0.68\" stop-color=\"#0d5c4d\" stop-opacity=\"0.24\"/><stop offset=\"1\" stop-color=\"#0d5c4d\" stop-opacity=\"0.42\"/></linearGradient></defs><g clip-path=\"url(#segClipDesk)\"><rect x=\"20\" y=\"2\" width=\"160\" height=\"126\" fill=\"url(#deskGrad)\"/><line x1=\"24\" y1=\"29\" x2=\"176\" y2=\"29\" stroke=\"#475569\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/></g><path d=\"M100 6 C146 6 176 28 176 62 C176 96 144 124 100 124 C56 124 24 96 24 62 C24 28 54 6 100 6 Z\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"100\" y=\"21\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\" font-size=\"9\" fill=\"#475569\">distance</text></svg><div style=\"font-size:12px;color:#475569;margin-top:4px;line-height:1.45;\">An occupational progressive: mostly intermediate and near, distance squeezed to the top.</div></div></div></div></details><details style=\"margin:10px 0;\"><summary style=\"cursor:pointer;font-weight:600;font-size:15px;color:#0d5c4d;padding:6px 0;\">See an example: two specialty pairs</summary><div class=\"diagram-card\" style=\"background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:16px;margin:16px 0;text-align:center;\"><div style=\"font-weight:700;font-size:14px;color:#0f172a;margin-bottom:8px;\">Made for one job</div><div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px 12px;margin-top:4px;\"><div><div style=\"font-weight:700;font-size:13px;color:#0f172a;margin-bottom:4px;\">Billiard glasses</div><svg viewBox=\"0 0 200 130\" width=\"100%\" style=\"max-width:190px;height:auto;\" role=\"img\" aria-label=\"Billiard glasses: the lenses sit high and tilt upward\"><line x1=\"16\" y1=\"120\" x2=\"126\" y2=\"76\" stroke=\"#92400e\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"140\" cy=\"71\" r=\"7\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><g transform=\"rotate(-9 100 45)\"><rect x=\"30\" y=\"22\" width=\"58\" height=\"44\" rx=\"13\" fill=\"#bfdbfe\" fill-opacity=\"0.55\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"112\" y=\"22\" width=\"58\" height=\"44\" rx=\"13\" fill=\"#bfdbfe\" fill-opacity=\"0.55\" stroke=\"#0f172a\" stroke-width=\"2\"/><path d=\"M88 34 Q100 26 112 34\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"30\" y1=\"30\" x2=\"8\" y2=\"22\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"170\" y1=\"30\" x2=\"192\" y2=\"22\" stroke=\"#0f172a\" stroke-width=\"2\"/></g></svg><div style=\"font-size:12px;color:#475569;margin-top:4px;line-height:1.45;\">The lenses ride high and tilt up, so a player sighting down a cue looks through the lens instead of over it.</div></div><div><div style=\"font-weight:700;font-size:13px;color:#0f172a;margin-bottom:4px;\">Makeup glasses</div><svg viewBox=\"0 0 200 150\" width=\"100%\" style=\"max-width:190px;height:auto;\" role=\"img\" aria-label=\"Makeup glasses: one lens in place, the other flipped down on its hinge\"><rect x=\"28\" y=\"26\" width=\"58\" height=\"44\" rx=\"12\" fill=\"#bfdbfe\" fill-opacity=\"0.55\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"114\" y=\"26\" width=\"58\" height=\"44\" rx=\"12\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><path d=\"M86 38 Q100 30 114 38\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"28\" y1=\"34\" x2=\"8\" y2=\"28\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"172\" y1=\"34\" x2=\"192\" y2=\"28\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"143\" y1=\"70\" x2=\"143\" y2=\"82\" stroke=\"#0f172a\" stroke-width=\"2\"/><circle cx=\"143\" cy=\"74\" r=\"4\" fill=\"#0f172a\"/><g transform=\"rotate(9 143 82)\"><rect x=\"114\" y=\"82\" width=\"58\" height=\"44\" rx=\"12\" fill=\"#bfdbfe\" fill-opacity=\"0.55\" stroke=\"#2563eb\" stroke-width=\"2\"/></g></svg><div style=\"font-size:12px;color:#475569;margin-top:4px;line-height:1.45;\">One lens flips down so you can see to make up that eye — then you swap sides.</div></div></div></div></details>"
     },
     {
      "heading": "Progressives",
      "body": [
       "A progressive lens changes power gradually down a corridor instead of in one step, so there is no visible line. The cost of that smooth change is unwanted astigmatism pushed out to the sides of the corridor — peripheral distortion the wearer cannot use for clear vision. It is also what causes the “swim” sensation new wearers report when they turn their head; it is inherent to the design and usually fades as the wearer adapts.",
       "Fitting a progressive is precise work because the design assumes an exact position: the fitting cross must align with the center of the pupil, which is why progressives are fit with monocular PDs and a pupil-center height. Occupational or “desk” progressives rearrange the same idea for work — they are optimized for intermediate and near distances, the computer-and-desk range, at the expense of distance."
+     ],
+     "html": "<details style=\"margin:10px 0;\"><summary style=\"cursor:pointer;font-weight:600;font-size:15px;color:#0d5c4d;padding:6px 0;\">See an example: inside a progressive</summary><div class=\"diagram-card\" style=\"background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:16px;margin:16px 0;text-align:center;\"><div style=\"font-weight:700;font-size:14px;color:#0f172a;margin-bottom:8px;\">Anatomy of a progressive</div><svg viewBox=\"0 0 300 300\" width=\"100%\" style=\"max-width:300px;height:auto;\" role=\"img\" aria-label=\"Anatomy of a progressive lens: distance zone across the top, a clear corridor down the center widening into the near zone, and hatched distortion zones at the lower left and right\"><defs><clipPath id=\"progClip\"><path d=\"M150 10 C198 10 232 42 232 96 C232 168 204 290 150 290 C96 290 68 168 68 96 C68 42 102 10 150 10 Z\"/></clipPath><pattern id=\"progHatch\" width=\"7\" height=\"7\" patternTransform=\"rotate(45)\" patternUnits=\"userSpaceOnUse\"><rect width=\"7\" height=\"7\" fill=\"#f1f5f9\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"7\" stroke=\"#b4502a\" stroke-width=\"2\"/></pattern></defs><g clip-path=\"url(#progClip)\"><rect x=\"68\" y=\"10\" width=\"164\" height=\"84\" fill=\"#2563eb\" fill-opacity=\"0.13\"/><path d=\"M68 148 L133 186 L133 292 L68 292 Z\" fill=\"url(#progHatch)\"/><path d=\"M232 148 L167 186 L167 292 L232 292 Z\" fill=\"url(#progHatch)\"/><path d=\"M136 52 L164 52 L172 196 Q170 232 160 252 L140 252 Q130 232 128 196 Z\" fill=\"#0d5c4d\" fill-opacity=\"0.22\"/><ellipse cx=\"150\" cy=\"252\" rx=\"36\" ry=\"27\" fill=\"#0d5c4d\" fill-opacity=\"0.38\"/></g><path d=\"M150 10 C198 10 232 42 232 96 C232 168 204 290 150 290 C96 290 68 168 68 96 C68 42 102 10 150 10 Z\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"222\" y1=\"42\" x2=\"240\" y2=\"42\" stroke=\"#64748b\" stroke-width=\"1\"/><text x=\"244\" y=\"46\" font-family=\"system-ui, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\">Distance</text><line x1=\"170\" y1=\"150\" x2=\"240\" y2=\"150\" stroke=\"#64748b\" stroke-width=\"1\"/><text x=\"244\" y=\"154\" font-family=\"system-ui, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\">Corridor</text><line x1=\"184\" y1=\"252\" x2=\"240\" y2=\"252\" stroke=\"#64748b\" stroke-width=\"1\"/><text x=\"244\" y=\"256\" font-family=\"system-ui, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\">Near</text><line x1=\"92\" y1=\"222\" x2=\"62\" y2=\"222\" stroke=\"#64748b\" stroke-width=\"1\"/><text x=\"58\" y=\"218\" text-anchor=\"end\" font-family=\"system-ui, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\">Distortion</text><text x=\"58\" y=\"234\" text-anchor=\"end\" font-family=\"system-ui, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\">— unusable</text></svg><div style=\"font-size:12px;color:#475569;margin-top:6px;\">No line, but no free lunch either: the sides of the corridor are where the unwanted astigmatism lives.</div></div></details>"
+    },
+    {
+     "heading": "Freeform vs. conventional progressives",
+     "body": [
+      "A conventional progressive is built the way progressives have always been built: the progressive design is molded into the FRONT surface of a semi-finished blank, and the back surface is then surfaced with the patient's prescription. The design is fixed before the prescription is known, so the corridor and the zones land in the same place for every wearer of that blank.",
+      "A freeform progressive is surfaced digitally, point by point — usually with the progressive design on the BACK surface, closer to the eye — and calculated for that one wearer. Because the design is computed rather than molded, it can fold in position-of-wear measurements (pantoscopic tilt, face form wrap, vertex distance) and compensate the power for how the lens will actually sit.",
+      "The practical result: freeform designs generally give wider, cleaner distance and reading zones and less of the swim new wearers notice — at a higher price, and with more measuring required up front. Conventional progressives are simpler, cheaper, and still right for plenty of wearers. The exam wants the construction difference, not a sales pitch."
+     ],
+     "bullets": [
+      "Conventional: design molded on the front of a semi-finished blank; Rx surfaced on the back",
+      "Freeform: design surfaced point-by-point, usually on the back, computed for one wearer",
+      "Freeform can compensate for tilt, wrap, and vertex distance"
      ]
     }
    ],
@@ -1518,6 +1780,52 @@ var DATA = {
      "body": [
       "Glass feels heavy for a reason beyond thickness. Its specific gravity is about 2.5 — roughly double the plastics, which run about 1.1 to 1.5. Specific gravity is density compared to water, so at the same size, a glass lens weighs about twice what a plastic one does. Higher specific gravity means a heavier lens, full stop — one more reason glass has mostly left the building."
      ]
+    },
+    {
+     "heading": "Specific gravity, in a table",
+     "body": [
+      "Specific gravity is a ratio, not a unit: SG = the weight of the material ÷ the weight of an equal volume of water. Water is 1.0 by definition. Crown glass, at about 2.5, weighs roughly two and a half times what the same volume of water weighs — and about twice what the same lens weighs in plastic, which is the whole reason the number matters at the dispensing table."
+     ],
+     "table": {
+      "headers": [
+       "Material",
+       "Specific gravity"
+      ],
+      "rows": [
+       [
+        "Crown glass",
+        "≈ 2.5"
+       ],
+       [
+        "CR-39",
+        "1.32"
+       ],
+       [
+        "Trivex",
+        "1.10"
+       ],
+       [
+        "Polycarbonate",
+        "1.20"
+       ],
+       [
+        "High-index 1.60",
+        "1.30"
+       ],
+       [
+        "High-index 1.67",
+        "1.36"
+       ],
+       [
+        "High-index 1.74",
+        "1.46"
+       ]
+      ]
+     },
+     "bullets": [
+      "Higher specific gravity = a heavier lens at the same size",
+      "Trivex is the lightest material on the chart; glass is the heaviest"
+     ]
     }
    ],
    "practice": [
@@ -1530,7 +1838,8 @@ var DATA = {
       "1.67"
      ],
      "answer": 1,
-     "why": "The standard plastic's signature number — know it cold."
+     "why": "The standard plastic's signature number — know it cold.",
+     "drill": "material-numbers"
     },
     {
      "prompt": "The Abbe value of CR-39 is",
@@ -1541,7 +1850,8 @@ var DATA = {
       "30"
      ],
      "answer": 2,
-     "why": "That high Abbe is why CR-39's optics are so clean."
+     "why": "That high Abbe is why CR-39's optics are so clean.",
+     "drill": "material-numbers"
     },
     {
      "prompt": "The index of refraction of polycarbonate is",
@@ -1552,7 +1862,8 @@ var DATA = {
       "1.586"
      ],
      "answer": 3,
-     "why": "Often rounded to 1.59 — the highest index of the everyday plastics."
+     "why": "Often rounded to 1.59 — the highest index of the everyday plastics.",
+     "drill": "material-numbers"
     },
     {
      "prompt": "The index of refraction of crown glass is",
@@ -1563,7 +1874,8 @@ var DATA = {
       "1.586"
      ],
      "answer": 0,
-     "why": "The original lens material; 1.523 is its signature number."
+     "why": "The original lens material; 1.523 is its signature number.",
+     "drill": "material-numbers"
     },
     {
      "prompt": "Which everyday material has the lowest Abbe value?",
@@ -1574,7 +1886,8 @@ var DATA = {
       "CR-39, at 58"
      ],
      "answer": 2,
-     "why": "Lowest Abbe means the most color fringing of the common materials."
+     "why": "Lowest Abbe means the most color fringing of the common materials.",
+     "drill": "material-numbers"
     }
    ],
    "test": [
@@ -1587,7 +1900,8 @@ var DATA = {
       "37"
      ],
      "answer": 2,
-     "why": "Much cleaner optics than polycarbonate at similar toughness."
+     "why": "Much cleaner optics than polycarbonate at similar toughness.",
+     "drill": "material-numbers"
     },
     {
      "prompt": "The index of refraction of Trivex is",
@@ -1598,7 +1912,8 @@ var DATA = {
       "1.60"
      ],
      "answer": 1,
-     "why": "Just above CR-39, with far better impact resistance."
+     "why": "Just above CR-39, with far better impact resistance.",
+     "drill": "material-numbers"
     },
     {
      "prompt": "The Abbe value of 1.60 high-index plastic is",
@@ -1609,7 +1924,8 @@ var DATA = {
       "37"
      ],
      "answer": 3,
-     "why": "Thinner than CR-39, but the Abbe drops into the thirties."
+     "why": "Thinner than CR-39, but the Abbe drops into the thirties.",
+     "drill": "material-numbers"
     },
     {
      "prompt": "The Abbe value of 1.67 high-index plastic is",
@@ -1620,7 +1936,8 @@ var DATA = {
       "59"
      ],
      "answer": 0,
-     "why": "Nearly as low as polycarbonate — thin has a price."
+     "why": "Nearly as low as polycarbonate — thin has a price.",
+     "drill": "material-numbers"
     },
     {
      "prompt": "As a material's index of refraction goes up, its Abbe value generally",
@@ -1631,7 +1948,8 @@ var DATA = {
       "Doubles"
      ],
      "answer": 2,
-     "why": "That's the trade — thinner lenses fringe more."
+     "why": "That's the trade — thinner lenses fringe more.",
+     "drill": "material-numbers"
     }
    ]
   },
@@ -2097,7 +2415,8 @@ var DATA = {
       "The ED of the frame"
      ],
      "answer": 1,
-     "why": "Any smaller and the decentered lens won't cover the shape."
+     "why": "Any smaller and the decentered lens won't cover the shape.",
+     "drill": "minimum-blank-size"
     },
     {
      "prompt": "The minimum blank size formula is",
@@ -2108,7 +2427,8 @@ var DATA = {
       "(Frame PD − patient PD) + ED + 2"
      ],
      "answer": 3,
-     "why": "Total decentration plus the effective diameter, plus the 2 mm cutting allowance."
+     "why": "Total decentration plus the effective diameter, plus the 2 mm cutting allowance.",
+     "drill": "minimum-blank-size"
     },
     {
      "prompt": "Frame PD 74, patient PD 64, ED 58: the minimum blank size is",
@@ -2119,7 +2439,8 @@ var DATA = {
       "64 mm"
      ],
      "answer": 1,
-     "why": "(74 − 64) + 58 + 2 = 70."
+     "why": "(74 − 64) + 58 + 2 = 70.",
+     "drill": "minimum-blank-size"
     },
     {
      "prompt": "If the patient PD equals the frame PD, the minimum blank size equals",
@@ -2130,7 +2451,8 @@ var DATA = {
       "Twice the ED"
      ],
      "answer": 2,
-     "why": "No decentration — just the ED plus the 2 mm cutting allowance."
+     "why": "No decentration — just the ED plus the 2 mm cutting allowance.",
+     "drill": "minimum-blank-size"
     },
     {
      "prompt": "More decentration does what to the required blank size?",
@@ -2141,7 +2463,8 @@ var DATA = {
       "Matters only for plus lenses"
      ],
      "answer": 1,
-     "why": "The center moves farther from the middle of the shape, so the blank must reach farther."
+     "why": "The center moves farther from the middle of the shape, so the blank must reach farther.",
+     "drill": "minimum-blank-size"
     }
    ],
    "test": [
@@ -2154,7 +2477,8 @@ var DATA = {
       "60 mm"
      ],
      "answer": 2,
-     "why": "(70 − 62) + 55 + 2 = 65."
+     "why": "(70 − 62) + 55 + 2 = 65.",
+     "drill": "minimum-blank-size"
     },
     {
      "prompt": "The effective diameter is twice the distance from the geometric center to",
@@ -2165,7 +2489,8 @@ var DATA = {
       "The farthest edge of the lens opening"
      ],
      "answer": 3,
-     "why": "ED is the diameter of the smallest circle, centered on the GC, that covers the shape."
+     "why": "ED is the diameter of the smallest circle, centered on the GC, that covers the shape.",
+     "drill": "minimum-blank-size"
     },
     {
      "prompt": "The minimum blank size matters when ordering uncut lenses because",
@@ -2176,7 +2501,8 @@ var DATA = {
       "It replaces the PD measurement"
      ],
      "answer": 1,
-     "why": "A short blank shows up as an unusable lens at the edger."
+     "why": "A short blank shows up as an unusable lens at the edger.",
+     "drill": "minimum-blank-size"
     },
     {
      "prompt": "Frame PD 72, patient PD 72, ED 60: minimum blank size is",
@@ -2187,7 +2513,8 @@ var DATA = {
       "62 mm"
      ],
      "answer": 3,
-     "why": "Zero decentration — MBS is the ED plus the 2 mm allowance: 60 + 2 = 62."
+     "why": "Zero decentration — MBS is the ED plus the 2 mm allowance: 60 + 2 = 62.",
+     "drill": "minimum-blank-size"
     },
     {
      "prompt": "A small-PD patient in a large frame needs",
@@ -2198,7 +2525,8 @@ var DATA = {
       "A blank equal to the frame PD"
      ],
      "answer": 2,
-     "why": "The big decentration pushes the optical center far off the shape's center."
+     "why": "The big decentration pushes the optical center far off the shape's center.",
+     "drill": "minimum-blank-size"
     }
    ]
   },
@@ -2214,6 +2542,7 @@ var DATA = {
       "The lensometer's target lines are called mires, and focusing them is how every reading starts. If both sets of mires clear at the same drum setting, the lens is spherical. A cylinder clears its two meridians at different settings — that split is the cylinder power announcing itself.",
       "Position matters: the lens sits with its back surface against the lens stop, which is what makes the reading a back vertex power. The rings on the reticle are calibrated in prism diopters — when the mires sit displaced from the reticle center, how far and in which direction they sit gives you the prism power and the base direction. Mires that appear broken or tilted at the set axis are telling you the cylinder axis is not at the drum's setting; rotate the axis drum until they straighten."
      ],
+     "html": "<details style=\"margin:10px 0;\"><summary style=\"cursor:pointer;font-weight:600;font-size:15px;color:#0d5c4d;padding:6px 0;\">See an example: what a lensmeter looks like</summary><div class=\"diagram-card\" style=\"background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:16px;margin:16px 0;text-align:center;\"><div style=\"font-weight:700;font-size:14px;color:#0f172a;margin-bottom:8px;\">The lensmeter</div><svg viewBox=\"0 0 360 260\" width=\"100%\" style=\"max-width:340px;height:auto;\" role=\"img\" aria-label=\"Side profile diagram of a lensmeter showing the eyepiece, lens stop, lens rest, power drum and axis dial\"><rect x=\"70\" y=\"218\" width=\"215\" height=\"10\" rx=\"3\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><rect x=\"105\" y=\"58\" width=\"95\" height=\"162\" rx=\"8\" fill=\"#f1f5f9\" stroke=\"#0f172a\" stroke-width=\"2\"/><polygon points=\"110,64 60,32 48,50 100,84\" fill=\"#cbd5e1\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><circle cx=\"52\" cy=\"40\" r=\"9\" fill=\"#334155\"/><rect x=\"185\" y=\"58\" width=\"72\" height=\"15\" rx=\"4\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><rect x=\"240\" y=\"80\" width=\"7\" height=\"56\" fill=\"#334155\"/><rect x=\"234\" y=\"74\" width=\"19\" height=\"8\" rx=\"2\" fill=\"#334155\"/><ellipse cx=\"229\" cy=\"108\" rx=\"7\" ry=\"30\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"192\" y=\"138\" width=\"88\" height=\"8\" rx=\"2\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><rect x=\"230\" y=\"146\" width=\"8\" height=\"32\" fill=\"#cbd5e1\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"204\" y=\"178\" width=\"64\" height=\"40\" rx=\"6\" fill=\"#f1f5f9\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><circle cx=\"236\" cy=\"198\" r=\"11\" fill=\"#fde68a\" stroke=\"#d97706\" stroke-width=\"2\"/><line x1=\"229\" y1=\"184\" x2=\"225\" y2=\"148\" stroke=\"#d97706\" stroke-width=\"1.5\" stroke-dasharray=\"3 3\"/><line x1=\"243\" y1=\"184\" x2=\"240\" y2=\"148\" stroke=\"#d97706\" stroke-width=\"1.5\" stroke-dasharray=\"3 3\"/><circle cx=\"130\" cy=\"112\" r=\"17\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><line x1=\"130\" y1=\"98\" x2=\"130\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><line x1=\"130\" y1=\"120\" x2=\"130\" y2=\"126\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><line x1=\"116\" y1=\"112\" x2=\"122\" y2=\"112\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><line x1=\"138\" y1=\"112\" x2=\"144\" y2=\"112\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><line x1=\"130\" y1=\"112\" x2=\"140\" y2=\"102\" stroke=\"#b4502a\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"112\" r=\"3\" fill=\"#0f172a\"/><circle cx=\"182\" cy=\"188\" r=\"19\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"2\"/><circle cx=\"182\" cy=\"188\" r=\"11\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><line x1=\"182\" y1=\"169\" x2=\"182\" y2=\"175\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"182\" y1=\"201\" x2=\"182\" y2=\"207\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"163\" y1=\"188\" x2=\"169\" y2=\"188\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"195\" y1=\"188\" x2=\"201\" y2=\"188\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"169\" y1=\"175\" x2=\"173\" y2=\"179\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"191\" y1=\"197\" x2=\"195\" y2=\"201\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"195\" y1=\"175\" x2=\"191\" y2=\"179\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"173\" y1=\"197\" x2=\"169\" y2=\"201\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"42\" y1=\"24\" x2=\"50\" y2=\"34\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"298\" y1=\"66\" x2=\"250\" y2=\"80\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"300\" y1=\"130\" x2=\"282\" y2=\"140\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"300\" y1=\"188\" x2=\"204\" y2=\"188\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"66\" y1=\"110\" x2=\"111\" y2=\"111\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"300\" y1=\"228\" x2=\"270\" y2=\"212\" stroke=\"#64748b\" stroke-width=\"1\"/><text x=\"6\" y=\"20\" font-family=\"system-ui, sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">Eyepiece</text><text x=\"354\" y=\"62\" text-anchor=\"end\" font-family=\"system-ui, sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">Lens stop</text><text x=\"354\" y=\"126\" text-anchor=\"end\" font-family=\"system-ui, sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">Lens rest</text><text x=\"354\" y=\"184\" text-anchor=\"end\" font-family=\"system-ui, sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">Power drum</text><text x=\"6\" y=\"106\" font-family=\"system-ui, sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">Axis dial</text><text x=\"354\" y=\"232\" text-anchor=\"end\" font-family=\"system-ui, sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">Light source</text></svg><div style=\"font-size:12px;color:#475569;margin-top:6px;\">One lens at a time, back surface against the stop. Everything you verify starts here.</div></div></details><details style=\"margin:10px 0;\"><summary style=\"cursor:pointer;font-weight:600;font-size:15px;color:#0d5c4d;padding:6px 0;\">See an example: the mires with a spherical lens</summary><div class=\"diagram-card\" style=\"background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:16px;margin:16px 0;text-align:center;\"><div style=\"font-weight:700;font-size:14px;color:#0f172a;margin-bottom:8px;\">Mires — sphere only</div><svg viewBox=\"0 0 260 260\" width=\"100%\" style=\"max-width:260px;height:auto;\" role=\"img\" aria-label=\"Lensmeter mires with a spherical lens: both sets of lines clear, unbroken and centered\"><circle cx=\"130\" cy=\"130\" r=\"112\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><circle cx=\"130\" cy=\"130\" r=\"72\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"130\" cy=\"130\" r=\"36\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"130\" y1=\"18\" x2=\"130\" y2=\"242\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"18\" y1=\"130\" x2=\"242\" y2=\"130\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"40\" y1=\"100\" x2=\"220\" y2=\"100\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"34\" y1=\"130\" x2=\"226\" y2=\"130\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"40\" y1=\"160\" x2=\"220\" y2=\"160\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"100\" y1=\"40\" x2=\"100\" y2=\"220\" stroke=\"#0f172a\" stroke-width=\"6\"/><line x1=\"130\" y1=\"34\" x2=\"130\" y2=\"226\" stroke=\"#0f172a\" stroke-width=\"6\"/><line x1=\"160\" y1=\"40\" x2=\"160\" y2=\"220\" stroke=\"#0f172a\" stroke-width=\"6\"/><circle cx=\"130\" cy=\"130\" r=\"4\" fill=\"#b4502a\"/></svg><div style=\"font-size:12px;color:#475569;margin-top:6px;\">With a spherical lens, both sets of lines come into focus together: clear, unbroken, and centered.</div></div></details><details style=\"margin:10px 0;\"><summary style=\"cursor:pointer;font-weight:600;font-size:15px;color:#0d5c4d;padding:6px 0;\">See an example: the mires with cylinder</summary><div class=\"diagram-card\" style=\"background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:16px;margin:16px 0;text-align:center;\"><div style=\"font-weight:700;font-size:14px;color:#0f172a;margin-bottom:8px;\">Mires — sphere and cylinder</div><svg viewBox=\"0 0 260 260\" width=\"100%\" style=\"max-width:260px;height:auto;\" role=\"img\" aria-label=\"Lensmeter mires with cylinder: one set of lines sharp, the other broken, offset and blurred\"><circle cx=\"130\" cy=\"130\" r=\"112\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><circle cx=\"130\" cy=\"130\" r=\"72\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"130\" cy=\"130\" r=\"36\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"130\" y1=\"18\" x2=\"130\" y2=\"242\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"18\" y1=\"130\" x2=\"242\" y2=\"130\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"40\" y1=\"100\" x2=\"220\" y2=\"100\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"34\" y1=\"130\" x2=\"226\" y2=\"130\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"40\" y1=\"160\" x2=\"220\" y2=\"160\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"95\" y1=\"40\" x2=\"95\" y2=\"88\" stroke=\"#0f172a\" stroke-width=\"6\" opacity=\"0.38\" stroke-linecap=\"round\"/><line x1=\"105\" y1=\"100\" x2=\"105\" y2=\"150\" stroke=\"#0f172a\" stroke-width=\"6\" opacity=\"0.38\" stroke-linecap=\"round\"/><line x1=\"96\" y1=\"162\" x2=\"96\" y2=\"220\" stroke=\"#0f172a\" stroke-width=\"6\" opacity=\"0.38\" stroke-linecap=\"round\"/><line x1=\"125\" y1=\"40\" x2=\"125\" y2=\"88\" stroke=\"#0f172a\" stroke-width=\"6\" opacity=\"0.38\" stroke-linecap=\"round\"/><line x1=\"135\" y1=\"100\" x2=\"135\" y2=\"150\" stroke=\"#0f172a\" stroke-width=\"6\" opacity=\"0.38\" stroke-linecap=\"round\"/><line x1=\"126\" y1=\"162\" x2=\"126\" y2=\"220\" stroke=\"#0f172a\" stroke-width=\"6\" opacity=\"0.38\" stroke-linecap=\"round\"/><line x1=\"155\" y1=\"40\" x2=\"155\" y2=\"88\" stroke=\"#0f172a\" stroke-width=\"6\" opacity=\"0.38\" stroke-linecap=\"round\"/><line x1=\"165\" y1=\"100\" x2=\"165\" y2=\"150\" stroke=\"#0f172a\" stroke-width=\"6\" opacity=\"0.38\" stroke-linecap=\"round\"/><line x1=\"156\" y1=\"162\" x2=\"156\" y2=\"220\" stroke=\"#0f172a\" stroke-width=\"6\" opacity=\"0.38\" stroke-linecap=\"round\"/><circle cx=\"130\" cy=\"130\" r=\"4\" fill=\"#b4502a\"/></svg><div style=\"font-size:12px;color:#475569;margin-top:6px;\">With cylinder, the two sets focus at different drum settings. One set comes in clear while the other is broken — you read each meridian separately.</div></div></details><details style=\"margin:10px 0;\"><summary style=\"cursor:pointer;font-weight:600;font-size:15px;color:#0d5c4d;padding:6px 0;\">See an example: the mires with prism</summary><div class=\"diagram-card\" style=\"background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:16px;margin:16px 0;text-align:center;\"><div style=\"font-weight:700;font-size:14px;color:#0f172a;margin-bottom:8px;\">Mires — prism present</div><svg viewBox=\"0 0 260 260\" width=\"100%\" style=\"max-width:260px;height:auto;\" role=\"img\" aria-label=\"Lensmeter mires with prism present: both sets of lines clear but displaced off-center from the crosshair\"><circle cx=\"130\" cy=\"130\" r=\"112\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><circle cx=\"130\" cy=\"130\" r=\"72\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"130\" cy=\"130\" r=\"36\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"130\" y1=\"18\" x2=\"130\" y2=\"242\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"18\" y1=\"130\" x2=\"242\" y2=\"130\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"130\" y1=\"130\" x2=\"158\" y2=\"104\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><line x1=\"94\" y1=\"74\" x2=\"222\" y2=\"74\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"78\" y1=\"104\" x2=\"238\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"88\" y1=\"134\" x2=\"228\" y2=\"134\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"128\" y1=\"30\" x2=\"128\" y2=\"178\" stroke=\"#0f172a\" stroke-width=\"6\"/><line x1=\"158\" y1=\"24\" x2=\"158\" y2=\"184\" stroke=\"#0f172a\" stroke-width=\"6\"/><line x1=\"188\" y1=\"38\" x2=\"188\" y2=\"170\" stroke=\"#0f172a\" stroke-width=\"6\"/><circle cx=\"158\" cy=\"104\" r=\"4\" fill=\"#b4502a\"/><circle cx=\"130\" cy=\"130\" r=\"3.5\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.5\"/></svg><div style=\"font-size:12px;color:#475569;margin-top:6px;\">Prism moves the whole picture: the lines are clear but they sit off-center from the target's cross. Center them with the lens, and the prism is gone — leave them off, and you've found it.</div></div></details>",
      "bullets": [
       "Mires: the target lines you focus to read power",
       "Both mire sets clear together = spherical lens",
@@ -2511,6 +2840,19 @@ var DATA = {
       "Phoropter: refraction · Tonometer: eye pressure",
       "Retinoscope: objective refractive error"
      ]
+    },
+    {
+     "heading": "The lens clock (Geneva lens measure)",
+     "body": [
+      "A lens clock — the Geneva lens measure — is a three-legged dial gauge that reads the curve of a lens surface and reports it directly in diopters. The two outer legs rest on the surface while the spring-loaded center leg follows the curve, and the dial reads the surface power.",
+      "The catch is the calibration: a standard lens clock is set for an index of 1.523 — crown glass — so the reading IS the surface power only for that index. Measure the front surface, then the back, and add them: front plus back is the total power of the lens. A front of +6.00 and a back of −8.25 make a −2.25 D lens.",
+      "On any other index, the reading lies a little. True surface power = clock reading × (n − 1) ÷ 0.523. The higher the material's index, the more the clock understates the real power — which is why the clock is an estimating tool on high-index lenses, not a verdict."
+     ],
+     "bullets": [
+      "Reads surface power in diopters, calibrated for index 1.523",
+      "Total power = front reading + back reading",
+      "Other index: true power = reading × (n − 1) ÷ 0.523"
+     ]
     }
    ],
    "practice": [
@@ -2780,7 +3122,8 @@ var DATA = {
      "body": [
       "Every refractive error is a statement about where light focuses. In myopia, light focuses in front of the retina, and minus lenses move the focal point back onto it. In hyperopia, light focuses behind the retina — the eye is too short or too weak for its length — and plus lenses pull it forward. Emmetropia is the zero case: no refractive error, light landing exactly on the retina with no lens at all.",
       "Astigmatism is a shape problem instead of a length problem: different curvatures in different meridians of the cornea or lens produce two focal lines instead of one point. In regular astigmatism the two principal meridians sit 90 degrees apart, which is what makes it correctable with a cylinder lens. With-the-rule astigmatism has its steepest meridian vertical, near 90 degrees."
-     ]
+     ],
+     "html": "<details style=\"margin:10px 0;\"><summary style=\"cursor:pointer;font-weight:600;font-size:15px;color:#0d5c4d;padding:6px 0;\">See an example: where the light lands</summary><div class=\"diagram-card\" style=\"background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:16px;margin:16px 0;text-align:center;\"><div style=\"font-weight:700;font-size:14px;color:#0f172a;margin-bottom:8px;\">Where parallel light focuses</div><div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px 12px;margin-top:4px;\"><div><div style=\"font-weight:700;font-size:13px;color:#0f172a;margin-bottom:4px;\">Emmetropia</div><svg viewBox=\"0 0 200 110\" width=\"100%\" style=\"max-width:200px;height:auto;\" role=\"img\" aria-label=\"Emmetropia: parallel rays converge exactly onto the retina\"><ellipse cx=\"110\" cy=\"55\" rx=\"74\" ry=\"42\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"2\"/><path d=\"M44 31 Q27 55 44 79\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/><ellipse cx=\"60\" cy=\"55\" rx=\"8\" ry=\"19\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><path d=\"M168 27 Q184 55 168 83\" fill=\"none\" stroke=\"#b4502a\" stroke-width=\"3\"/><line x1=\"4\" y1=\"37\" x2=\"50\" y2=\"37\" stroke=\"#ea580c\" stroke-width=\"2\"/><line x1=\"4\" y1=\"55\" x2=\"52\" y2=\"55\" stroke=\"#ea580c\" stroke-width=\"2\"/><line x1=\"4\" y1=\"73\" x2=\"50\" y2=\"73\" stroke=\"#ea580c\" stroke-width=\"2\"/><line x1=\"50\" y1=\"37\" x2=\"170\" y2=\"55\" stroke=\"#ea580c\" stroke-width=\"2\"/><line x1=\"52\" y1=\"55\" x2=\"170\" y2=\"55\" stroke=\"#ea580c\" stroke-width=\"2\"/><line x1=\"50\" y1=\"73\" x2=\"170\" y2=\"55\" stroke=\"#ea580c\" stroke-width=\"2\"/><circle cx=\"170\" cy=\"55\" r=\"4\" fill=\"#0f172a\"/></svg><div style=\"font-size:12px;color:#475569;margin-top:4px;line-height:1.45;\">Light lands right on the retina. No correction needed.</div></div><div><div style=\"font-weight:700;font-size:13px;color:#0f172a;margin-bottom:4px;\">Myopia</div><svg viewBox=\"0 0 200 110\" width=\"100%\" style=\"max-width:200px;height:auto;\" role=\"img\" aria-label=\"Myopia: rays converge in front of the retina, then spread again before reaching it\"><ellipse cx=\"110\" cy=\"55\" rx=\"74\" ry=\"42\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"2\"/><path d=\"M44 31 Q27 55 44 79\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/><ellipse cx=\"60\" cy=\"55\" rx=\"8\" ry=\"19\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><path d=\"M168 27 Q184 55 168 83\" fill=\"none\" stroke=\"#b4502a\" stroke-width=\"3\"/><line x1=\"4\" y1=\"37\" x2=\"50\" y2=\"37\" stroke=\"#ea580c\" stroke-width=\"2\"/><line x1=\"4\" y1=\"55\" x2=\"52\" y2=\"55\" stroke=\"#ea580c\" stroke-width=\"2\"/><line x1=\"4\" y1=\"73\" x2=\"50\" y2=\"73\" stroke=\"#ea580c\" stroke-width=\"2\"/><line x1=\"50\" y1=\"37\" x2=\"126\" y2=\"55\" stroke=\"#ea580c\" stroke-width=\"2\"/><line x1=\"52\" y1=\"55\" x2=\"126\" y2=\"55\" stroke=\"#ea580c\" stroke-width=\"2\"/><line x1=\"50\" y1=\"73\" x2=\"126\" y2=\"55\" stroke=\"#ea580c\" stroke-width=\"2\"/><line x1=\"126\" y1=\"55\" x2=\"172\" y2=\"41\" stroke=\"#ea580c\" stroke-width=\"2\" opacity=\"0.65\"/><line x1=\"126\" y1=\"55\" x2=\"172\" y2=\"55\" stroke=\"#ea580c\" stroke-width=\"2\" opacity=\"0.45\"/><line x1=\"126\" y1=\"55\" x2=\"172\" y2=\"69\" stroke=\"#ea580c\" stroke-width=\"2\" opacity=\"0.65\"/><circle cx=\"126\" cy=\"55\" r=\"4\" fill=\"#0f172a\"/></svg><div style=\"font-size:12px;color:#475569;margin-top:4px;line-height:1.45;\">The eye is too strong or too long — focus falls short of the retina. A minus lens pushes it back.</div></div><div><div style=\"font-weight:700;font-size:13px;color:#0f172a;margin-bottom:4px;\">Hyperopia</div><svg viewBox=\"0 0 216 110\" width=\"100%\" style=\"max-width:200px;height:auto;\" role=\"img\" aria-label=\"Hyperopia: rays are still converging at the retina and would meet at a point behind the eye\"><ellipse cx=\"110\" cy=\"55\" rx=\"74\" ry=\"42\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"2\"/><path d=\"M44 31 Q27 55 44 79\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/><ellipse cx=\"60\" cy=\"55\" rx=\"8\" ry=\"19\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><path d=\"M168 27 Q184 55 168 83\" fill=\"none\" stroke=\"#b4502a\" stroke-width=\"3\"/><line x1=\"4\" y1=\"37\" x2=\"50\" y2=\"37\" stroke=\"#ea580c\" stroke-width=\"2\"/><line x1=\"4\" y1=\"55\" x2=\"52\" y2=\"55\" stroke=\"#ea580c\" stroke-width=\"2\"/><line x1=\"4\" y1=\"73\" x2=\"50\" y2=\"73\" stroke=\"#ea580c\" stroke-width=\"2\"/><line x1=\"50\" y1=\"37\" x2=\"170\" y2=\"45\" stroke=\"#ea580c\" stroke-width=\"2\"/><line x1=\"52\" y1=\"55\" x2=\"170\" y2=\"55\" stroke=\"#ea580c\" stroke-width=\"2\"/><line x1=\"50\" y1=\"73\" x2=\"170\" y2=\"65\" stroke=\"#ea580c\" stroke-width=\"2\"/><line x1=\"170\" y1=\"45\" x2=\"202\" y2=\"55\" stroke=\"#ea580c\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"170\" y1=\"65\" x2=\"202\" y2=\"55\" stroke=\"#ea580c\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"202\" cy=\"55\" r=\"4\" fill=\"#0f172a\"/></svg><div style=\"font-size:12px;color:#475569;margin-top:4px;line-height:1.45;\">Focus would land behind the retina. A plus lens adds the missing bend.</div></div><div><div style=\"font-weight:700;font-size:13px;color:#0f172a;margin-bottom:4px;\">Astigmatism</div><svg viewBox=\"0 0 200 110\" width=\"100%\" style=\"max-width:200px;height:auto;\" role=\"img\" aria-label=\"Astigmatism: two meridians focus at different depths, forming two focal lines instead of one point\"><ellipse cx=\"110\" cy=\"55\" rx=\"74\" ry=\"42\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"2\"/><path d=\"M44 31 Q27 55 44 79\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/><ellipse cx=\"60\" cy=\"55\" rx=\"8\" ry=\"19\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><path d=\"M168 27 Q184 55 168 83\" fill=\"none\" stroke=\"#b4502a\" stroke-width=\"3\"/><line x1=\"4\" y1=\"37\" x2=\"50\" y2=\"37\" stroke=\"#ea580c\" stroke-width=\"2\"/><line x1=\"4\" y1=\"55\" x2=\"52\" y2=\"55\" stroke=\"#ea580c\" stroke-width=\"2\"/><line x1=\"4\" y1=\"73\" x2=\"50\" y2=\"73\" stroke=\"#ea580c\" stroke-width=\"2\"/><line x1=\"50\" y1=\"35\" x2=\"118\" y2=\"55\" stroke=\"#ea580c\" stroke-width=\"2\"/><line x1=\"50\" y1=\"75\" x2=\"118\" y2=\"55\" stroke=\"#ea580c\" stroke-width=\"2\"/><line x1=\"118\" y1=\"55\" x2=\"172\" y2=\"42\" stroke=\"#ea580c\" stroke-width=\"2\" opacity=\"0.45\"/><line x1=\"118\" y1=\"55\" x2=\"172\" y2=\"68\" stroke=\"#ea580c\" stroke-width=\"2\" opacity=\"0.45\"/><line x1=\"118\" y1=\"43\" x2=\"118\" y2=\"67\" stroke=\"#ea580c\" stroke-width=\"3.5\"/><line x1=\"50\" y1=\"44\" x2=\"150\" y2=\"55\" stroke=\"#2563eb\" stroke-width=\"2\"/><line x1=\"50\" y1=\"66\" x2=\"150\" y2=\"55\" stroke=\"#2563eb\" stroke-width=\"2\"/><line x1=\"150\" y1=\"55\" x2=\"172\" y2=\"50\" stroke=\"#2563eb\" stroke-width=\"2\" opacity=\"0.45\"/><line x1=\"150\" y1=\"55\" x2=\"172\" y2=\"60\" stroke=\"#2563eb\" stroke-width=\"2\" opacity=\"0.45\"/><line x1=\"139\" y1=\"55\" x2=\"161\" y2=\"55\" stroke=\"#2563eb\" stroke-width=\"3.5\"/></svg><div style=\"font-size:12px;color:#475569;margin-top:4px;line-height:1.45;\">Different meridians focus at different depths — two focal lines instead of one point. A cylinder corrects the difference.</div></div></div></div></details>"
     },
     {
      "heading": "The special cases",
@@ -3480,14 +3823,30 @@ var DATA = {
  "voice": {
   "correct": [
    "Correct. Don't let it go to your head.",
-   "Right. See, you know things."
+   "Right. See, you know things.",
+   "Correct. File that one away — the exam loves it.",
+   "Right. That's the kind of one people miss by rushing.",
+   "Correct. Quietly confident. As you should be.",
+   "Right. One less thing the test can take from you.",
+   "Correct. The bench would approve.",
+   "Right. You'd be surprised how many people pick the other one.",
+   "Correct. Keep stacking those.",
+   "Right. Boring answer, correct answer. Often the same thing."
   ],
   "wrong": [
    "Nope. Read the why. The why is the whole point.",
-   "Wrong answers are free here. On test day they're $275."
+   "Wrong answers are free here. On test day they're $275.",
+   "Nope. That one's a trap and it catches everybody.",
+   "Wrong. The exam charges $275 for that exact mistake.",
+   "Not it. Slow down and read the why.",
+   "Nope. Close only counts in horseshoes and hand grenades. This is neither.",
+   "Wrong. Better here than in a testing center in February.",
+   "Not quite. The right answer is up there — see why it's right.",
+   "Nope. That's the answer they put first hoping you'd grab it.",
+   "Wrong. Shake it off. Next one."
   ],
   "noScores": "No scores yet. The scale can't judge you until you give it something. Lucky you.",
-  "trainerLine": "The math is where people fail. So we drill the math."
+  "trainerLine": "So we drill the math into your BRAIN."
  },
  "drills": [
   {
@@ -3524,6 +3883,467 @@ var DATA = {
    "id": "material-numbers",
    "title": "Material Numbers",
    "blurb": "Index and Abbe for every everyday material, flashcard-style. The exam asks these outright — no math, just memory."
+  },
+  {
+   "id": "focal-length",
+   "title": "Focal Length",
+   "blurb": "Power and focal length are reciprocals: f = 1 ÷ F, with f in meters. Strong lens, short focus. Weak lens, long focus."
+  },
+  {
+   "id": "lens-clock",
+   "title": "Lens Clock",
+   "blurb": "The Geneva measure reads surface power directly — for a 1.523 index. Front plus back is the whole lens, and a different index means a conversion."
+  }
+ ],
+ "drillFormulas": {
+  "prentice": "Δ = decentration (cm) × power (D)",
+  "spherical-equivalent": "SE = sphere + (cylinder ÷ 2)",
+  "transposition": "New sphere = sphere + cylinder · flip the cylinder sign · rotate the axis 90°",
+  "meridian-power": "Power in a meridian = sphere + cylinder × sin²(angle from the axis)",
+  "minimum-blank-size": "MBS = (frame PD − patient PD) + ED + 2 mm",
+  "vertical-imbalance": "Imbalance = Prentice's rule at the reading point for each eye, then subtract",
+  "material-numbers": "No formula — index and Abbe come straight off the materials table. This one is memory.",
+  "focal-length": "f (in meters) = 1 ÷ power (D)",
+  "lens-clock": "Total power (clock calibrated for 1.523) = front reading + back reading"
+ },
+ "funFacts": [
+  "Spectacles were invented in Italy in the late 1280s. For the first few centuries they were balanced on the nose or held by hand — temples that hook over the ears didn't show up for another 400 years or so.",
+  "Benjamin Franklin is credited with the bifocal, around 1784. He got tired of swapping two pairs of glasses, so he had his lenses cut in half and mounted together. Split bifocals are still called Franklin segments.",
+  "The human eye can distinguish roughly 10 million different colors. It still can't see ultraviolet — though some people who have had their natural lens removed can perceive a little of it.",
+  "The Snellen eye chart dates to 1862. The big E at the top is not random — every letter on the chart is built on the same 5-by-5 grid.",
+  "The first contact lenses, made in the late 1880s, were blown glass and covered the whole front of the eye, white included. Wearers tolerated them for a few hours at most.",
+  "Eyeglasses are old enough to appear in a painting from 1352 — a cardinal reading, wearing rivet spectacles that pinched his nose.",
+  "You blink about 15 to 20 times a minute. Staring at a screen can cut that rate in half, which is a big part of why eyes feel dry at a computer.",
+  "A magnifying glass works because of the same curve that corrects farsightedness. A burning glass and a reading lens are cousins.",
+  "CR-39 got its name from the lab project that produced it: it was the 39th formula tried. CR stands for Columbia Resin.",
+  "Polycarbonate was developed for aerospace use — helmet visors and canopy glass — before it ever went into eyeglasses. The toughness came first. The optics were the bonus problem.",
+  "The strongest prescription lenses ever made run on the order of −100 diopters, for extreme myopia. At that power, a millimeter of decentration is a lot of prism — Prentice's rule with the volume turned up.",
+  "Ready-made reading glasses were sold off market stalls by the 1400s, sorted by the buyer's age rather than by any measurement. The idea that a lens should be measured to the eye came much later.",
+  "The word lens comes from the Latin word for lentil. Early lenses were named after a bean because the shape matched. Optics has been a little hungry from the start.",
+  "A trifocal's intermediate band is usually made at half the add power of the near segment. It's a compromise the wearer never sees — they just get a middle distance that works.",
+  "Isaac Newton did some of the earliest work on how lenses split white light into colors — the same chromatic aberration your Abbe value is busy measuring today.",
+  "The first progressive lens patent was filed in 1907, but progressives didn't become practical until computer-controlled surfacing arrived decades later. The idea waited about 50 years for the machinery.",
+  "Sunglasses have an unlikely ancestor: in the 1100s, a Chinese judge reportedly wore smoky quartz panels — not for the sun, but so witnesses couldn't read his expression.",
+  "The average eyeball is about 24 millimeters long. A difference of just 1 millimeter in that length is worth roughly 3 diopters of refractive error.",
+  "Every dress lens sold in the US has to survive the FDA drop-ball test: a steel ball about an inch across, dropped 50 inches onto the lens.",
+  "Before temples, there were ribbons, cords, and lenses sewn into hats. The modern glasses frame — bridge, temples, the works — took about 500 years to settle down."
+ ],
+ "dictionary": [
+  {
+   "term": "Iris",
+   "def": "The colored part of the eye. Its muscle opens and closes the pupil to control how much light gets in."
+  },
+  {
+   "term": "Pupil",
+   "def": "The dark opening in the center of the iris. It isn't a structure — it's a hole, and its size sets how much light reaches the retina."
+  },
+  {
+   "term": "Cornea",
+   "def": "The clear front window of the eye. It does most of the eye's focusing — about +43 diopters of power."
+  },
+  {
+   "term": "Crystalline lens",
+   "def": "The eye's own lens, sitting behind the iris. It changes shape to focus up close — that change is accommodation."
+  },
+  {
+   "term": "Retina",
+   "def": "The light-sensitive lining at the back of the eye. It turns light into signals the brain can use."
+  },
+  {
+   "term": "Fovea",
+   "def": "The tiny pit at the center of the macula where vision is sharpest. Your 20/20 line lives here."
+  },
+  {
+   "term": "Macula",
+   "def": "The central zone of the retina, responsible for detailed straight-ahead vision and color."
+  },
+  {
+   "term": "Optic nerve",
+   "def": "The cable carrying signals from the retina to the brain. Where it exits the eye there are no receptors at all — the blind spot."
+  },
+  {
+   "term": "Ciliary body",
+   "def": "The muscle ring that changes the lens's shape for focusing, and that makes the aqueous fluid."
+  },
+  {
+   "term": "Aqueous humor",
+   "def": "The fluid filling the front chamber of the eye. It nourishes the cornea and lens and maintains the eye's pressure."
+  },
+  {
+   "term": "Vitreous",
+   "def": "The clear gel filling the back of the eye. It holds the eyeball's shape."
+  },
+  {
+   "term": "Sclera",
+   "def": "The white outer coat of the eye — tough, protective, and what the eye muscles attach to."
+  },
+  {
+   "term": "Conjunctiva",
+   "def": "The thin, clear membrane covering the white of the eye and the inside of the eyelids."
+  },
+  {
+   "term": "Choroid",
+   "def": "The blood-vessel layer between the sclera and the retina. It feeds the outer retina."
+  },
+  {
+   "term": "Zonules",
+   "def": "The tiny fibers suspending the crystalline lens from the ciliary body. They carry the squeeze that changes focus."
+  },
+  {
+   "term": "Limbus",
+   "def": "The border where the cornea meets the sclera — the landmark a flat-top seg height is measured against."
+  },
+  {
+   "term": "Myopia",
+   "def": "Nearsightedness. Light focuses in front of the retina, so distance blurs. Corrected with minus lenses."
+  },
+  {
+   "term": "Hyperopia",
+   "def": "Farsightedness. Light would focus behind the retina if the eye didn't compensate. Corrected with plus lenses."
+  },
+  {
+   "term": "Astigmatism",
+   "def": "The cornea or lens is curved unevenly — more power in one meridian than another — so light can't come to a point. Corrected with a cylinder."
+  },
+  {
+   "term": "Presbyopia",
+   "def": "The age-related loss of accommodation, starting around the early 40s. The lens stiffens, near focus goes, and an add fixes it."
+  },
+  {
+   "term": "Emmetropia",
+   "def": "No refractive error. Light lands exactly on the retina with the eye relaxed — the goal every correction aims at."
+  },
+  {
+   "term": "Ametropia",
+   "def": "Any refractive error: myopia, hyperopia, or astigmatism. The opposite of emmetropia."
+  },
+  {
+   "term": "Anisometropia",
+   "def": "A significant difference in prescription between the two eyes — roughly a diopter or more apart."
+  },
+  {
+   "term": "Antimetropia",
+   "def": "One eye myopic, the other hyperopic. A special flavor of anisometropia."
+  },
+  {
+   "term": "Amblyopia",
+   "def": "Lazy eye. Reduced vision in an eye that is structurally normal, because the brain learned to ignore it in childhood."
+  },
+  {
+   "term": "Strabismus",
+   "def": "An eye turn — the two eyes don't point at the same place. In (eso), out (exo), up (hyper), or down (hypo)."
+  },
+  {
+   "term": "Cataract",
+   "def": "Clouding of the eye's crystalline lens. Vision goes hazy and glare-prone; surgery replaces the lens."
+  },
+  {
+   "term": "Glaucoma",
+   "def": "A group of diseases that damage the optic nerve, often with high eye pressure. Peripheral vision usually goes first."
+  },
+  {
+   "term": "Macular degeneration",
+   "def": "Breakdown of the macula, usually with age. Central vision blurs and distorts while side vision remains."
+  },
+  {
+   "term": "Diabetic retinopathy",
+   "def": "Damage to the retinal blood vessels caused by diabetes. A leading cause of vision loss in working-age adults."
+  },
+  {
+   "term": "Retinal detachment",
+   "def": "The retina pulls away from the back of the eye. Flashes, a shower of new floaters, or a curtain over vision — an emergency."
+  },
+  {
+   "term": "Keratoconus",
+   "def": "The cornea thins and bulges forward into a cone, distorting vision. Often managed with rigid or specialty contact lenses."
+  },
+  {
+   "term": "Nystagmus",
+   "def": "Involuntary, rhythmic eye movement — the eyes drift and snap back, or swing like a pendulum."
+  },
+  {
+   "term": "Photophobia",
+   "def": "Abnormal sensitivity to light. A symptom, not a disease."
+  },
+  {
+   "term": "Diplopia",
+   "def": "Double vision: one object seen as two. Causes range from misalignment and prism to neurological problems."
+  },
+  {
+   "term": "Aphakia",
+   "def": "No crystalline lens in the eye — removed, or never present. Corrected with strong plus lenses, contacts, or an implant."
+  },
+  {
+   "term": "Pseudophakia",
+   "def": "An artificial lens implant sits where the natural lens was, usually after cataract surgery."
+  },
+  {
+   "term": "CR-39",
+   "def": "The standard plastic lens material: index 1.498, Abbe 58. Named for the lab project that produced it — the 39th Columbia Resin formula."
+  },
+  {
+   "term": "Polycarbonate",
+   "def": "Impact-resistant lens material: index 1.586, Abbe 30. The default for kids and safety eyewear; it needs a scratch coating."
+  },
+  {
+   "term": "Trivex",
+   "def": "A lightweight, impact-resistant material (index 1.53, Abbe 43) with better optics than polycarbonate and the lowest specific gravity of the common materials."
+  },
+  {
+   "term": "Crown glass",
+   "def": "The original lens glass: index 1.523, Abbe 58. Excellent optics, heavy — and the index lens clocks are calibrated to."
+  },
+  {
+   "term": "High-index",
+   "def": "Materials of 1.60 and up. They bend light harder, so lenses can be made thinner — at the cost of lower Abbe values and more reflections."
+  },
+  {
+   "term": "Abbe value",
+   "def": "A number for how much a material spreads white light into colors. High Abbe (58) means clean vision; low Abbe (30) means more color fringing."
+  },
+  {
+   "term": "Index of refraction",
+   "def": "How strongly a material bends light. Higher index means a thinner lens for the same power."
+  },
+  {
+   "term": "Specific gravity",
+   "def": "Density compared to water: SG = the weight of the material ÷ the weight of an equal volume of water. Higher number, heavier lens."
+  },
+  {
+   "term": "Lensmeter",
+   "def": "The instrument that measures a lens's back vertex power, cylinder, axis, and prism. Verification starts here. Also called a lensometer or focimeter."
+  },
+  {
+   "term": "Lens clock",
+   "def": "A three-legged dial gauge (the Geneva measure) that reads a lens surface's power in diopters. Calibrated for index 1.523."
+  },
+  {
+   "term": "Pupilometer",
+   "def": "The instrument that measures pupillary distance by aligning corneal reflections. More repeatable than a ruler."
+  },
+  {
+   "term": "PD ruler",
+   "def": "The millimeter ruler used to measure PD by hand — canthus to canthus, or pupil center to pupil center."
+  },
+  {
+   "term": "Retinoscope",
+   "def": "A handheld instrument that shines light into the eye and reads the moving reflex to estimate the prescription objectively."
+  },
+  {
+   "term": "Phoropter",
+   "def": "The bank of lenses used during subjective refraction — the \"which is better, one or two\" machine."
+  },
+  {
+   "term": "Keratometer",
+   "def": "Measures the curvature of the front of the cornea. Its readings (the Ks) drive contact lens fitting."
+  },
+  {
+   "term": "Slit lamp",
+   "def": "A microscope with a thin beam of light, used to examine the front structures of the eye in detail."
+  },
+  {
+   "term": "Tonometer",
+   "def": "Measures the pressure inside the eye (IOP). A key glaucoma screening tool."
+  },
+  {
+   "term": "Distometer",
+   "def": "A small gauge that measures vertex distance — how far the back of a lens sits from the cornea."
+  },
+  {
+   "term": "Vertex distance",
+   "def": "The distance from the back surface of a lens to the front of the cornea. It changes a lens's effective power in strong prescriptions."
+  },
+  {
+   "term": "Back vertex power",
+   "def": "Lens power measured from the back surface — the standard a lensmeter verifies."
+  },
+  {
+   "term": "Prentice's rule",
+   "def": "Δ = decentration (cm) × power (D). The formula for how much prism a decentered lens induces."
+  },
+  {
+   "term": "Decentration",
+   "def": "How far a lens's optical center sits from where it was supposed to be, in millimeters."
+  },
+  {
+   "term": "Optical center",
+   "def": "The point on a lens where light passes straight through with no prism."
+  },
+  {
+   "term": "Major reference point",
+   "def": "The point on the lens where the prescription is meant to be verified and where the patient's line of sight is intended to pass. Shortened to MRP."
+  },
+  {
+   "term": "Seg height",
+   "def": "The measured height of a bifocal segment or a progressive's fitting cross, taken with the frame on the patient's face."
+  },
+  {
+   "term": "Fitting cross",
+   "def": "The mark on a progressive lens that belongs at the center of the pupil. Fitting height is measured to it."
+  },
+  {
+   "term": "Add power",
+   "def": "The extra plus in the lower part of a multifocal, over and above the distance prescription. Add +2.00 means reading power is distance plus two diopters."
+  },
+  {
+   "term": "DBL",
+   "def": "Distance between lenses — the bridge size in the boxing system, in millimeters."
+  },
+  {
+   "term": "Boxing system",
+   "def": "The standard frame measurement method: the lens is boxed by its widest (A) and tallest (B) points, with DBL across the bridge."
+  },
+  {
+   "term": "A measurement",
+   "def": "The horizontal width of a boxed lens opening — the \"eye size\" in a frame stamped 52□18."
+  },
+  {
+   "term": "B measurement",
+   "def": "The vertical depth of a boxed lens opening."
+  },
+  {
+   "term": "Effective diameter",
+   "def": "Twice the longest radius of a lens shape (ED). The number that drives minimum blank size."
+  },
+  {
+   "term": "Frame PD",
+   "def": "A + DBL: the distance between the geometric centers of the two lens openings."
+  },
+  {
+   "term": "Minimum blank size",
+   "def": "The smallest lens blank that can be cut for a job: (frame PD − patient PD) + ED + 2 mm."
+  },
+  {
+   "term": "Pantoscopic tilt",
+   "def": "The frame front tilted so the bottom of the lens sits closer to the face than the top. Typical is about 8 to 12 degrees."
+  },
+  {
+   "term": "Face form",
+   "def": "The slight wrap of the frame front as it follows the curve of the face. Also called wrap."
+  },
+  {
+   "term": "Base curve",
+   "def": "The nominal front curve of a lens, chosen to keep off-center vision cleaner as the eye rotates behind the lens."
+  },
+  {
+   "term": "Transposition",
+   "def": "Rewriting a prescription between plus- and minus-cylinder form: add the sphere and cylinder, flip the cylinder's sign, rotate the axis 90°."
+  },
+  {
+   "term": "Spherical equivalent",
+   "def": "Sphere plus half the cylinder. The single spherical power closest to a spherocylinder lens."
+  },
+  {
+   "term": "Power cross",
+   "def": "A diagram showing the power in a lens's two principal meridians: the sphere alone on the axis meridian, sphere plus cylinder 90° away."
+  },
+  {
+   "term": "Slab-off",
+   "def": "Extra base-up prism ground into the lower half of one lens to cancel vertical imbalance at the reading point."
+  },
+  {
+   "term": "Vertical imbalance",
+   "def": "The two eyes meeting different amounts of vertical prism at the reading point because their powers differ. A classic cause of reading eyestrain."
+  },
+  {
+   "term": "Drop-ball test",
+   "def": "The FDA impact test: a steel ball dropped 50 inches onto the lens. Every dress lens sold in the US must pass it."
+  },
+  {
+   "term": "ANSI Z80.1",
+   "def": "The US standard for dress eyewear — tolerances for power, prism, and the rest."
+  },
+  {
+   "term": "ANSI Z87.1",
+   "def": "The US standard for occupational and educational safety eyewear."
+  },
+  {
+   "term": "Freeform",
+   "def": "A digitally surfaced lens, calculated point by point for one wearer — usually with the design on the back surface."
+  },
+  {
+   "term": "Progressive lens",
+   "def": "A multifocal with no line: power increases gradually down a corridor from distance to near, with the unusable distortion pushed out to the sides."
+  },
+  {
+   "term": "Flat-top bifocal",
+   "def": "A bifocal whose segment has a flat top edge — FT-28, FT-35, and kin. The flat top keeps the reading area wide."
+  },
+  {
+   "term": "Double D",
+   "def": "An occupational bifocal with a D-shaped segment at the top as well as the bottom — for people who work overhead."
+  },
+  {
+   "term": "Franklin segment",
+   "def": "A split bifocal: the top half of one lens joined to the bottom half of another. Benjamin Franklin's original bifocal design."
+  },
+  {
+   "term": "Lorgnette",
+   "def": "Spectacles mounted on a handle and held up to the eyes — the pre-temple solution, and a fashion statement."
+  },
+  {
+   "term": "Diopter",
+   "def": "The unit of lens power, written D. One diopter focuses parallel light at one meter."
+  },
+  {
+   "term": "Meridian",
+   "def": "Any line through the center of a lens at a stated angle. A spherocylinder lens has a different power in different meridians."
+  },
+  {
+   "term": "Axis",
+   "def": "The meridian of a cylinder where the cylinder contributes no power, numbered from 1 to 180."
+  },
+  {
+   "term": "Cylinder",
+   "def": "The part of a prescription that corrects astigmatism — power in one meridian only, and it always carries an axis."
+  },
+  {
+   "term": "Sphere",
+   "def": "The part of a prescription with the same power in every meridian."
+  },
+  {
+   "term": "Prism",
+   "def": "A wedge that bends light toward its base and shifts the perceived image toward its apex. Measured in prism diopters (Δ)."
+  },
+  {
+   "term": "Prism diopter",
+   "def": "The unit of prism, written Δ. One prism diopter displaces an image 1 cm at 1 meter."
+  },
+  {
+   "term": "Accommodation",
+   "def": "The eye's focusing effort for near work: the ciliary muscle squeezes, the lens rounds up, and its power increases."
+  },
+  {
+   "term": "Convergence",
+   "def": "The inward turning of both eyes together to keep a near target single."
+  },
+  {
+   "term": "Visual acuity",
+   "def": "Sharpness of vision, usually stated as a Snellen fraction: 20/20 means seeing at 20 feet what a standard eye sees at 20 feet."
+  },
+  {
+   "term": "Refraction",
+   "def": "Two meanings: how light bends when it passes between materials, and the exam process that determines a patient's prescription."
+  },
+  {
+   "term": "Effective power",
+   "def": "The power a lens actually delivers at the eye once vertex distance is accounted for — why strong spectacle prescriptions get compensated when converted to contact lenses."
+  },
+  {
+   "term": "Pupillary distance",
+   "def": "The distance between the two pupils in millimeters — binocular (one total) or monocular (per eye). Every lens is centered by it. Shortened to PD."
+  },
+  {
+   "term": "Photochromic",
+   "def": "A lens that darkens in sunlight and clears indoors, driven mainly by UV exposure."
+  },
+  {
+   "term": "Polarized lens",
+   "def": "A lens with a filter that blocks horizontally reflected glare — the glare off water and roads."
+  },
+  {
+   "term": "Anti-reflective coating",
+   "def": "A coating stack that cancels reflections from the lens surfaces: clearer vision for the wearer, and other people can see their eyes."
   }
  ]
 };
@@ -3589,6 +4409,9 @@ var CHAPTERS = DATA.chapters;
 var TOPICS = DATA.topics;
 var VOICE = DATA.voice;
 var DRILLS = DATA.drills;
+var DRILL_FORMULAS = DATA.drillFormulas || {};
+var FUN_FACTS = DATA.funFacts || [];
+var DICTIONARY = DATA.dictionary || [];
 
 function chapterById(id) {
   for (var i = 0; i < CHAPTERS.length; i++) if (CHAPTERS[i].id === id) return CHAPTERS[i];
@@ -4004,6 +4827,109 @@ function materialNumbersProblem() {
     ]
   };
 }
+var FOCAL_PAIRS = [
+  [0.25, 400], [0.5, 200], [1, 100], [1.25, 80], [2, 50], [2.5, 40],
+  [4, 25], [5, 20], [8, 12.5], [10, 10], [20, 5]
+];
+function fmtCm(v) {
+  const sign = v < 0 ? "−" : "+";
+  const mag = Math.abs(v);
+  return `${sign}${parseFloat(mag.toFixed(2))} cm`;
+}
+function fmtMeters(v) {
+  return `${parseFloat(v.toFixed(3))} m`;
+}
+function focalLengthProblem() {
+  const pair = pick(FOCAL_PAIRS);
+  const sign = Math.random() < 0.5 ? -1 : 1;
+  const power = sign * pair[0];
+  const cm = sign * pair[1];
+  const meters = pair[1] / 100;
+  if (Math.random() < 0.5) {
+    const steps = [
+      `Power and focal length are reciprocals: f (in meters) = 1 ÷ F.`,
+      `f = 1 ÷ ${Math.abs(power).toFixed(2)} = ${fmtMeters(meters)}.`,
+      `Convert meters to centimeters: ${fmtMeters(meters)} × 100 = ${Math.abs(cm)} cm.`,
+      power > 0
+        ? `The sign follows the lens: a plus lens brings light to a real focus, so the focal length is positive — ${fmtCm(cm)}.`
+        : `The sign follows the lens: a minus lens has a virtual focus — the rays only appear to come from a point — so the focal length is negative — ${fmtCm(cm)}.`
+    ];
+    const { choices, answer } = buildChoices(fmtCm(cm), [
+      fmtCm(-cm),
+      fmtCm(cm * 10),
+      fmtCm(sign * Math.abs(power))
+    ]);
+    return {
+      prompt: `What is the focal length of a ${fmtPower(power)} D lens?`,
+      choices,
+      answer,
+      steps
+    };
+  }
+  const steps = [
+    `Power and focal length are reciprocals: F = 1 ÷ f, with f in meters.`,
+    `Convert the focal length to meters first: ${Math.abs(cm)} cm ÷ 100 = ${fmtMeters(meters)}.`,
+    `F = 1 ÷ ${parseFloat(meters.toFixed(3))} = ${fmtPower(power)} D.`,
+    power > 0
+      ? `The sign follows the lens: the focal length is positive — a real focus — so this is a plus lens, ${fmtPower(power)} D.`
+      : `The sign follows the lens: the focal length is negative — a virtual focus — so this is a minus lens, ${fmtPower(power)} D.`
+  ];
+  const { choices, answer } = buildChoices(fmtPower(power), [
+    fmtPower(-power),
+    fmtPower(power * 10),
+    fmtPower(cm)
+  ]);
+  return {
+    prompt: `A lens has a focal length of ${fmtCm(cm)}. What is its power?`,
+    choices,
+    answer,
+    steps
+  };
+}
+function lensClockProblem() {
+  if (Math.random() < 2 / 3) {
+    const front = quarter(1, 12);
+    const back = -quarter(1, 16);
+    const total = front + back;
+    const steps = [
+      `A standard lens clock is calibrated for an index of 1.523, so each reading IS that surface's power — no conversion needed.`,
+      `Front surface: ${fmtPower(front)} D. Back surface: ${fmtPower(back)} D.`,
+      `Total power = front + back, signs and all: ${fmtPower(front)} + (${fmtPower(back)}) = ${fmtPower(total)} D.`
+    ];
+    const { choices, answer } = buildChoices(fmtPower(total), [
+      fmtPower(front - back),
+      fmtPower(back),
+      fmtPower(front)
+    ]);
+    return {
+      prompt: `A lens clock reads ${fmtPower(front)} on the front surface and ${fmtPower(back)} on the back surface. What is the total power of the lens?`,
+      choices,
+      answer,
+      steps
+    };
+  }
+  const n = pick([1.6, 1.67, 1.7]);
+  const reading = signedPower(1, 10);
+  const raw = reading * (n - 1) / 0.523;
+  const truePower = Math.round(raw / 0.25) * 0.25;
+  const rawText = `${raw < 0 ? "−" : "+"}${Math.abs(raw).toFixed(2)}`;
+  const steps = [
+    `The clock is calibrated for 1.523, so on any other index the reading needs converting: true surface power = clock reading × (n − 1) ÷ 0.523.`,
+    `True power = ${fmtPower(reading)} × (${n.toFixed(2)} − 1) ÷ 0.523 = ${fmtPower(reading)} × ${(n - 1).toFixed(2)} ÷ 0.523 ≈ ${rawText} D.`,
+    `Round to the nearest quarter diopter: ${fmtPower(truePower)} D.`
+  ];
+  const { choices, answer } = buildChoices(fmtPower(truePower), [
+    fmtPower(reading),
+    fmtPower(reading * (n - 1)),
+    fmtPower(truePower + (truePower >= 0 ? 0.5 : -0.5))
+  ]);
+  return {
+    prompt: `A lens clock reads ${fmtPower(reading)} on one surface of a lens with an index of ${n.toFixed(2)}. The clock is calibrated for 1.523. What is the true surface power?`,
+    choices,
+    answer,
+    steps
+  };
+}
 function generateProblem(drill) {
   if (drill === "prentice")
     return prenticeProblem();
@@ -4017,6 +4943,10 @@ function generateProblem(drill) {
     return verticalImbalanceProblem();
   if (drill === "material-numbers")
     return materialNumbersProblem();
+  if (drill === "focal-length")
+    return focalLengthProblem();
+  if (drill === "lens-clock")
+    return lensClockProblem();
   return transpositionProblem();
 }
 
@@ -4052,12 +4982,292 @@ function backBar(label, target) {
   return wrap;
 }
 
+/* ================= Trainer routing + fun facts ================= */
+var lastFunFactIndex = -1;
+try {
+  var storedFact = sessionStorage.getItem("abo-fun-fact-last");
+  if (storedFact !== null && storedFact !== undefined && storedFact !== "") {
+    var parsedFact = parseInt(storedFact, 10);
+    if (!isNaN(parsedFact)) lastFunFactIndex = parsedFact;
+  }
+} catch (e) { /* sessionStorage unavailable */ }
+function pickFunFactIndex() {
+  if (!FUN_FACTS || FUN_FACTS.length === 0) return -1;
+  if (FUN_FACTS.length === 1) { lastFunFactIndex = 0; return 0; }
+  var idx = lastFunFactIndex;
+  var guard = 0;
+  while (idx === lastFunFactIndex && guard < 20) {
+    idx = Math.floor(Math.random() * FUN_FACTS.length);
+    guard += 1;
+  }
+  if (idx === lastFunFactIndex) idx = (lastFunFactIndex + 1) % FUN_FACTS.length;
+  lastFunFactIndex = idx;
+  try { sessionStorage.setItem("abo-fun-fact-last", String(idx)); } catch (e) { /* ignore */ }
+  return idx;
+}
+function openTrainerAtDrill(drillId) {
+  trainer = { drill: drillId, problem: generateProblem(drillId), picked: null, showSteps: false };
+  go({ name: "trainer" });
+}
+function makeDrillRouting(drillId) {
+  var wrap = el("div");
+  var formula = DRILL_FORMULAS[drillId];
+  if (formula) wrap.appendChild(el("p", "formula-line", "Formula: " + formula));
+  var btn = el("button", "trainer-route-btn", "Practice this in the Math Trainer");
+  btn.type = "button";
+  btn.addEventListener("click", function () { openTrainerAtDrill(drillId); });
+  wrap.appendChild(btn);
+  return wrap;
+}
+
+
+/* ================= Optical Dictionary ================= */
+var dictReturn = { name: "home" };
+var dictState = { query: "" };
+
+function openDictionary(term, returnTarget) {
+  if (returnTarget) dictReturn = returnTarget;
+  dictState.query = "";
+  go({ name: "dictionary", term: term || null });
+}
+function dictSlug(term) {
+  return "dict-" + term.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+function sortedDictionary() {
+  return DICTIONARY.slice().sort(function (a, b) {
+    var x = a.term.toLowerCase(), y = b.term.toLowerCase();
+    return x < y ? -1 : (x > y ? 1 : 0);
+  });
+}
+function renderDictionary() {
+  var root = el("div");
+  root.appendChild(el("h2", "h-display", "Optical Dictionary"));
+  root.appendChild(el("p", "mt-2 body-text", "Every term in the book, in plain words."));
+  var searchWrap = el("div", "mt-5");
+  var label = el("label", "sr-only", "Search the dictionary");
+  label.htmlFor = "dict-search";
+  searchWrap.appendChild(label);
+  var input = document.createElement("input");
+  input.id = "dict-search";
+  input.type = "search";
+  input.className = "search-input";
+  input.placeholder = "Search terms — try \u201cprism\u201d or \u201ciris\u201d";
+  input.value = dictState.query;
+  searchWrap.appendChild(input);
+  root.appendChild(searchWrap);
+  var countLine = el("p", "mt-3 text-sm dim");
+  root.appendChild(countLine);
+  var listBox = el("div", "mt-2");
+  root.appendChild(listBox);
+  function paint() {
+    clearNode(listBox);
+    var q = dictState.query.trim().toLowerCase();
+    var entries = sortedDictionary().filter(function (e) {
+      if (!q) return true;
+      return e.term.toLowerCase().indexOf(q) !== -1 || e.def.toLowerCase().indexOf(q) !== -1;
+    });
+    countLine.textContent = entries.length + (entries.length === 1 ? " term" : " terms");
+    if (entries.length === 0) {
+      listBox.appendChild(el("p", "text-sm dim", "Nothing matches that. Try a shorter word."));
+      return;
+    }
+    var lastLetter = null;
+    entries.forEach(function (e) {
+      var letter = e.term.charAt(0).toUpperCase();
+      if (letter !== lastLetter) {
+        lastLetter = letter;
+        listBox.appendChild(el("h3", "dict-letter", letter));
+      }
+      var entry = el("div", "dict-entry");
+      entry.id = dictSlug(e.term);
+      entry.setAttribute("data-term", e.term);
+      var t = el("span", "dict-term", e.term);
+      entry.appendChild(t);
+      entry.appendChild(document.createTextNode(" \u2014 " + e.def));
+      listBox.appendChild(entry);
+    });
+  }
+  input.addEventListener("input", function () {
+    dictState.query = input.value;
+    paint();
+  });
+  paint();
+  return root;
+}
+function highlightDictTerm(term) {
+  if (!term) return;
+  var target = document.getElementById(dictSlug(term));
+  if (!target) return;
+  target.scrollIntoView({ block: "center" });
+  target.classList.add("flash");
+  window.setTimeout(function () { target.classList.remove("flash"); }, 2400);
+}
+
+/* ================= Lesson linkification (render-time only) =================
+   Operates purely on rendered DOM text nodes inside lesson <p>/<li>
+   elements. DATA strings are never modified. Never descends into the
+   per-section html blocks, tables, headings, or existing links/buttons:
+   eligible nodes are only the direct <p> children and <ul><li> items of
+   each lesson section, and only their direct text-node children. */
+function topicByNumber(num) {
+  for (var i = 0; i < TOPICS.length; i++) if (TOPICS[i].number === num) return TOPICS[i];
+  return null;
+}
+function eligibleTextNodes(sectionEl) {
+  var nodes = [];
+  var kids = sectionEl.children;
+  for (var i = 0; i < kids.length; i++) {
+    var k = kids[i];
+    if (k.tagName === "P") {
+      for (var j = 0; j < k.childNodes.length; j++) {
+        if (k.childNodes[j].nodeType === 3) nodes.push(k.childNodes[j]);
+      }
+    } else if (k.tagName === "UL") {
+      for (var m = 0; m < k.children.length; m++) {
+        var li = k.children[m];
+        for (var n = 0; n < li.childNodes.length; n++) {
+          if (li.childNodes[n].nodeType === 3) nodes.push(li.childNodes[n]);
+        }
+      }
+    }
+  }
+  return nodes;
+}
+function splitTextAt(textNode, start, length, replacement) {
+  var parent = textNode.parentNode;
+  if (!parent) return null;
+  var text = textNode.nodeValue;
+  var before = text.slice(0, start);
+  var after = text.slice(start + length);
+  var afterNode = null;
+  if (after) { afterNode = document.createTextNode(after); parent.insertBefore(afterNode, textNode.nextSibling); }
+  parent.insertBefore(replacement, afterNode || textNode.nextSibling);
+  textNode.nodeValue = before;
+  return afterNode;
+}
+function linkifyCrossRefs(nodes) {
+  var re = /\bTopic\s+(\d+)\.(\d+)\b/g;
+  nodes.forEach(function (node) {
+    var current = node;
+    while (current) {
+      var text = current.nodeValue;
+      re.lastIndex = 0;
+      var m = re.exec(text);
+      if (!m) break;
+      var target = topicByNumber(m[1] + "." + m[2]);
+      if (!target) break;
+      var btn = el("button", "xref-link", m[0]);
+      btn.type = "button";
+      (function (tid) {
+        btn.addEventListener("click", function () { go({ name: "topic", topicId: tid }); });
+      })(target.id);
+      current = splitTextAt(current, m.index, m[0].length, btn);
+    }
+  });
+}
+function findTermOccurrence(text, termLower) {
+  var lower = text.toLowerCase();
+  var from = 0;
+  while (from <= lower.length - termLower.length) {
+    var idx = lower.indexOf(termLower, from);
+    if (idx === -1) return -1;
+    var beforeOk = idx === 0 || !/[A-Za-z0-9]/.test(text.charAt(idx - 1));
+    var end = idx + termLower.length;
+    var afterOk = end >= text.length || !/[A-Za-z0-9]/.test(text.charAt(end));
+    if (beforeOk && afterOk) return idx;
+    from = idx + 1;
+  }
+  return -1;
+}
+function linkifyDictTerms(sections, topic) {
+  var terms = DICTIONARY.slice().sort(function (a, b) { return b.term.length - a.term.length; });
+  var used = {};
+  sections.forEach(function (sec) {
+    var nodes = eligibleTextNodes(sec);
+    var queue = nodes.slice();
+    while (queue.length) {
+      var node = queue.shift();
+      if (!node.parentNode) continue;
+      var guard = 0;
+      var current = node;
+      while (current && guard < 60) {
+        guard += 1;
+        var text = current.nodeValue;
+        var best = null;
+        terms.forEach(function (e) {
+          if (used[e.term]) return;
+          var idx = findTermOccurrence(text, e.term.toLowerCase());
+          if (idx === -1) return;
+          if (!best || idx < best.idx || (idx === best.idx && e.term.length > best.entry.term.length)) {
+            best = { idx: idx, entry: e };
+          }
+        });
+        if (!best) break;
+        used[best.entry.term] = true;
+        var btn = el("button", "term-link", text.slice(best.idx, best.idx + best.entry.term.length));
+        btn.type = "button";
+        (function (termName) {
+          btn.addEventListener("click", function () {
+            openDictionary(termName, { name: "topic", topicId: topic.id });
+          });
+        })(best.entry.term);
+        current = splitTextAt(current, best.idx, best.entry.term.length, btn);
+      }
+    }
+  });
+}
+var MATERIAL_NAMES = ["CR-39", "Polycarbonate", "Trivex", "Crown glass", "High-index 1.60", "High-index 1.67", "High-index 1.74"];
+function emphasizeMaterials(sections) {
+  sections.forEach(function (sec) {
+    MATERIAL_NAMES.forEach(function (name) {
+      var nodes = eligibleTextNodes(sec);
+      for (var i = 0; i < nodes.length; i++) {
+        var idx = findTermOccurrence(nodes[i].nodeValue, name.toLowerCase());
+        if (idx === -1) continue;
+        var span = el("span", "mat-emph", nodes[i].nodeValue.slice(idx, idx + name.length));
+        splitTextAt(nodes[i], idx, name.length, span);
+        break;
+      }
+    });
+  });
+}
+function linkifyLesson(article, topic) {
+  if (!article) return;
+  var sections = [];
+  for (var i = 0; i < article.children.length; i++) {
+    if (article.children[i].classList && article.children[i].classList.contains("lesson-section")) {
+      sections.push(article.children[i]);
+    }
+  }
+  if (!sections.length) return;
+  var allNodes = [];
+  sections.forEach(function (sec) { eligibleTextNodes(sec).forEach(function (n) { allNodes.push(n); }); });
+  linkifyCrossRefs(allNodes);
+  linkifyDictTerms(sections, topic);
+  var ch = chapterForTopic(topic);
+  if (ch && ch.id === "products") emphasizeMaterials(sections);
+}
+
 /* ================= Home ================= */
-var homeState = { query: "", moneyNote: null };
+var homeState = { query: "", moneyNote: null, progressOpen: false };
 
 function renderReadinessPanel() {
   var exam = examReadiness();
-  var section = el("section", "mt-6");
+  var wrapper = el("div", "mt-8");
+  var toggle = el("button", "progress-toggle");
+  toggle.type = "button";
+  toggle.setAttribute("aria-expanded", homeState.progressOpen ? "true" : "false");
+  var toggleLabel = el("span", null, "See your progress");
+  toggle.appendChild(toggleLabel);
+  var chev = el("span", "chev", homeState.progressOpen ? "▾ Collapse" : "▸ Expand");
+  toggle.appendChild(chev);
+  toggle.addEventListener("click", function () {
+    homeState.progressOpen = !homeState.progressOpen;
+    render();
+  });
+  wrapper.appendChild(toggle);
+  if (!homeState.progressOpen) return wrapper;
+  var section = el("section", "mt-4");
   section.setAttribute("aria-label", "Exam readiness");
   section.appendChild(el("p", "kicker", "Exam readiness"));
   if (exam.complete && exam.score !== null) {
@@ -4102,7 +5312,8 @@ function renderReadinessPanel() {
   });
   section.appendChild(bars);
   section.appendChild(el("p", "mt-3 text-sm dim", "Chapters are weighted like the real exam — optics counts for 25%, laws for 10%. Test mode counts double. Practice is where you learn; test mode is where you prove it."));
-  return section;
+  wrapper.appendChild(section);
+  return wrapper;
 }
 
 function renderHome() {
@@ -4166,17 +5377,24 @@ function renderHome() {
   paintResults();
   root.appendChild(searchWrap);
 
-  root.appendChild(renderReadinessPanel());
-
   /* Trainer card */
   var card = el("button", "trainer-card");
   card.type = "button";
-  card.appendChild(el("span", "t-title serif", "Optical Math Trainer"));
+  card.appendChild(el("span", "t-title serif", "OPTICAL MATH TRAINER"));
   var tl = el("span", "t-line", VOICE.trainerLine);
   card.appendChild(tl);
-  card.appendChild(el("span", "t-sub", "Prentice's rule · Spherical equivalent · Transposition · Meridian power · Minimum blank size · Vertical imbalance · Material numbers — unlimited fresh problems, worked out step by step."));
+  card.appendChild(el("span", "t-sub", "Prentice's rule · Spherical equivalent · Transposition · Meridian power · Minimum blank size · Vertical imbalance · Material numbers · Focal length · Lens clock — unlimited fresh problems, worked out step by step."));
   card.addEventListener("click", function () { go({ name: "trainer" }); });
   root.appendChild(card);
+
+  /* Dictionary card */
+  var dictCard = el("button", "trainer-card");
+  dictCard.type = "button";
+  dictCard.appendChild(el("span", "t-title serif", "Optical Dictionary"));
+  dictCard.appendChild(el("span", "t-line", "Every term in the book, in plain words \u2014 anatomy, disorders, materials, instruments."));
+  dictCard.appendChild(el("span", "t-sub", DICTIONARY.length + " terms, A to Z, with search."));
+  dictCard.addEventListener("click", function () { openDictionary(null, { name: "home" }); });
+  root.appendChild(dictCard);
 
   /* Chapters */
   var chSection = el("section", "mt-8");
@@ -4200,11 +5418,13 @@ function renderHome() {
   chSection.appendChild(el("p", "mt-3 text-sm dim", "All six chapters, weighted the way the exam weights them. Optics is a quarter of the test, so it goes first."));
   root.appendChild(chSection);
 
+  root.appendChild(renderReadinessPanel());
+
   /* Footer: ad placeholder, money buttons, credit */
   var footer = el("footer", "mt-10");
   var ad = el("div", "ad-strip");
   ad.setAttribute("aria-label", "Advertisement placeholder");
-  ad.appendChild(el("p", null, "Ad space — this is what keeps it free"));
+  ad.appendChild(el("p", null, "Ad space"));
   footer.appendChild(ad);
   var grid = el("div", "money-grid");
   var removeBtn = el("button", "btn-outline", "Remove ads");
@@ -4230,7 +5450,7 @@ function renderHome() {
   grid.appendChild(removeBtn);
   grid.appendChild(donateBtn);
   footer.appendChild(grid);
-  footer.appendChild(el("p", "mt-2 center text-sm dim", "The cause is keeping this free."));
+  footer.appendChild(el("p", "mt-2 center text-sm dim", "The cause is keeping this going."));
   if (homeState.moneyNote) setNote(homeState.moneyNote);
   footer.appendChild(noteBox);
   footer.appendChild(el("p", "footer-note mt-6", "Written by a working optician who passed this exam and remembers what the study guides charged for the privilege. Questions are original, written against the official exam outline — not copied from anybody's test bank."));
@@ -4392,6 +5612,7 @@ function renderTopic(topic) {
     }
     article.appendChild(sec);
   });
+  linkifyLesson(article, topic);
   root.appendChild(article);
 
   var entries = el("div", "mt-8");
@@ -4403,7 +5624,39 @@ function renderTopic(topic) {
     "60 seconds a question, no explanations until the end. Counts double on the readiness scale.",
     rowFor(topic.id, "test"),
     function () { startQuiz(topic, "test"); }));
+  var skipBox = el("div", "quiz-entry");
+  var skipTop = el("div", "quiz-entry-top");
+  skipTop.appendChild(el("h3", null, "Skip for now"));
+  skipBox.appendChild(skipTop);
+  skipBox.appendChild(el("p", "blurb", "Not today. Move on."));
+  var skipBtn = el("button", "btn-primary", "Skip for now");
+  skipBtn.type = "button";
+  skipBtn.addEventListener("click", function () {
+    var ch = chapterForTopic(topic);
+    var siblings = topicsForChapter(ch.id);
+    var idx = -1;
+    for (var i = 0; i < siblings.length; i++) if (siblings[i].id === topic.id) idx = i;
+    if (idx >= 0 && idx < siblings.length - 1) {
+      go({ name: "topic", topicId: siblings[idx + 1].id });
+    } else {
+      go({ name: "chapter", chapterId: ch.id });
+    }
+  });
+  skipBox.appendChild(skipBtn);
+  entries.appendChild(skipBox);
   root.appendChild(entries);
+  var bottomNav = el("nav", "topic-bottom-nav");
+  bottomNav.setAttribute("aria-label", "Topic navigation");
+  var chapForNav = chapterForTopic(topic);
+  var chapLink = el("button", "text-link-btn", "← Chapter " + chapForNav.number);
+  chapLink.type = "button";
+  chapLink.addEventListener("click", function () { go({ name: "chapter", chapterId: chapForNav.id }); });
+  bottomNav.appendChild(chapLink);
+  var homeLink = el("button", "text-link-btn", "Home");
+  homeLink.type = "button";
+  homeLink.addEventListener("click", function () { go({ name: "home" }); });
+  bottomNav.appendChild(homeLink);
+  root.appendChild(bottomNav);
   return root;
 }
 
@@ -4503,6 +5756,17 @@ function renderQuiz() {
     var vp = el("p", "mt-1 body-text dim", verdict);
     root.appendChild(vp);
     root.appendChild(el("p", "mt-2 text-sm dim", "Saved to your record. The readiness scale has already judged it."));
+    if (FUN_FACTS && FUN_FACTS.length > 0) {
+      if (quiz.funFactIndex === undefined || quiz.funFactIndex === null) {
+        quiz.funFactIndex = pickFunFactIndex();
+      }
+      if (quiz.funFactIndex >= 0 && FUN_FACTS[quiz.funFactIndex]) {
+        var ffCard = el("div", "fun-fact-card");
+        ffCard.appendChild(el("p", "ff-head", "Fun fact"));
+        ffCard.appendChild(el("p", "ff-body", FUN_FACTS[quiz.funFactIndex]));
+        root.appendChild(ffCard);
+      }
+    }
     var review = el("div", "mt-6");
     review.style.display = "flex";
     review.style.flexDirection = "column";
@@ -4524,6 +5788,9 @@ function renderQuiz() {
       ra.appendChild(dspan);
       item.appendChild(ra);
       item.appendChild(el("p", "rwhy", "Why: " + q.why));
+      if (!right && q.drill && DRILL_FORMULAS[q.drill]) {
+        item.appendChild(makeDrillRouting(q.drill));
+      }
       review.appendChild(item);
     });
     root.appendChild(review);
@@ -4609,6 +5876,9 @@ function renderQuiz() {
     v.style.color = feedbackCorrect ? "var(--accent)" : "var(--rust)";
     fb.appendChild(v);
     fb.appendChild(el("p", "why", "Why: " + question.why));
+    if (!feedbackCorrect && question.drill && DRILL_FORMULAS[question.drill]) {
+      fb.appendChild(makeDrillRouting(question.drill));
+    }
     root.appendChild(fb);
   }
 
@@ -4658,7 +5928,7 @@ function renderTrainer() {
     trainer = { drill: "prentice", problem: generateProblem("prentice"), picked: null, showSteps: false };
   }
   var root = el("div");
-  root.appendChild(el("h2", "h-display", "Optical Math Trainer"));
+  root.appendChild(el("h2", "h-display", "OPTICAL MATH TRAINER"));
   root.appendChild(el("p", "mt-2 body-text", VOICE.trainerLine));
   var totals = DRILLS.map(function (d) {
     var s = drillStat(d.id);
@@ -4780,6 +6050,13 @@ function render() {
   } else if (view.name === "trainer") {
     app.appendChild(backBar("Home", { name: "home" }));
     app.appendChild(renderTrainer());
+  } else if (view.name === "dictionary") {
+    app.appendChild(backBar("Back", dictReturn));
+    app.appendChild(renderDictionary());
+    if (view.term) {
+      var termToFind = view.term;
+      window.setTimeout(function () { highlightDictTerm(termToFind); }, 60);
+    }
   } else if (view.name === "about") {
     app.appendChild(backBar("Home", { name: "home" }));
     app.appendChild(renderAbout());
