@@ -1118,7 +1118,7 @@ var DATA = {
      "heading": "What happens at the reading point",
      "body": [
       "When a multifocal wearer drops their eyes to read — roughly 8–10 mm below the distance optical centers — each lens induces vertical prism, by Prentice's rule from Topic 1.4. If the two eyes' powers in the vertical meridian differ, the prism differs too. That difference is vertical imbalance.",
-      "Equal powers produce equal prism, so there is no imbalance — the two eyes get pulled the same amount and fuse without a fight. Around 1.5Δ or more at the reading point, many wearers get symptoms — eye strain, even double vision — and correction is considered."
+      "Equal powers produce equal prism, so there is no imbalance — the two eyes get pulled the same amount and fuse without a fight. Around 1.5Δ or more at the reading point, many wearers get symptoms — eyestrain, even double vision — and correction is considered."
      ]
     },
     {
@@ -1445,7 +1445,7 @@ var DATA = {
      ],
      "bullets": [
       "Conventional: design molded on the front of a semi-finished blank; Rx surfaced on the back",
-      "Freeform: design surfaced point-by-point, usually on the back, computed for one wearer",
+      "Freeform: design surfaced point by point, usually on the back, computed for one wearer",
       "Freeform can compensate for tilt, wrap, and vertex distance"
      ]
     }
@@ -1582,7 +1582,7 @@ var DATA = {
      "heading": "Tints, photochromics, and polarized",
      "body": [
       "Photochromic lenses darken in response to ultraviolet light — UV is the trigger, not brightness alone. That is why they stay lighter behind a car windshield: the glass blocks most of the UV that activates them, so the lens never gets the signal to fully darken.",
-      "Polarized lenses carry a filter with a vertical axis that blocks glare reflected horizontally off flat surfaces — water, roads, hoods of cars. The same physics makes some LCD screens hard to read or go dark at certain angles, because the screen's light is polarized too. A gradient tint is simpler: darkest at the top of the lens, fading lighter toward the bottom, sun protection up high and a clearer view for reading below. A mirror coating is primarily cosmetic — it looks good and cuts some light, but fashion is the point. Blue-light lenses are marketed mainly for use with digital screens and the eye strain that comes with screen-heavy work."
+      "Polarized lenses carry a filter with a vertical axis that blocks glare reflected horizontally off flat surfaces — water, roads, hoods of cars. The same physics makes some LCD screens hard to read or go dark at certain angles, because the screen's light is polarized too. A gradient tint is simpler: darkest at the top of the lens, fading lighter toward the bottom, sun protection up high and a clearer view for reading below. A mirror coating is primarily cosmetic — it looks good and cuts some light, but fashion is the point. Blue-light lenses are marketed mainly for use with digital screens and the eyestrain that comes with screen-heavy work."
      ],
      "bullets": [
       "AR coating: destructive interference cancels reflections",
@@ -2261,6 +2261,71 @@ var DATA = {
       "Prism is verified at the MRP",
       "Axis tolerance tightens as cylinder power rises"
      ]
+    },
+    {
+     "heading": "The tolerance numbers",
+     "body": [
+      "Tolerances are where verification stops being a feeling and becomes a number. The values below are the ANSI Z80.1-2020 tolerances — the ones the exam tests, and the ones every optician is expected to know cold.",
+      "How to read them: every tolerance is a plus-or-minus around the ordered value, and most powers are banded — the allowed miss changes with the strength of what's in the lens. Powers here are in minus-cylinder form, the way labs work. Find the band first, then judge the lens."
+     ],
+     "bullets": [
+      "Sphere (single-vision & multifocal): ±0.13 D from −6.50 to +6.50; beyond that, ±2% of the power",
+      "Cylinder (single-vision & multifocal): ±0.13 D up to 2.00; ±0.15 D from 2.00 to 4.50; ±4% beyond 4.50",
+      "Sphere (progressives): ±0.16 D from −8.00 to +8.00; ±2% beyond",
+      "Cylinder (progressives): ±0.16 D up to 2.00; ±0.18 D from 2.00 to 3.50; ±5% beyond 3.50",
+      "Axis ladder: no axis tolerance under 0.12 cyl; ±14° at 0.12–0.25; ±7° to 0.50; ±5° to 0.75; ±3° to 1.50; ±2° beyond 1.50",
+      "Add power: ±0.12 D up to +4.00; ±0.18 D above +4.00"
+     ]
+    },
+    {
+     "heading": "Position, prism, and the mounted pair",
+     "body": [
+      "Power is only half the verification. The rest is position: where the prism sits, whether the two lenses of a mounted pair agree with each other, and whether the lens was built to the shape and thickness ordered. Imbalance is the pair check — the difference between the two eyes, measured at their reference points."
+     ],
+     "bullets": [
+      "Prism at the prism reference point (PRP): no more than 0.33Δ there — or the PRP itself within 1.0 mm of its specified position",
+      "Mounted imbalance: no more than 0.33Δ vertical; no more than 0.67Δ horizontal",
+      "Imbalance at stronger powers (over ±3.375 D): vertical still ≤0.33Δ, and the two PRP heights within 1.0 mm of each other",
+      "Horizontal position at stronger powers (over ±2.75 D): imbalance still ≤0.67Δ, and the pair within ±2.5 mm of the specified distance PD; in progressives (over ±3.375 D), the fitting cross within ±1.0 mm of the specified monocular PD",
+      "Base curve, when one is specified: within ±0.75 D",
+      "Center thickness, measured at the PRP: within ±0.3 mm of nominal"
+     ]
+    },
+    {
+     "heading": "Segments and fitting points",
+     "body": [
+      "Multifocals and progressives add their own geography — segment size, height, tilt, and position all carry tolerances, and so does the progressive's fitting cross."
+     ],
+     "bullets": [
+      "Segment size (width, depth, and intermediate depth): within ±0.5 mm; the two lenses of a pair within 0.5 mm of each other",
+      "Segment tilt: within ±2° of the 180 line",
+      "Segment height: within ±1.0 mm per lens, and the pair may not differ by more than 1.0 mm",
+      "Segment position: the pair's segment centers within ±2.5 mm of the specified near PD",
+      "Progressive fitting cross: height within ±1.0 mm per lens (pair difference no more than 1.0 mm); horizontal position within ±1.0 mm of the specified monocular PD",
+      "Polarized lenses: the plane of transmittance sits at 90° to the orientation marking, within ±3°",
+      "Localized errors: waves, warpage, or internal defects are tolerated only if the lensometer target stays clean through the area. The check isn't required outside a 30 mm circle around the distance reference point, or within 6 mm of the edge — and progressives are exempt from it"
+     ]
+    },
+    {
+     "heading": "Pass or remake",
+     "body": [
+      "Tolerances earn their keep at the lensometer, one judgment call at a time. Worked examples, in the order you'd meet them:"
+     ],
+     "bullets": [
+      "Ordered −3.50 sphere, reads −3.66: 0.16 off against a ±0.13 tolerance — remake.",
+      "Ordered +8.00 sphere, reads +8.13: past ±6.50 the tolerance is ±2% (±0.16 on this lens); 0.13 off — pass.",
+      "Ordered 0.50 cyl at axis 180, reads axis 171: the 0.25–0.50 band allows ±7°; this is 9° off — remake.",
+      "Ordered add +2.00, measures +2.09: 0.09 off against ±0.12 — pass.",
+      "Mounted pair with 0.50Δ of vertical imbalance: the cap is 0.33Δ — remake. The same 0.50Δ horizontally would pass; the horizontal cap is 0.67Δ.",
+      "Seg height ordered at 18 mm, measures 19.5 mm: 1.5 mm off against ±1.0 — remake."
+     ]
+    },
+    {
+     "heading": "A note on editions",
+     "body": [
+      "A note on editions: the tolerance questions in this app are built on ANSI Z80.1-2020 — the newest edition whose contents are public. The Vision Council's Quick Reference Guide for it is linked below. A 2025 edition exists, but for some reason it isn't public; a copy runs $109. Once it becomes public, this app will be updated to match it."
+     ],
+     "html": "<p style=\"margin:10px 0;\"><a href=\"https://static1.squarespace.com/static/653bcec2d9b772215a6dbf4e/t/65b923f7c62f3a4e69702b6b\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:#0d5c4d;font-weight:600;text-decoration:underline;text-underline-offset:3px;\">The Vision Council — ANSI Z80.1-2020 Quick Reference Guide (PDF)</a></p>"
     }
    ],
    "practice": [
@@ -2318,6 +2383,171 @@ var DATA = {
      ],
      "answer": 2,
      "why": "The MRP is where the prescribed prism must be found."
+    },
+    {
+     "prompt": "A localized power error is",
+     "choices": [
+      "The wrong cylinder axis",
+      "A power drift inside a small area of the lens, away from the verification point",
+      "Prism found at the MRP",
+      "A lens made to the wrong prescription"
+     ],
+     "answer": 1,
+     "why": "A small-area power variation — the standard covers localized errors from waves, warpage, and internal defects."
+    },
+    {
+     "prompt": "For sphere powers from −6.50 to +6.50, the Z80.1 sphere tolerance is",
+     "choices": [
+      "±0.06 D",
+      "±0.13 D",
+      "±0.25 D",
+      "±0.50 D"
+     ],
+     "answer": 1,
+     "why": "±0.13 D covers most everyday prescriptions; stronger powers switch to a percentage."
+    },
+    {
+     "prompt": "A −3.00 cylinder (minus-cylinder form) carries a cylinder power tolerance of",
+     "choices": [
+      "±0.13 D",
+      "±0.15 D",
+      "±0.18 D",
+      "±4%"
+     ],
+     "answer": 1,
+     "why": "Cylinder bands: ±0.13 D to 2.00, ±0.15 D from 2.00 to 4.50, ±4% beyond 4.50."
+    },
+    {
+     "prompt": "With a 1.00 cylinder, the axis must fall within",
+     "choices": [
+      "±14°",
+      "±7°",
+      "±5°",
+      "±3°"
+     ],
+     "answer": 3,
+     "why": "The axis ladder tightens as cylinder grows: 14, 7, 5, 3, then 2 degrees."
+    },
+    {
+     "prompt": "With a cylinder stronger than 1.50, the axis tolerance is",
+     "choices": [
+      "±2°",
+      "±3°",
+      "±5°",
+      "±7°"
+     ],
+     "answer": 0,
+     "why": "Strong cylinders get the tightest axis tolerance — ±2°."
+    },
+    {
+     "prompt": "The tolerance on an add power of +2.50 is",
+     "choices": [
+      "±0.12 D",
+      "±0.18 D",
+      "±0.13 D",
+      "±0.25 D"
+     ],
+     "answer": 0,
+     "why": "Adds up to +4.00 hold ±0.12 D; above +4.00 the tolerance is ±0.18 D."
+    },
+    {
+     "prompt": "In a mounted multifocal pair, each lens's segment height must be within",
+     "choices": [
+      "±0.5 mm",
+      "±1.0 mm",
+      "±2.0 mm",
+      "±2.5 mm"
+     ],
+     "answer": 1,
+     "why": "Seg height tolerance is ±1.0 mm per lens — and the pair may not differ by more than 1.0 mm."
+    },
+    {
+     "prompt": "Ordered: −3.50 sphere. The finished lens reads −3.66 in the lensometer. The verdict:",
+     "choices": [
+      "Pass — well within tolerance",
+      "Remake — 0.16 off, past the ±0.13 tolerance",
+      "Pass — sphere tolerance is ±0.25 here",
+      "Remake — any miss over 0.10 fails"
+     ],
+     "answer": 1,
+     "why": "From −6.50 to +6.50 the sphere tolerance is ±0.13 D. This lens missed by 0.16."
+    },
+    {
+     "prompt": "Ordered cylinder: −3.25. The finished lens measures −3.44 cylinder. The verdict:",
+     "choices": [
+      "Pass — within the ±0.15 band",
+      "Remake — 0.19 off, past the ±0.15 band",
+      "Pass — cylinder allows ±0.25",
+      "Remake — cylinder tolerance is ±0.13 at every power"
+     ],
+     "answer": 1,
+     "why": "Cylinders from 2.00 to 4.50 carry ±0.15 D. A 0.19 miss is outside it."
+    },
+    {
+     "prompt": "Ordered: 0.50 cylinder, axis 180. The finished lens reads axis 171. The verdict:",
+     "choices": [
+      "Pass — small cylinders get loose axis tolerances",
+      "Pass — it's only 9 degrees",
+      "Remake — 9° off, past the ±7° allowed for a 0.50 cylinder",
+      "Can't judge axis on a 0.50 cylinder"
+     ],
+     "answer": 2,
+     "why": "The 0.25–0.50 cylinder band allows ±7° of axis. Nine degrees is a remake."
+    },
+    {
+     "prompt": "Ordered add: +2.00. The finished multifocal measures a +2.09 add. The verdict:",
+     "choices": [
+      "Pass — 0.09 off, inside the ±0.12 tolerance",
+      "Remake — adds must read exact",
+      "Remake — 0.09 off, past the ±0.06 tolerance",
+      "Pass — add tolerance is ±0.25"
+     ],
+     "answer": 0,
+     "why": "Adds up to +4.00 hold ±0.12 D. This one is 0.09 off — it passes."
+    },
+    {
+     "prompt": "Segment height was ordered at 18 mm. The mounted lens measures 19.5 mm. The verdict:",
+     "choices": [
+      "Pass — seg height allows ±2.0 mm",
+      "Remake — 1.5 mm off, past the ±1.0 mm tolerance",
+      "Pass — height is cosmetic only",
+      "Remake — seg height must be exact"
+     ],
+     "answer": 1,
+     "why": "Segment height tolerance is ±1.0 mm per lens. A 1.5 mm miss fails."
+    },
+    {
+     "prompt": "Nominal center thickness: 2.0 mm. Measured at the prism reference point: 1.6 mm. The verdict:",
+     "choices": [
+      "Pass — thickness isn't checked",
+      "Pass — within ±0.5 mm",
+      "Remake — 0.4 mm off, past the ±0.3 mm tolerance",
+      "Remake — lenses may only measure thicker than nominal"
+     ],
+     "answer": 2,
+     "why": "Center thickness may stray no more than ±0.3 mm from nominal."
+    },
+    {
+     "prompt": "The order specified a 6.00 base curve. The finished lens measures 6.50. The verdict:",
+     "choices": [
+      "Pass — 0.50 off, inside the ±0.75 tolerance",
+      "Remake — base curve must match exactly",
+      "Remake — 0.50 off, past the ±0.25 tolerance",
+      "Pass — base curve is never verified"
+     ],
+     "answer": 0,
+     "why": "A specified base curve carries ±0.75 D. Half a diopter is inside it."
+    },
+    {
+     "prompt": "A polarized lens's plane of transmittance measures 84° from its horizontal orientation marking. The verdict:",
+     "choices": [
+      "Pass — polarization angle is approximate",
+      "Remake — the plane must sit at 90° ±3° to the marking",
+      "Pass — anything past 80° passes",
+      "Remake — the plane must sit at exactly 180°"
+     ],
+     "answer": 1,
+     "why": "The standard puts the transmittance plane at 90° to the marking, ±3°. 84° is outside 87–93°."
     }
    ],
    "test": [
@@ -2375,6 +2605,149 @@ var DATA = {
      ],
      "answer": 1,
      "why": "Power can be right while cosmetics and fit suffer — it still needs a remake if it's out of spec."
+    },
+    {
+     "prompt": "For sphere powers stronger than ±6.50, the sphere tolerance becomes",
+     "choices": [
+      "±0.13 D",
+      "±0.25 D",
+      "±2% of the power",
+      "±4% of the power"
+     ],
+     "answer": 2,
+     "why": "Past ±6.50 D the tolerance is a percentage — ±2% — instead of a fixed number."
+    },
+    {
+     "prompt": "In a progressive lens, sphere power from −8.00 to +8.00 must fall within",
+     "choices": [
+      "±0.13 D",
+      "±0.16 D",
+      "±0.18 D",
+      "±0.12 D"
+     ],
+     "answer": 1,
+     "why": "Progressives get ±0.16 D on sphere in that range; their cylinder runs ±0.16/±0.18 D by band."
+    },
+    {
+     "prompt": "With no prism prescribed, prismatic power measured at the prism reference point (MRP) may not exceed",
+     "choices": [
+      "0.33Δ",
+      "0.67Δ",
+      "1.00Δ",
+      "0.50Δ"
+     ],
+     "answer": 0,
+     "why": "Either the power at the MRP stays at or under 0.33Δ, or the MRP itself sits within 1.0 mm of its specified spot."
+    },
+    {
+     "prompt": "On a mounted pair, vertical prismatic imbalance may not exceed",
+     "choices": [
+      "0.67Δ",
+      "0.50Δ",
+      "0.33Δ",
+      "1.00Δ"
+     ],
+     "answer": 2,
+     "why": "Vertical imbalance caps at 0.33Δ — the eyes tolerate far less vertical than horizontal."
+    },
+    {
+     "prompt": "On a mounted pair, horizontal prismatic imbalance may not exceed",
+     "choices": [
+      "0.33Δ",
+      "0.67Δ",
+      "1.00Δ",
+      "2.00Δ"
+     ],
+     "answer": 1,
+     "why": "Horizontal gets more room than vertical: 0.67Δ."
+    },
+    {
+     "prompt": "When a base curve is specified on the order, the finished lens must match it within",
+     "choices": [
+      "±0.25 D",
+      "±0.50 D",
+      "±0.75 D",
+      "±1.00 D"
+     ],
+     "answer": 2,
+     "why": "A specified base curve carries a ±0.75 D tolerance."
+    },
+    {
+     "prompt": "Ordered: +8.00 sphere. The finished lens reads +8.13. The verdict:",
+     "choices": [
+      "Remake — 0.13 off is the limit and this is past it",
+      "Pass — past ±6.50 the tolerance is ±2%, which is ±0.16 here",
+      "Pass — high powers aren't verified",
+      "Remake — the tolerance drops to ±0.06 at high powers"
+     ],
+     "answer": 1,
+     "why": "Stronger than ±6.50 D, sphere tolerance is ±2% of the power: 0.16 on an 8.00 lens. A 0.13 miss passes."
+    },
+    {
+     "prompt": "A progressive is ordered at −5.00 sphere. It reads −5.19 in the lensometer. The verdict:",
+     "choices": [
+      "Pass — progressives get ±0.25 D on sphere",
+      "Remake — 0.19 off, past the ±0.16 tolerance",
+      "Pass — the ±2% rule applies here",
+      "Remake — progressives must read exact"
+     ],
+     "answer": 1,
+     "why": "Progressive sphere tolerance is ±0.16 D up to ±8.00. This lens missed by 0.19."
+    },
+    {
+     "prompt": "No prism was ordered. At the prism reference point, the finished lens shows 0.25Δ. The verdict:",
+     "choices": [
+      "Pass — 0.25Δ is under the 0.33Δ cap",
+      "Remake — any prism at all fails",
+      "Pass — prism isn't checked without an Rx for it",
+      "Remake — the cap is 0.12Δ"
+     ],
+     "answer": 0,
+     "why": "Unwanted prism at the PRP may not exceed 0.33Δ. A quarter-diopter passes."
+    },
+    {
+     "prompt": "A mounted pair measures 0.50Δ of vertical imbalance. The verdict:",
+     "choices": [
+      "Pass — vertical allows 0.67Δ",
+      "Pass — imbalance under 1Δ always passes",
+      "Remake — vertical imbalance caps at 0.33Δ",
+      "Can't measure imbalance on a mounted pair"
+     ],
+     "answer": 2,
+     "why": "Vertical is the strict one: 0.33Δ maximum. Half a diopter fails."
+    },
+    {
+     "prompt": "The same mounted pair measures 0.50Δ of horizontal imbalance. The verdict:",
+     "choices": [
+      "Pass — horizontal imbalance may run to 0.67Δ",
+      "Remake — horizontal caps at 0.33Δ",
+      "Remake — any imbalance fails",
+      "Pass — horizontal imbalance isn't checked"
+     ],
+     "answer": 0,
+     "why": "Horizontal gets more room than vertical: 0.67Δ. The 0.50Δ that failed vertically passes here."
+    },
+    {
+     "prompt": "A flat-top segment was ordered 28 mm wide. The finished segment measures 28.4 mm. The verdict:",
+     "choices": [
+      "Remake — segment size must be exact",
+      "Pass — 0.4 mm off, inside the ±0.5 mm tolerance",
+      "Remake — the tolerance is ±0.25 mm",
+      "Pass — segment width is never measured"
+     ],
+     "answer": 1,
+     "why": "Segment dimensions hold ±0.5 mm. Four-tenths is inside it."
+    },
+    {
+     "prompt": "A progressive's fitting cross height was specified at 22 mm. It measures 20.8 mm. The verdict:",
+     "choices": [
+      "Pass — fitting cross height allows ±2.0 mm",
+      "Pass — 1.2 mm is close enough",
+      "Remake — 1.2 mm off, past the ±1.0 mm tolerance",
+      "Remake — fitting crosses can't be measured"
+     ],
+     "answer": 2,
+     "why": "Fitting cross height holds ±1.0 mm per lens. This one is 1.2 mm low."
     }
    ]
   },
@@ -3702,6 +4075,20 @@ var DATA = {
       "ABO renewal: every 3 years, with continuing education",
       "HIPAA: records shared only with patient authorization"
      ]
+    },
+    {
+     "heading": "Who writes the standard",
+     "body": [
+      "Z80.1 isn't written by the government, and it isn't written by ANSI either. It comes from Accredited Standards Committee Z80 — ASC Z80 — a committee of industry experts, with The Vision Council serving as its secretariat, the group that runs the process. ANSI accredits the committee and approves the finished standard as an American National Standard; developing standards is the committee's job, not ANSI's. Like most American National Standards, Z80.1 is voluntary — it binds when a law, a regulation, or a contract adopts it, not by its own force. The committee reviews Z80 standards every five years, so editions turn over on a regular cycle. And its reach has edges: Z80.1 covers prescription dress lenses, while nonprescription sunglasses and fashion eyewear belong to Z80.3, and safety eyewear stays with Z87.1."
+     ]
+    },
+    {
+     "heading": "A note on editions",
+     "body": [
+      "A note on editions: the tolerance questions in this app are built on ANSI Z80.1-2020 — the newest edition whose contents are public. The Vision Council's Quick Reference Guide for it is linked below. A 2025 edition exists, but for some reason it isn't public; a copy runs $109. Once it becomes public, this app will be updated to match it.",
+      "The full tolerance reference — every value above, with worked pass-or-remake examples — lives in Topic 3.3, Verification & Tolerances."
+     ],
+     "html": "<p style=\"margin:10px 0;\"><a href=\"https://static1.squarespace.com/static/653bcec2d9b772215a6dbf4e/t/65b923f7c62f3a4e69702b6b\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:#0d5c4d;font-weight:600;text-decoration:underline;text-underline-offset:3px;\">The Vision Council — ANSI Z80.1-2020 Quick Reference Guide (PDF)</a></p>"
     }
    ],
    "practice": [
@@ -3730,7 +4117,7 @@ var DATA = {
     {
      "prompt": "ABO certification is renewed every",
      "choices": [
-      "Year",
+      "1 year",
       "2 years",
       "3 years",
       "5 years"
@@ -3759,6 +4146,28 @@ var DATA = {
      ],
      "answer": 1,
      "why": "That's why they require a prescription at all."
+    },
+    {
+     "prompt": "ANSI Z80.1 is developed by",
+     "choices": [
+      "The FDA",
+      "ANSI's own staff",
+      "Accredited Standards Committee Z80 (ASC Z80)",
+      "The FTC"
+     ],
+     "answer": 2,
+     "why": "ASC Z80 develops it, with The Vision Council as secretariat."
+    },
+    {
+     "prompt": "American National Standards like Z80.1 are",
+     "choices": [
+      "Federal laws enforced by ANSI inspectors",
+      "Voluntary — they bind when a law, regulation, or contract adopts them",
+      "Mandatory for every optical shop",
+      "Only suggestions with no standing anywhere"
+     ],
+     "answer": 1,
+     "why": "ANSI standards are voluntary consensus standards until adopted."
     }
    ],
    "test": [
@@ -3816,6 +4225,28 @@ var DATA = {
      ],
      "answer": 1,
      "why": "HIPAA — their information, their call."
+    },
+    {
+     "prompt": "ANSI's own role in a standard like Z80.1 is to",
+     "choices": [
+      "Write the standard itself",
+      "Accredit the developer and approve the standard",
+      "Inspect optical labs",
+      "Sell prescription lenses"
+     ],
+     "answer": 1,
+     "why": "ANSI accredits and approves — committees like ASC Z80 do the developing."
+    },
+    {
+     "prompt": "Which eyewear falls OUTSIDE ANSI Z80.1's coverage?",
+     "choices": [
+      "Prescription dress lenses, edged and assembled",
+      "Uncut prescription lenses",
+      "Nonprescription sunglasses and fashion eyewear",
+      "Assembled prescription eyewear"
+     ],
+     "answer": 2,
+     "why": "Plano sunglasses and fashion eyewear belong to ANSI Z80.3."
     }
    ]
   }
@@ -3835,7 +4266,7 @@ var DATA = {
   ],
   "wrong": [
    "Nope. Read the why. The why is the whole point.",
-   "Wrong answers are free here. On test day they're $275.",
+   "Not quite, but that's alright — it's cheaper to fail here than the actual exam.",
    "Nope. That one's a trap and it catches everybody.",
    "Wrong. The exam charges $275 for that exact mistake.",
    "Not it. Slow down and read the why.",
@@ -4131,7 +4562,7 @@ var DATA = {
   },
   {
    "term": "Phoropter",
-   "def": "The bank of lenses used during subjective refraction — the \"which is better, one or two\" machine."
+   "def": "The bank of lenses used during subjective refraction — the “which is better, one or two” machine."
   },
   {
    "term": "Keratometer",
@@ -4195,7 +4626,7 @@ var DATA = {
   },
   {
    "term": "A measurement",
-   "def": "The horizontal width of a boxed lens opening — the \"eye size\" in a frame stamped 52□18."
+   "def": "The horizontal width of a boxed lens opening — the “eye size” in a frame stamped 52□18."
   },
   {
    "term": "B measurement",
