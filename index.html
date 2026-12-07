@@ -7521,6 +7521,13 @@ function renderDictionary() {
       if (!q) return true;
       return e.term.toLowerCase().indexOf(q) !== -1 || e.def.toLowerCase().indexOf(q) !== -1;
     });
+    if (q) {
+      entries = entries.map(function (e, i) {
+        var t = e.term.toLowerCase();
+        var rank = t === q ? 0 : t.indexOf(q) === 0 ? 1 : t.indexOf(q) !== -1 ? 2 : 3;
+        return { e: e, i: i, rank: rank };
+      }).sort(function (a, b) { return a.rank - b.rank || a.i - b.i; }).map(function (r) { return r.e; });
+    }
     countLine.textContent = entries.length + (entries.length === 1 ? " term" : " terms");
     if (entries.length === 0) {
       listBox.appendChild(el("p", "text-sm dim", "Nothing matches that. Try a shorter word."));
@@ -7529,7 +7536,7 @@ function renderDictionary() {
     var lastLetter = null;
     entries.forEach(function (e) {
       var letter = e.term.charAt(0).toUpperCase();
-      if (letter !== lastLetter) {
+      if (!q && letter !== lastLetter) {
         lastLetter = letter;
         listBox.appendChild(el("h3", "dict-letter", letter));
       }
@@ -7838,7 +7845,7 @@ function renderHome() {
   card.appendChild(el("span", "t-title serif", "OPTICAL MATH TRAINER"));
   var tl = el("span", "t-line", VOICE.trainerLine);
   card.appendChild(tl);
-  card.appendChild(el("span", "t-sub", "Prentice's rule · Spherical equivalent · Transposition · Meridian power · Minimum blank size · Vertical imbalance · Material numbers · Focal length · Lens clock — unlimited fresh problems, worked out step by step."));
+  card.appendChild(el("span", "t-sub", "Prentice's rule · Spherical equivalent · Transposition · Meridian power · Minimum blank size · Vertical imbalance · Material numbers · Focal length · Lens clock · Base curve · Vertex distance — unlimited fresh problems, worked out step by step."));
   card.addEventListener("click", function () { go({ name: "trainer" }); });
   root.appendChild(card);
 
@@ -7903,39 +7910,8 @@ function renderHome() {
 
   root.appendChild(renderReadinessPanel());
 
-  /* Footer: ad placeholder, money buttons, credit */
+  /* Footer: credit */
   var footer = el("footer", "mt-10");
-  var ad = el("div", "ad-strip");
-  ad.setAttribute("aria-label", "Advertisement placeholder");
-  ad.appendChild(el("p", null, "Ad space"));
-  footer.appendChild(ad);
-  var grid = el("div", "money-grid");
-  var removeBtn = el("button", "btn-outline", "Remove ads");
-  removeBtn.type = "button";
-  var donateBtn = el("button", "btn-outline", "Donate to the cause");
-  donateBtn.type = "button";
-  var noteBox = el("div");
-  function setNote(text) {
-    homeState.moneyNote = text;
-    clearNode(noteBox);
-    if (text) {
-      var p = el("p", "mt-2 center text-sm dim", text);
-      p.setAttribute("role", "status");
-      noteBox.appendChild(p);
-    }
-  }
-  removeBtn.addEventListener("click", function () {
-    setNote("Prototype button. In the real app this is a one-time purchase and the ads go away for good.");
-  });
-  donateBtn.addEventListener("click", function () {
-    setNote("Prototype button. In the real app this lets people chip in a few bucks toward keeping the lights on.");
-  });
-  grid.appendChild(removeBtn);
-  grid.appendChild(donateBtn);
-  footer.appendChild(grid);
-  footer.appendChild(el("p", "mt-2 center text-sm dim", "The cause is keeping this going."));
-  if (homeState.moneyNote) setNote(homeState.moneyNote);
-  footer.appendChild(noteBox);
   footer.appendChild(el("p", "footer-note mt-6", "Written by a working optician who passed this exam and remembers what the study guides charged for the privilege. Questions are original, written against the official exam outline — not copied from anybody's test bank."));
   var aboutBtn = el("button", "about-link", "About the guy who built this");
   aboutBtn.type = "button";
