@@ -9991,7 +9991,7 @@ var JUMP_AIR_OBJECTS = [
 function renderJump() {
   var wrap = el("div");
   wrap.appendChild(el("h2", "serif", "Optician Jump"));
-  wrap.appendChild(el("p", null, "Carry a pair of glasses through the optical shop, jump equipment, duck flying frames and deliver them to a waiting patient."));
+  wrap.appendChild(el("p", null, "Wear an oversized pair of glasses as a backpack through the optical shop, jump equipment, duck flying frames and deliver them to a waiting patient."));
   if (gameGate(wrap, "Games are a full-version thing. Optician Jump lives in there with everything else the unlock opens. $4.99. Once.")) return wrap;
 
   var scorebar = el("div", "jump-scorebar");
@@ -10030,19 +10030,13 @@ function renderJump() {
   runnerCanvas.width = 224;
   runnerCanvas.height = 300;
   runnerCanvas.setAttribute("role", "img");
-  runnerCanvas.setAttribute("aria-label", "Optician running with a PD ruler and a pair of eyeglasses for delivery");
+  runnerCanvas.setAttribute("aria-label", "Optician running with a PD ruler and oversized eyeglasses worn as a backpack for delivery");
   var runnerCtx = runnerCanvas.getContext("2d");
   var runnerSheet = new Image();
   var glassesImage = new Image();
   var runnerReady = false;
   var glassesReady = false;
   var currentRunnerFrame = 0;
-  var OPTICIAN_ITEM_GRIPS = [
-    { x:0.49, y:0.44 }, { x:0.56, y:0.44 },
-    { x:0.51, y:0.43 }, { x:0.53, y:0.44 },
-    { x:0.72, y:0.45 }, { x:0.55, y:0.48 },
-    { x:0.36, y:0.45 }, { x:0.47, y:0.44 }
-  ];
   function drawRunner(frameIndex) {
     if (!runnerReady || !runnerCtx) return;
     currentRunnerFrame = frameIndex;
@@ -10055,14 +10049,40 @@ function renderJump() {
     runnerCtx.clearRect(0, 0, runnerCanvas.width, runnerCanvas.height);
     runnerCtx.drawImage(runnerSheet, f.x, f.y, f.w, f.h, originX, originY, dw, dh);
     if (glassesReady) {
-      var grip = OPTICIAN_ITEM_GRIPS[frameIndex];
-      var gripX = originX + dw * grip.x;
-      var gripY = originY + dh * grip.y;
+      var packW = 164;
+      var packH = packW * (glassesImage.height / glassesImage.width);
+      var packX = originX + dw * 0.02;
+      var packY = originY + dh * 0.29 + (frameIndex % 2 ? 2 : 0);
+      var shoulderLeftX = originX + dw * 0.28;
+      var shoulderRightX = originX + dw * 0.68;
+      var shoulderY = originY + dh * 0.23;
+
+      // Oversized hooked temples make the delivery pair read as a wearable pack.
       runnerCtx.save();
-      runnerCtx.translate(gripX, gripY);
-      runnerCtx.rotate(grip.angle || 0);
-      runnerCtx.filter = "drop-shadow(0 1px 1px rgba(20,26,22,.45))";
-      runnerCtx.drawImage(glassesImage, -20, -12, 76, 22);
+      runnerCtx.lineCap = "round";
+      runnerCtx.lineJoin = "round";
+      runnerCtx.shadowColor = "rgba(20,26,22,.35)";
+      runnerCtx.shadowBlur = 4;
+      runnerCtx.shadowOffsetY = 2;
+      runnerCtx.strokeStyle = "#57351f";
+      runnerCtx.lineWidth = 10;
+      runnerCtx.beginPath();
+      runnerCtx.moveTo(packX + 14, packY + packH * 0.25);
+      runnerCtx.bezierCurveTo(packX - 2, packY - 12, shoulderLeftX - 12, shoulderY - 9, shoulderLeftX, shoulderY + 5);
+      runnerCtx.moveTo(packX + packW - 14, packY + packH * 0.25);
+      runnerCtx.bezierCurveTo(packX + packW + 8, packY - 15, shoulderRightX + 14, shoulderY - 8, shoulderRightX, shoulderY + 6);
+      runnerCtx.stroke();
+      runnerCtx.shadowColor = "transparent";
+      runnerCtx.strokeStyle = "#c49a68";
+      runnerCtx.lineWidth = 3;
+      runnerCtx.stroke();
+      runnerCtx.restore();
+
+      runnerCtx.save();
+      runnerCtx.translate(packX + packW / 2, packY + packH / 2);
+      runnerCtx.rotate(frameIndex % 2 ? 0.025 : -0.025);
+      runnerCtx.filter = "drop-shadow(0 3px 3px rgba(20,26,22,.5))";
+      runnerCtx.drawImage(glassesImage, -packW / 2, -packH / 2, packW, packH);
       runnerCtx.restore();
     }
   }
