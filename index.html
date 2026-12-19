@@ -13002,6 +13002,17 @@ function renderHome() {
   root.appendChild(logo);
   root.style.lineHeight = "1.625";
 
+  /* Get the app card — web only (hidden inside the Android shell) */
+  if (!aboNativeBilling()) {
+    var appCard = el("button", "trainer-card");
+    appCard.type = "button";
+    appCard.appendChild(el("span", "t-title serif", "GET THE ANDROID APP"));
+    appCard.appendChild(el("span", "t-line", "Nelson's ABO Exam Prep is free on Google Play."));
+    appCard.appendChild(el("span", "t-sub", "On an iPhone? There's no App Store version — this website is the iPhone version. Add it to your Home Screen and it works like an app."));
+    appCard.addEventListener("click", function () { window.open(PLAY_STORE_URL, "_blank"); });
+    root.appendChild(appCard);
+  }
+
   /* Search */
   var searchWrap = el("div", "mt-5");
   var label = el("label", "sr-only", "Search for a topic");
