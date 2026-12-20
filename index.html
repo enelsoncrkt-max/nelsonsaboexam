@@ -13011,6 +13011,12 @@ function renderHome() {
     appCard.appendChild(el("span", "t-sub", "On an iPhone? There's no App Store version — this website is the iPhone version. Add it to your Home Screen and it works like an app."));
     appCard.addEventListener("click", function () { window.open(PLAY_STORE_URL, "_blank"); });
     root.appendChild(appCard);
+    var aboutLine = el("p", "t-sub");
+    var aboutLink = document.createElement("a");
+    aboutLink.href = "about.html";
+    aboutLink.textContent = "About this app — what's inside, what it costs, and common questions";
+    aboutLine.appendChild(aboutLink);
+    root.appendChild(aboutLine);
   }
 
   /* Search */
