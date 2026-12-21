@@ -17156,5 +17156,14 @@ if (aboNativeBilling()) { try { window.ABOBilling.restore(); } catch (e) { /* ig
 render();
 
     </script>
-  </body>
+  <!-- Crawler-visible links to the static content pages. Invisible when JavaScript runs (the app), so app users never see it; search/AdSense crawlers that don't run the app can still find the guide and about pages. -->
+<noscript>
+  <nav>
+    <a href="./guide.html">ABO Exam Study Guide</a> ·
+    <a href="./about.html">About Nelson's ABO Exam Prep</a>
+  </nav>
+  <p>Nelson's ABO Exam Prep is a study app for the ABO optician certification exam (the NOCE), built by a working ABO-certified optician. The free version includes all chapters and lessons, the optical dictionary, and the first 10 practice questions of every topic.</p>
+</noscript>
+
+</body>
 </html>
